@@ -302,7 +302,7 @@
         '<label class="mv-check"><input type="checkbox" name="accept" required><span>I’m ' + MIN_AGE + ' or older and I agree to the ' + RULES + '.</span></label>' +
         '<p class="mv-msg" role="alert"></p>' +
         '<button class="btn btn-primary mv-submit" type="submit">Create my free account</button>' +
-        '<p class="mv-fine">Joining with Google or Discord? You’ll confirm your age on the next screen.</p>' +
+        (social ? '<p class="mv-fine">Joining with ' + (pv.google && pv.discord ? 'Google or Discord' : pv.google ? 'Google' : 'Discord') + '? You’ll confirm your age on the next screen.</p>' : '') +
       '</form>' +
       // LOG IN
       '<form class="mv-form" data-pane="login" novalidate>' +
