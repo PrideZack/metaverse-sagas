@@ -50,6 +50,7 @@ svg { flex: none; }
 .st-side svg, .st-btn svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .st-pill { margin-left: auto; min-width: 1.5rem; padding: 0 .4rem; text-align: center; border-radius: 1rem; background: var(--bad); color: #fff; font-size: .8rem; }
 .st-main { padding: 1.5rem 1.75rem 4rem; min-width: 0; outline: 0; }
+.st-side[hidden] + .st-main { grid-column: 1 / -1; } /* log-in / no-access screens: use the full width */
 .st-loading { color: var(--muted); }
 
 /* headings, cards */
