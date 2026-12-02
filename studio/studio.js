@@ -22,7 +22,7 @@
   };
   var TZ = 'UTC'; try { TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) {}
   var range = 28; try { range = +localStorage.getItem('stRange') || 28; } catch (e) {}
-  var sb = null, me = null, booted = null;
+  var sb = null, me = null, booted; // undefined until the first auth event (null would match "logged out")
 
   function toast(t) { var el = $('#st-toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { el.hidden = true; }, 3500); }
   function rpc(name, args) {
