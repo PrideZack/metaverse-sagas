@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The MetaVerse Sagas</title>
+<style>html, body { margin: 0; height: 100%; background: #f2f2f2; } @media (prefers-color-scheme: dark) { html, body { background: #111; } }</style>
+<script>
+  // This page is sent with a "Clear-Site-Data" header, so opening it throws away the old saved copies of the site.
+  // Then it goes straight back to the page you were opening (only ever a page on this site).
+  (function () {
+    var next = '/';
+    try { next = new URLSearchParams(location.search).get('next') || '/'; } catch (e) {}
+    if (!/^\/(?!\/)/.test(next)) next = '/';
+    location.replace(next);
+  })();
+</script></head><body></body></html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>TMVS Studio</title>
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="studio.css?v=460ee60528">
+</head>
+<body>
+  <div id="studio" class="st-app">
+    <header class="st-top">
+      <a class="st-logo" href="./" aria-label="TMVS Studio home"><span class="st-mark" aria-hidden="true">M</span><span>TMVS <b>Studio</b></span></a>
+      <div class="st-top-tools">
+        <label class="st-range" hidden><span class="sr-only">Time range</span>
+          <select id="st-range">
+            <option value="7">Last 7 days</option>
+            <option value="28" selected>Last 28 days</option>
+            <option value="90">Last 90 days</option>
+            <option value="365">Last 365 days</option>
+          </select>
+        </label>
+        <a class="st-btn st-btn--ghost" href="../index.html">View site ↗</a>
+        <span class="st-me" id="st-me"></span>
+      </div>
+    </header>
+    <nav class="st-side" id="st-nav" aria-label="Studio sections" hidden>
+      <a href="#dashboard" data-view="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="4.5"/><rect x="13.5" y="11" width="7" height="9.5"/><rect x="3.5" y="13.5" width="7" height="7"/></svg><span>Dashboard</span></a>
+      <a href="#analytics" data-view="analytics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17M6 16.5l4-5 3.5 3 5-7"/></svg><span>Analytics</span></a>
+      <a href="#content" data-view="content"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h10l4 4v13H5z M15 3.5v4h4 M8.5 12h7M8.5 16h7"/></svg><span>Content</span></a>
+      <a href="#members" data-view="members"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 19.5c.8-3.3 3.2-5 6-5s5.2 1.7 6 5M16 5.5a3.5 3.5 0 0 1 0 6.5M18 14.8c1.5.8 2.6 2.4 3 4.7"/></svg><span>Members</span></a>
+      <a href="#comments" data-view="comments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-4.5 4v-4H4z"/></svg><span>Comments</span><span class="st-pill" id="st-reports" hidden></span></a>
+    </nav>
+    <main class="st-main" id="st-main" tabindex="-1">
+      <p class="st-loading">Loading TMVS Studio…</p>
+    </main>
+  </div>
+  <div class="st-tip" id="st-tip" role="tooltip" hidden></div>
+  <div class="st-toast" id="st-toast" role="status" aria-live="polite" hidden></div>
+  <script src="../members-config.js"></script>
+  <script src="../js/vendor/supabase.js?v=cf704aeb7b"></script>
+  <script src="../js/chapters.js?v=e4ab3b6df0"></script>
+  <script src="../js/content.js?v=ba59e6a938"></script>
+  <script src="../js/updates.js?v=779c8f5fa5"></script>
+  <script src="../js/targets.js?v=95abc991d9"></script>
+  <script src="studio.js?v=b6c5198067"></script>
+</body>
+</html>

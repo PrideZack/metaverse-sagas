@@ -1,0 +1,74 @@
+# The MetaVerse Sagas (メタバース・サーガ) website
+
+Live address: https://metaverse-sagas.xyz
+
+## Where things go
+| What | Folder | Listed in |
+|---|---|---|
+| Home banner | img/kv-*.png (cast stickers), img/banner.jpg (share picture) | layout at the end of css/style.css |
+| Manga pages | chapters/01/001.jpg ... | MANGA in js/chapters.js |
+| Light novel pages | novel/01/001.jpg ... (page images, no PDFs) | NOVEL in js/chapters.js |
+| GO! GO! Book pages and art | gogo/power-system/001.jpg ..., gogo/art/ | GOGO in js/content.js |
+| Shenanigans pages | shenanigans/001/001.jpg ... | SHENANIGANS in js/content.js |
+| Behind the Scenes | bts/, manuscripts/name/001.jpg ... | BTS in js/content.js |
+| Project SAKKA and team | (text) | PROJECT and TEAM in js/content.js |
+| Character files (profile, stats, personality...) | img/pose-*.jpg | CHARACTERS in js/characters.js (no spoilers!) |
+| Your name and email | (text) | js/site.js |
+
+File names: lowercase, no spaces or brackets.
+
+## v18 (2 Dec 2026): member accounts, likes, comments, sharing, TMVS Studio
+- Member accounts run on Supabase. Settings: members-config.js (top of the site, not in js/). While its url and key are empty,
+  the site works exactly like v17 (no log-in button, no likes or comments).
+- New files: js/members.js (log in, join, likes, comments, share, reading stats), css/members.css, js/account.js + account.html
+  (My account), js/targets.js (names for liked/commented things), privacy.html (privacy + community rules),
+  js/vendor/supabase.js (the Supabase library, MIT licence), studio/ (TMVS Studio, the team dashboard).
+- js/reader.js now tells js/members.js which page is showing (window.READER and the "mvs:page" event).
+- js/updates.js gives every update an id (updates.html#v18) so news posts can be linked, liked and commented on.
+- The database (tables and functions) is in the setup folder next to this one: "v18 setup/schema.sql".
+- Hosting moves to Cloudflare Pages (from GitHub). _headers works there unchanged. Netlify's Publish website.cmd is for v17 only.
+
+## v17 (1 Dec 2026)
+- Manga Chapter 02 "Never Stay Down": chapters/02/001.webp = front cover, 002-061 = pages 1-60 (60 = Translation Notes, 61 = Credits), 062 = back cover; thumb.webp for the list.
+- Light novel Chapter 03: novel-03.html (made from novel-02.html), listed in NOVEL in js/chapters.js.
+
+## v13 (16 Nov 2026): colour mode
+- Settings > Display > Colour: Colour (default) or Black & white. Saved as "colour" in js/prefs.js; <html data-colour="colour|bw">.
+- Character-coded colours per page (<html data-section>): Rin amber (default), Eira teal (gogo.html), Hashi crimson (characters.html),
+  Kigiraya green (shenanigans.html). All colours are in the "v13: COLOUR MODE" block at the end of css/style.css.
+- Coloured art: put img/colour/NAME (same name as img/NAME) and add NAME to COLOUR_ART at the top of js/prefs.js.
+  Manga pages are never swapped.
+
+## v12 (16 Nov 2026)
+- Chapter 01 complete: chapters/01/055.webp-075.webp = pages 54-74 (73 = Translation Notes, 74 = Credits), 076.webp = back cover.
+
+## v11 additions (9 Nov 2026)
+- What's new page: updates.html, entries in js/updates.js (add new ones at the TOP).
+- Phones: the menu (☰, or swipe in from the left edge) is a drawer from the left; the header hides while scrolling down.
+- Readers: full screen keeps the toolbar and adds Back; on phones "Hide" removes the toolbar until full screen
+  is closed (small ✕ in the corner). Code: ReaderFS in js/ui.js. Works on iPhone too (full-window view).
+- Characters: tap a picture for the animated action view (stats + profile only). Optional per character in
+  js/characters.js:  "sfx": "ドン"  (the sound effect shown beside them).
+
+## Update the live site
+v18 and later: change the files in this folder, then in GitHub Desktop write a short summary, click Commit, then Push origin.
+Cloudflare Pages publishes it to metaverse-sagas.xyz within a minute or two.
+
+## Page turns
+In page-by-page mode, page 1 of every manga chapter, Shenanigans issue, novel chapter and document opens like a hard cover; every other page turns like paper. Turn animations off in Settings > Animations > Reduced.
+
+## No PDFs, and content protection
+Documents are shown as page images (exported from the PDF at 1200 px wide), never as downloadable PDFs.
+To turn a new PDF into pages:  pdftoppm -scale-to-x 1200 -scale-to-y -1 -jpeg your.pdf p  then rename to 001.jpg, 002.jpg ...
+js/protect.js blocks right-click, selecting and copying, dragging images, save/print shortcuts and printing,
+and blurs the page when the window loses focus. _headers asks search engines and AI crawlers not to index the art.
+No website can fully stop screenshots or a phone camera; these stop casual copying.
+
+## Speed and phones
+- Pictures are WebP (about 40% smaller than JPG). Galleries load small thumbnails from a thumbs/ folder
+  (e.g. bts/thumbs/name.webp, 480 px wide) and only load the full picture when it's opened. If a thumbnail
+  is missing, the full picture is used automatically.
+- _headers tells browsers to keep pictures for a day, so repeat visits load almost instantly.
+- On phones a tab bar (Home, Manga, Novel, Cast, More) sits at the bottom and slides away while reading.
+- Zoom in the readers (js/zoom.js): pinch with two fingers, double-tap, or the + / − / Fit buttons; drag to move
+  around while zoomed. Taps and swipes don't turn the page while zoomed in. Keys: + − 0.

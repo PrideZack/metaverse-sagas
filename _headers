@@ -1,0 +1,55 @@
+# Netlify headers: ask search engines and AI crawlers not to index or train on the artwork.
+/*
+  X-Robots-Tag: noai, noimageai
+/chapters/*
+  X-Robots-Tag: noindex, noimageindex, noai, noimageai
+/shenanigans/*
+  X-Robots-Tag: noindex, noimageindex, noai, noimageai
+/novel/*
+  X-Robots-Tag: noindex, noimageindex, noai, noimageai
+/gogo/*
+  X-Robots-Tag: noindex, noimageindex, noai, noimageai
+/bts/*
+  X-Robots-Tag: noindex, noimageindex, noai, noimageai
+/manuscripts/*
+  X-Robots-Tag: noindex, noimageindex, noai, noimageai
+/img/*
+  X-Robots-Tag: noimageindex, noai, noimageai
+
+# Caching: pictures are kept by the browser for a day and refreshed quietly in the background after that,
+# so repeat visits load instantly. Pages are always checked for updates. CSS and JS are kept for a year: every link
+# to them carries a version stamp (style.css?v=...) that changes whenever the file changes, so updates still show at once.
+/*.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/*.jpg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/*.svg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# One-time clean-up for returning visitors (used by js/prefs.js when a new version is published):
+# opening this page tells the browser to throw away its saved copies of this site's files, then it goes back.
+/reset-cache.html
+  Clear-Site-Data: "cache"
+  Cache-Control: no-store
+  X-Robots-Tag: noindex
+/reset-cache
+  Clear-Site-Data: "cache"
+  Cache-Control: no-store
+  X-Robots-Tag: noindex
+
+# v18: member pages and TMVS Studio are never cached or indexed
+/account.html
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex, nofollow
+/account
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex, nofollow
+/studio/*
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex, nofollow, noai, noimageai
+/members-config.js
+  Cache-Control: no-cache
