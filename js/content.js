@@ -131,6 +131,19 @@ var SHENANIGANS = [
       "shenanigans/005/005.webp",
       "shenanigans/005/006.webp"
     ]
+  },
+  {
+    number: 6,
+    title: "There Are 2 Rins?",
+    status: "",
+    pages: [
+      "shenanigans/006/001.webp",
+      "shenanigans/006/002.webp",
+      "shenanigans/006/003.webp",
+      "shenanigans/006/004.webp",
+      "shenanigans/006/005.webp",
+      "shenanigans/006/006.webp"
+    ]
   }
 ];
 

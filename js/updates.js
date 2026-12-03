@@ -9,6 +9,18 @@
 */
 var UPDATES = [
   {
+    version: "v18.1",
+    date: "2026-12-03",
+    title: "Shenanigans Issue #6: There Are 2 Rins?",
+    items: [
+      "<strong>Shenanigans Issue #6, “There Are 2 Rins?”:</strong> Rin is still stuck with his cast (in a GAG skit!) when the panel border rips open and out steps Flippy: another Rin, one who knows he’s in a manga. Two Rins, one fourth wall, and a contest only one of them can win. Then Flippy snaps his fingers, and for one panel, fiction stops. Six pages, including the cover.",
+      "Where did Rin’s crutches go? Nobody knows. Read it again."
+    ],
+    links: [
+      { href: "shenanigans.html?ch=6", text: "Read Issue #6" }
+    ]
+  },
+  {
     version: "v18",
     date: "2026-12-02",
     title: "Version 18: become an official member",
