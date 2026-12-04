@@ -11,6 +11,8 @@
     light novel chapters and What's new posts
   - reading stats for TMVS Studio (page views, finished chapters, shares). Browsers set to
     "Do Not Track" or "Global Privacy Control" are never counted.
+  - v19: a notification bell (replies, @mentions, team replies, announcements, new releases, account notices)
+    and links straight to a comment: any page + ?comment=123 opens the comments with that one highlighted.
 
   Things that can be liked or commented on are called "targets":
     manga/1  manga/1/p/12  shenanigans/2  shenanigans/2/p/3  novel/3  news/v18
@@ -43,7 +45,13 @@
     telegram: I('<path d="M21 4 2.8 11.1l5.6 1.8L19 6.2l-8.2 8 .1 5.3 3-3.6 4.3 3.2z"/>'),
     flag: I('<path d="M5 21V4M5 4.5h12l-2.5 4 2.5 4H5"/>'),
     studio: I('<rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 20.5h8M7.5 13.5v-3M11 13.5V8M14.5 13.5v-2M18 13.5V9.5"/>'),
-    logout: I('<path d="M9.5 4.5H5v15h4.5M14 8l4 4-4 4M18 12H9"/>')
+    logout: I('<path d="M9.5 4.5H5v15h4.5M14 8l4 4-4 4M18 12H9"/>'),
+    bell: I('<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>'),
+    gear: I('<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>'),
+    megaphone: I('<path d="M3.5 10v4h3l7 4.5v-13l-7 4.5z"/><path d="M17 9a4 4 0 0 1 0 6M6.5 14l1 5h2.5l-1-4.4"/>'),
+    star: I('<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>'),
+    shield: I('<path d="M12 3.5l7.5 3v5.5c0 4.4-3.2 7.7-7.5 9-4.3-1.3-7.5-4.6-7.5-9V6.5z"/>'),
+    check: I('<path d="M4.5 12.5l5 5L19.5 7"/>')
   };
 
   /* ---------------------------------------------------------------- state */
@@ -464,6 +472,7 @@
     if (!tools || !ON) return;
     var btn = el('<button type="button" class="icon-btn account-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Log in or join">' + ICON.user + '</button>');
     tools.insertBefore(btn, tools.firstChild);
+    Notif.mount(tools, btn);
     var menu = el('<div class="mv-menu" role="menu" hidden></div>');
     d.body.appendChild(menu);
     function place() { var r = btn.getBoundingClientRect(); menu.style.top = (r.bottom + 8) + 'px'; menu.style.right = Math.max(8, innerWidth - r.right) + 'px'; }
@@ -493,9 +502,11 @@
           '<div class="mv-menu-head">' + avatar(a) + '<div><strong>' + esc(a.name) + '</strong>' + (p ? '<small>@' + esc(p.username) + '</small>' : '') +
           (p && p.age_ok ? '<span class="mv-badge">Official member</span>' : '') + '</div></div>' +
           '<a role="menuitem" href="account.html">' + ICON.user + '<span>My account</span></a>' +
+          '<button role="menuitem" type="button" data-notifs>' + ICON.bell + '<span>Notifications</span></button>' +
           (p && p.staff ? '<a role="menuitem" href="studio/">' + ICON.studio + '<span>TMVS Studio</span></a>' : '') +
           '<button role="menuitem" type="button" data-out>' + ICON.logout + '<span>Log out</span></button>';
         $('[data-out]', menu).addEventListener('click', function () { close(); signOut(); });
+        $('[data-notifs]', menu).addEventListener('click', function (e) { e.stopPropagation(); close(); Notif.open(); });
         if (dBtn) dBtn.textContent = 'My account';
       } else {
         btn.innerHTML = ICON.user; btn.classList.remove('is-in'); btn.setAttribute('aria-label', 'Log in or join'); close();
@@ -503,6 +514,158 @@
       }
     });
   }
+
+  /* ---------------------------------------------------------------- notifications (the bell) */
+  var Notif = (function () {
+    var btn, panel, listEl, moreBtn, count = 0, items = [], more = false, timer = null, loadedOnce = false, lastTop = null;
+    var baseTitle = d.title.replace(/^\(\d+\+?\)\s*/, '');
+    var inStudio = /\/studio\//.test(location.pathname);
+    var root0 = inStudio ? '../' : '';
+    // the cast hands out the news: a face for each kind of notice
+    var FACE = { welcome: 'rin', release: 'rin', announcement: 'kurosaki', comment_hidden: 'kigiraya', comment_removed: 'kigiraya', comment_restored: 'kigiraya',
+                 ban: 'kigiraya', unban: 'kigiraya', role: 'eira', report: 'kigiraya' };
+    var KIND = { reply: 'Reply', team_reply: 'The team replied', mention: 'Mention', announcement: 'Announcement', release: 'New release', welcome: 'Welcome',
+                 comment_hidden: 'From the team', comment_removed: 'From the team', comment_restored: 'From the team', ban: 'Your account', unban: 'Your account', role: 'Your account', report: 'For the team' };
+
+    function href(n) {
+      var u = n.url || '';
+      if (!u) return '';
+      if (/^https:\/\//.test(u)) return u;
+      if (!/^[A-Za-z0-9][A-Za-z0-9._~\/?=&#%+-]*$/.test(u)) return '';     // only links to pages of this website
+      if (n.comment_id && (n.kind === 'reply' || n.kind === 'team_reply' || n.kind === 'mention' || n.kind === 'comment_hidden' || n.kind === 'comment_restored')) {
+        var hashAt = u.indexOf('#'), hash = hashAt >= 0 ? u.slice(hashAt) : ''; if (hashAt >= 0) u = u.slice(0, hashAt);
+        u += (u.indexOf('?') >= 0 ? '&' : '?') + 'comment=' + n.comment_id + hash;
+      }
+      return root0 + u;
+    }
+    function plain(t) { return String(t || '').replace(/\|\|([\s\S]+?)\|\|/g, '▒▒▒'); }   // spoilers stay hidden in the preview
+    function pic(n) {
+      if (n.image && n.src === 'b') {
+        var im = /^https:\/\//.test(n.image) ? n.image : root0 + n.image.replace(/^\//, '');
+        return '<img class="mv-n-pic" src="' + esc(im) + '" alt="" loading="lazy">';
+      }
+      if (FACE[n.kind]) {
+        return '<img class="mv-av mv-n-face" src="' + root0 + 'img/face-' + FACE[n.kind] + '.webp" alt="" loading="lazy">';
+      }
+      return avatar(n.actor || { name: '?' });
+    }
+    function row(n, i) {
+      var link = href(n);
+      var tag = link ? 'a' : 'div';
+      return '<li class="mv-n' + (n.read ? '' : ' is-unread') + ' mv-n--' + esc(n.kind) + '">' +
+        '<' + tag + ' class="mv-n-link" data-i="' + i + '"' + (link ? ' href="' + esc(link) + '"' : ' tabindex="0" role="button"') + '>' +
+        pic(n) +
+        '<span class="mv-n-text"><span class="mv-n-kind">' + esc(KIND[n.kind] || 'Notice') + (n.actor && (n.kind === 'team_reply' || n.src === 'b') ? ' · ' + esc(n.actor.name) : '') + '</span>' +
+        '<strong>' + esc(n.title) + '</strong>' +
+        (n.body ? '<span class="mv-n-body">' + esc(plain(n.body)).slice(0, 400) + '</span>' : '') +
+        '<time datetime="' + esc(n.created_at) + '" title="' + esc(fullDate(n.created_at)) + '">' + ago(n.created_at) + '</time></span>' +
+        (n.read ? '' : '<span class="mv-n-dot" aria-label="Unread"></span>') +
+        '</' + tag + '></li>';
+    }
+    function setCount(c) {
+      var was = count; count = Math.max(0, +c || 0);
+      if (!btn) return;
+      var b = $('.mv-bell-n', btn);
+      b.textContent = count > 99 ? '99+' : String(count); b.hidden = !count;
+      btn.setAttribute('aria-label', count ? 'Notifications: ' + count + ' unread' : 'Notifications');
+      d.title = (count ? '(' + (count > 99 ? '99+' : count) + ') ' : '') + baseTitle;
+      if (count > was && loadedOnce && panel.hidden) {
+        btn.classList.remove('mv-ring'); void btn.offsetWidth; btn.classList.add('mv-ring');
+        sb.rpc('my_notifications', { p_before: null, p_limit: 1 }).then(function (r) {
+          var n = r.data && r.data.items && r.data.items[0];
+          if (n && !n.read && n.created_at !== lastTop) { lastTop = n.created_at; toast('🔔 ' + esc(n.title), 5000); }
+        });
+      }
+      loadedOnce = true;
+    }
+    var off = false;
+    function poll() {
+      if (off || !state.user || d.hidden) return;
+      sb.rpc('notif_unread_count').then(function (r) {
+        if (!r.error) { setCount(r.data); return; }
+        // the database hasn't had the v19 update yet: keep the bell out of the way until it has
+        if (/function|schema cache|not find/i.test(r.error.message || '')) { off = true; btn.hidden = true; clearInterval(timer); }
+      });
+    }
+    function render() {
+      if (!items.length) {
+        listEl.innerHTML = '<li class="mv-n-empty"><img class="mv-av" src="' + root0 + 'img/face-rin.webp" alt=""><p><strong>Nothing yet!</strong> Replies to your comments, new chapters and news from the team will show up here.</p></li>';
+      } else listEl.innerHTML = items.map(row).join('');
+      moreBtn.hidden = !more;
+      $('[data-allread]', panel).disabled = !count;
+    }
+    function load(next) {
+      var before = next && items.length ? items[items.length - 1].created_at : null;
+      if (!next) { listEl.innerHTML = '<li class="mv-n-empty"><p>Loading…</p></li>'; }
+      return sb.rpc('my_notifications', { p_before: before, p_limit: 15 }).then(function (r) {
+        if (r.error) { listEl.innerHTML = '<li class="mv-n-empty"><p>Notifications couldn’t load. Please try again.</p></li>'; return; }
+        var x = r.data || { items: [] };
+        items = next ? items.concat(x.items || []) : (x.items || []);
+        more = !!x.more; setCount(x.unread); render();
+        if (items[0]) lastTop = items[0].created_at;
+      });
+    }
+    function markRead(n) {
+      if (n.read) return Promise.resolve();
+      n.read = true;
+      var args = n.src === 'b' ? { p_ids: null, p_broadcasts: [n.id] } : { p_ids: [n.id], p_broadcasts: null };
+      return sb.rpc('mark_notifications_read', args).then(function (r) { if (r.data) setCount(r.data.unread); }, function () {});
+    }
+    function place() {
+      var r = btn.getBoundingClientRect();
+      panel.style.top = (r.bottom + 8) + 'px';
+      panel.style.right = Math.max(8, innerWidth - r.right - 40) + 'px';
+    }
+    function open() { place(); panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); load(false); }
+    function close() { if (!panel || panel.hidden) return; panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+
+    function mount(tools, before) {
+      btn = el('<button type="button" class="icon-btn mv-bell" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications" hidden>' + ICON.bell + '<span class="mv-bell-n" hidden>0</span></button>');
+      tools.insertBefore(btn, before || tools.firstChild);
+      panel = el('<section class="mv-notif" role="dialog" aria-label="Notifications" hidden>' +
+        '<header class="mv-notif-head"><h2>Notifications</h2><div>' +
+        '<button type="button" class="mv-linkbtn" data-allread>Mark all as read</button>' +
+        '<a class="mv-notif-gear" href="' + root0 + 'account.html#notifications" aria-label="Notification settings" title="Notification settings">' + ICON.gear + '</a></div></header>' +
+        '<ul class="mv-n-list"></ul><button type="button" class="btn mv-n-more" hidden>Show older</button></section>');
+      d.body.appendChild(panel);
+      listEl = $('.mv-n-list', panel); moreBtn = $('.mv-n-more', panel);
+      btn.addEventListener('click', function (e) { e.stopPropagation(); if (panel.hidden) open(); else close(); });
+      d.addEventListener('click', function (e) { if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) close(); });
+      d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { close(); btn.focus(); } });
+      addEventListener('resize', function () { if (!panel.hidden) place(); });
+      moreBtn.addEventListener('click', function () { load(true); });
+      $('[data-allread]', panel).addEventListener('click', function () {
+        sb.rpc('mark_notifications_read', { p_ids: null, p_broadcasts: null }).then(function (r) {
+          items.forEach(function (n) { n.read = true; }); setCount(r.data ? r.data.unread : 0); render();
+        });
+      });
+      listEl.addEventListener('click', function (e) {
+        var a = e.target.closest('.mv-n-link'); if (!a) return;
+        var n = items[+a.dataset.i]; if (!n) return;
+        var go = a.getAttribute('href');
+        if (go) {
+          e.preventDefault();
+          var same = new URL(go, location.href); same.hash = '';
+          markRead(n).then(function () {
+            close();
+            // already on that page (e.g. a reply on the page you're reading): open the comment without reloading
+            if (/[?&]comment=\d+/.test(go) && same.pathname === location.pathname) { history.pushState(null, '', go); commentLink(); }
+            else location.href = go;
+          });
+        } else { markRead(n).then(render); }
+      });
+      listEl.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('div.mv-n-link')) { e.preventDefault(); e.target.click(); } });
+      on(function (s) {
+        btn.hidden = !s.user || off;
+        clearInterval(timer);
+        if (!s.user) { close(); setCount(0); d.title = baseTitle; return; }
+        poll(); timer = setInterval(poll, 60000);
+      });
+      d.addEventListener('visibilitychange', function () { if (!d.hidden) poll(); });
+      addEventListener('focus', poll);
+    }
+    return { mount: mount, open: function () { if (btn && !btn.hidden) open(); }, refresh: poll };
+  })();
 
   /* ---------------------------------------------------------------- share */
   var shareDlg = null;
@@ -591,7 +754,7 @@
       '<button type="button" class="btn mv-more" hidden>Show more comments</button>' +
       '</section>');
     var list = $('.mv-list', sec), more = $('.mv-more', sec), empty = $('.mv-empty', sec), compose = $('.mv-compose', sec);
-    var oldest = null, loaded = false, loading = false;
+    var oldest = null, loaded = false, loading = false, skipId = null;
     Stats.sub(target, function (v) { $('.mv-count', sec).textContent = v.comments ? '(' + n(v.comments) + ')' : ''; });
 
     function item(c, isReply) {
@@ -633,13 +796,14 @@
         var byParent = {};
         (x.replies || []).forEach(function (rp) { (byParent[rp.parent_id] = byParent[rp.parent_id] || []).push(rp); });
         (x.comments || []).forEach(function (c) {
+          if (c.id === skipId) { oldest = c.id; return; }        // already shown at the top (from a notification)
           var li = item(c, false); list.appendChild(li);
           if (byParent[c.id]) addReplies(li, byParent[c.id]);
           oldest = c.id;
         });
         if (oldest === null) (x.orphans || []).forEach(function (c) { list.appendChild(item(c, false)); });
         more.hidden = !x.more;
-        empty.hidden = list.children.length > 0;
+        empty.hidden = list.children.length > 0 || !!skipId;
       }, function () { loading = false; });
     }
     more.addEventListener('click', load);
@@ -701,8 +865,19 @@
       }));
     }
 
-    list.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-a]'); if (!b) return;
+    // a comment someone was sent to (from a notification or a shared link): shown first, highlighted
+    if (o.focus) {
+      var f = o.focus, fb = el('<div class="mv-focus"><p class="mv-focus-label">' + esc(o.focusLabel || 'The comment from your notification') + '</p><ol class="mv-list"></ol></div>');
+      var host = f.top || f.comment, topLi = item(host, false);
+      $('.mv-list', fb).appendChild(topLi);
+      if (f.top) { $('.mv-replies', topLi).dataset.open = '1'; addReplies(topLi, f.replies || []); skipId = f.top.id; }
+      var hit = $('.mv-c[data-id="' + f.focus + '"]', fb); if (hit) hit.classList.add('is-focus');
+      sec.insertBefore(fb, list);
+      sec.focusEl = hit || topLi;
+    }
+
+    sec.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-a]'); if (!b || !sec.contains(b)) return;
       var li = b.closest('.mv-c'), c = li._c, act = b.dataset.a;
       var top = li.classList.contains('mv-c--reply') ? li.parentNode.closest('.mv-c') : li;
       if (act === 'reply') {
@@ -748,6 +923,10 @@
       if (off && !sec.isConnected && sec._wasIn) { off(); return; }
       if (sec.isConnected) sec._wasIn = true;
       renderCompose(); if (loaded) { list.textContent = ''; oldest = null; load(); }
+      var fl = $('.mv-focus', sec); if (fl && state.user) $$('.mv-c', fl).forEach(function (x) {   // the "Report" / "Remove" buttons depend on who's signed in
+        var acts = $(':scope > .mv-c-main > .mv-c-acts', x); var c = x._c;
+        if (acts && c && !c.mine && !$('[data-a="report"]', acts)) acts.insertAdjacentHTML('beforeend', '<button type="button" data-a="report">Report</button>');
+      });
     });
     // load the comments when they come into view (saves data for readers who never scroll that far)
     sec.load = function () { if (!loaded) load(); };
@@ -761,15 +940,33 @@
 
   // Comments for one page, in a panel that slides up
   var drawer = null;
-  function openComments(target, heading, url) {
+  function openComments(target, heading, url, focus) {
     if (!drawer) drawer = dialog('mv-drawer', 'Comments');
     drawer.innerHTML = '<div class="mv-dlg-head"><h2>' + esc(heading) + '</h2><button type="button" class="icon-btn" data-close aria-label="Close comments">' + ICON.close + '</button></div>';
     var body = el('<div class="mv-drawer-body"></div>');
     body.appendChild(bar(target, { title: heading, url: url }));
-    body.appendChild(thread(target, { eager: true, heading: 'Comments' }));
+    var th = thread(target, { eager: true, heading: 'Comments', focus: focus });
+    body.appendChild(th);
     drawer.appendChild(body);
     $('[data-close]', drawer).addEventListener('click', function () { drawer.close(); });
     show(drawer);
+    if (th.focusEl) setTimeout(function () { th.focusEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 250);
+  }
+
+  // Links straight to a comment: any page + ?comment=123 (used by notifications)
+  function commentLink() {
+    var q = new URLSearchParams(location.search), id = parseInt(q.get('comment'), 10);
+    if (!id) return;
+    q.delete('comment');
+    var clean = location.pathname + (q.toString() ? '?' + q.toString() : '') + location.hash;
+    history.replaceState(history.state, '', clean);
+    readyP.then(function () { return sb.rpc('comment_context', { p_id: id }); }).then(function (r) {
+      var ctx = r && r.data;
+      if (!ctx) { toast('That comment isn’t there any more.'); return; }
+      var t = window.describeTarget ? describeTarget(ctx.target) : null;
+      var heading = t && t.title ? t.title : ctx.label;
+      setTimeout(function () { openComments(ctx.target, heading, location.origin + clean, ctx); }, 350);
+    }, function () {});
   }
 
   /* ---------------------------------------------------------------- where things go on each page */
@@ -902,6 +1099,8 @@
     if (!ON) return;                      // members-config.js not filled in yet: the site works exactly as before
     headerUI();
     homeUI();
+    commentLink();
+    addEventListener('popstate', function () { if (/[?&]comment=\d+/.test(location.search)) commentLink(); });
     if (window.READER) readerUI();        // counts its own view
     else if (novelUI()) {}                // counts its own view
     else { updatesUI(); track('view', null); }
@@ -912,6 +1111,7 @@
   window.MVS = {
     on: on, ready: readyP, state: state, get sb() { return sb; }, enabled: ON, ERR: ERR, ICON: ICON,
     authForm: authForm, finishForm: finishForm, openAuth: openAuth, signOut: signOut, authError: authError,
-    toast: toast, avatar: avatar, esc: esc, ago: ago, fullDate: fullDate, el: el, goBack: goBackIfWaiting, track: track
+    toast: toast, avatar: avatar, esc: esc, ago: ago, fullDate: fullDate, el: el, goBack: goBackIfWaiting, track: track,
+    openNotifications: function () { Notif.open(); }, refreshNotifications: function () { Notif.refresh(); }
   };
 })();

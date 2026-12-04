@@ -1,19 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lights="off">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark light">
   <meta name="robots" content="noindex, nofollow">
   <title>TMVS Studio</title>
   <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="studio.css?v=824e209d59">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Comic+Neue:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script>try { var L = localStorage.getItem('stLights'); if (L) document.documentElement.dataset.lights = L; } catch (e) {}</script>
+  <link rel="stylesheet" href="studio.css?v=6026fe61b6">
 </head>
 <body>
+  <div class="st-desk" aria-hidden="true">
+    <span class="st-lamp"></span>
+    <span class="st-splat st-splat--1"></span><span class="st-splat st-splat--2"></span><span class="st-splat st-splat--3"></span>
+  </div>
   <div id="studio" class="st-app">
     <header class="st-top">
-      <a class="st-logo" href="./" aria-label="TMVS Studio home"><span class="st-mark" aria-hidden="true">M</span><span>TMVS <b>Studio</b></span></a>
+      <a class="st-logo" href="./" aria-label="TMVS Studio home">
+        <span class="st-clap" aria-hidden="true"><svg viewBox="0 0 32 28"><path class="arm" d="M2 9 L28 2 L29.5 7.5 L3.5 14.5Z"/><rect x="3" y="12" width="26" height="14" rx="1.5"/><path class="stripe" d="M6 3.5l3 5.4M12 2l3 5.4M18 .5l3 5.4M24-1l3 5.4"/></svg></span>
+        <span>TMVS <b>Studio</b></span>
+      </a>
+      <div class="st-onair" id="st-onair" role="status" title="Readers on the website in the last 30 minutes" hidden>
+        <span class="st-onair-sign">ON AIR</span><span class="st-onair-n" id="st-onair-n"></span>
+      </div>
       <div class="st-top-tools">
+        <span class="st-clock" id="st-clock" aria-hidden="true"></span>
         <label class="st-range" hidden><span class="sr-only">Time range</span>
           <select id="st-range">
             <option value="7">Last 7 days</option>
@@ -22,20 +37,50 @@
             <option value="365">Last 365 days</option>
           </select>
         </label>
-        <a class="st-btn st-btn--ghost" href="../index.html">View site ↗</a>
+        <button class="st-iconbtn st-lights" id="st-lights" type="button" aria-pressed="false" title="Lights on / off">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>
+          <span class="sr-only">Studio lights</span>
+        </button>
+        <span class="st-bellwrap" id="st-bellwrap" hidden>
+          <button class="st-iconbtn st-bell" id="st-bell" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>
+            <span class="st-bell-n" id="st-bell-n" hidden></span>
+          </button>
+        </span>
+        <a class="st-btn st-btn--ghost st-viewsite" href="../index.html" target="_blank" rel="noopener">View site ↗</a>
         <span class="st-me" id="st-me"></span>
       </div>
     </header>
     <nav class="st-side" id="st-nav" aria-label="Studio sections" hidden>
       <a href="#dashboard" data-view="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="4.5"/><rect x="13.5" y="11" width="7" height="9.5"/><rect x="3.5" y="13.5" width="7" height="7"/></svg><span>Dashboard</span></a>
+      <a href="#content" data-view="content"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="1.5"/><path d="M10 9.5v5l4.5-2.5z"/></svg><span>Content</span></a>
       <a href="#analytics" data-view="analytics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17M6 16.5l4-5 3.5 3 5-7"/></svg><span>Analytics</span></a>
-      <a href="#content" data-view="content"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h10l4 4v13H5z M15 3.5v4h4 M8.5 12h7M8.5 16h7"/></svg><span>Content</span></a>
-      <a href="#members" data-view="members"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 19.5c.8-3.3 3.2-5 6-5s5.2 1.7 6 5M16 5.5a3.5 3.5 0 0 1 0 6.5M18 14.8c1.5.8 2.6 2.4 3 4.7"/></svg><span>Members</span></a>
       <a href="#comments" data-view="comments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-4.5 4v-4H4z"/></svg><span>Comments</span><span class="st-pill" id="st-reports" hidden></span></a>
+      <a href="#posts" data-view="posts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10v4h3l7 4.5v-13l-7 4.5z"/><path d="M17 9a4 4 0 0 1 0 6M6.5 14l1 5h2.5l-1-4.4"/></svg><span>Posts</span></a>
+      <a href="#members" data-view="members"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 19.5c.8-3.3 3.2-5 6-5s5.2 1.7 6 5M16 5.5a3.5 3.5 0 0 1 0 6.5M18 14.8c1.5.8 2.6 2.4 3 4.7"/></svg><span>Members</span></a>
+      <div class="st-crew" aria-label="On set today">
+        <p class="st-crew-title">On set today</p>
+        <ul>
+          <li><img src="../img/face-rin.webp" alt=""><span><b>Rin</b> Camera &amp; stunts</span></li>
+          <li><img src="../img/face-eira.webp" alt=""><span><b>Eira</b> Stats &amp; science</span></li>
+          <li><img src="../img/face-kigiraya.webp" alt=""><span><b>O-ji-san</b> Security</span></li>
+          <li><img src="../img/face-kurosaki.webp" alt=""><span><b>Hashi-san</b> Producer</span></li>
+        </ul>
+      </div>
     </nav>
     <main class="st-main" id="st-main" tabindex="-1">
-      <p class="st-loading">Loading TMVS Studio…</p>
+      <div class="st-loading"><img src="../img/run-rin.webp" alt=""><p>Loading TMVS Studio…</p></div>
     </main>
+  </div>
+  <section class="st-notif" id="st-notif" role="dialog" aria-label="Notifications" hidden>
+    <header><h2>Notifications</h2><button class="st-linkbtn" type="button" id="st-notif-all">Mark all as read</button></header>
+    <ul id="st-notif-list"></ul>
+  </section>
+  <div class="st-scene" id="st-scene" aria-hidden="true" hidden>
+    <div class="st-scene-board">
+      <svg class="st-scene-arm" viewBox="0 0 300 46" preserveAspectRatio="none"><rect width="300" height="46"/><path d="M20 0l26 46M80 0l26 46M140 0l26 46M200 0l26 46M260 0l26 46"/></svg>
+      <div class="st-scene-body"><span>TMVS STUDIO</span><strong id="st-scene-name">Dashboard</strong><small id="st-scene-take">Scene 1 · Take 1</small></div>
+    </div>
   </div>
   <div class="st-tip" id="st-tip" role="tooltip" hidden></div>
   <div class="st-toast" id="st-toast" role="status" aria-live="polite" hidden></div>
@@ -43,8 +88,9 @@
   <script src="../js/vendor/supabase.js?v=cf704aeb7b"></script>
   <script src="../js/chapters.js?v=e4ab3b6df0"></script>
   <script src="../js/content.js?v=349ddb0b4c"></script>
-  <script src="../js/updates.js?v=b4a30682e1"></script>
+  <script src="../js/updates.js?v=e8a36b0cce"></script>
+  <script src="../js/characters.js?v=4257b344f0"></script>
   <script src="../js/targets.js?v=95abc991d9"></script>
-  <script src="studio.js?v=69e90c39ad"></script>
+  <script src="studio.js?v=02df949916"></script>
 </body>
 </html>

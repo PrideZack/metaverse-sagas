@@ -17,6 +17,17 @@ Live address: https://metaverse-sagas.xyz
 
 File names: lowercase, no spaces or brackets.
 
+## v19 (4 Dec 2026): notifications and a new TMVS Studio
+- Database: run "v18 setup/v19-notifications.sql" once in Supabase (SQL Editor), after schema.sql. It adds the notifications,
+  broadcasts (announcements and release alerts) and broadcast_reads tables, triggers that create notifications by themselves
+  (replies, @mentions, team replies, hidden/removed/restored comments, bans, roles, welcome, reports for the team) and the functions below.
+- Website: js/members.js adds the bell (next to the account button), polls notif_unread_count every minute, and opens
+  ?comment=123 links (comment_context) with that comment highlighted. Settings are on account.html#notifications (js/account.js).
+- TMVS Studio (studio/): Dashboard (realtime, latest releases, latest comments, latest post), Content (everything on the site,
+  each title opens the real page), Analytics, Comments (reply as the team, not-replied-to, reported, hidden, banned, team log),
+  Posts (announcements and release alerts to every member), Members. Looks like Rin and the team's studio: "Lights on" switch,
+  ON AIR sign (lit when someone read the site in the last 30 minutes), monitors for the charts.
+
 ## v18 (2 Dec 2026): member accounts, likes, comments, sharing, TMVS Studio
 - Member accounts run on Supabase. Settings: members-config.js (top of the site, not in js/). While its url and key are empty,
   the site works exactly like v17 (no log-in button, no likes or comments).

@@ -9,6 +9,19 @@
 */
 var UPDATES = [
   {
+    version: "v19",
+    date: "2026-12-04",
+    title: "Version 19: notifications",
+    items: [
+      "<strong>The bell 🔔:</strong> members now get notifications at the top of every page: when someone replies to your comment or @mentions you, when the TMVS team replies to you, when a new chapter or issue comes out, and when the team has news.",
+      "<strong>Straight to the comment:</strong> tap a reply notification and the comments open with that comment highlighted, right on the page it’s about.",
+      "<strong>You choose:</strong> switch each kind of notification on or off in My account. The number on the bell shows in your browser tab too."
+    ],
+    links: [
+      { href: "account.html#notifications", text: "Notification settings" }
+    ]
+  },
+  {
     version: "v18.1",
     date: "2026-12-03",
     title: "Shenanigans Issue #6: There Are 2 Rins?",

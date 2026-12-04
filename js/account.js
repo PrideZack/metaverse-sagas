@@ -73,6 +73,32 @@
     if (p.banned) hero.insertAdjacentHTML('afterbegin', '<p class="acct-notice">Your account can’t like or comment ' +
       (p.banned_until ? 'until ' + when(p.banned_until) : 'any more') + (p.ban_reason ? ' (' + esc(p.ban_reason) + ')' : '') + '. You can still read everything.</p>');
 
+    // notifications (v19)
+    var cn = card('Notifications'); cn.id = 'notifications';
+    cn.insertAdjacentHTML('beforeend', '<p>Choose what the bell <span aria-hidden="true">🔔</span> at the top of every page tells you about.</p><ul class="acct-toggles"><li><p class="acct-wait">Loading…</p></li></ul>' +
+      '<p class="mv-fine">Notices about your account (for example if the team hides one of your comments) always come through.</p>' +
+      '<div class="mv-row" style="margin-top:1rem"><button class="btn" type="button" data-opennotifs>Open my notifications</button></div>');
+    cn.querySelector('[data-opennotifs]').addEventListener('click', function (e) { e.stopPropagation(); scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(M.openNotifications, 300); });
+    var KINDS = [['replies', 'Replies to my comments', 'Including replies from the TMVS team.'], ['mentions', 'When someone @mentions me', 'Like @' + p.username + ' in a comment.'],
+      ['releases', 'New chapters and issues', 'When a new manga chapter, Shenanigans issue, light novel chapter or GO! GO! Book comes out.'],
+      ['announcements', 'Announcements from the team', 'News and behind-the-scenes posts from Project SAKKA.']];
+    sb.rpc('my_notify_settings').then(function (r) {
+      var set = r.data || {};
+      var ul = cn.querySelector('.acct-toggles');
+      ul.innerHTML = KINDS.map(function (k) {
+        return '<li><label><input type="checkbox" data-k="' + k[0] + '"' + (set[k[0]] !== false ? ' checked' : '') + '><span><strong>' + esc(k[1]) + '</strong><small>' + esc(k[2]) + '</small></span></label></li>';
+      }).join('');
+      ul.addEventListener('change', function (e) {
+        var box = e.target.closest('[data-k]'); if (!box) return;
+        var patch = {}; patch[box.dataset.k] = box.checked;
+        sb.rpc('set_notify_settings', { p: patch }).then(function (x) {
+          if (x.error || !(x.data || {}).ok) { box.checked = !box.checked; M.toast('Couldn’t save that. Please try again.'); return; }
+          M.toast(box.checked ? 'Turned on.' : 'Turned off.'); M.refreshNotifications();
+        });
+      });
+    });
+    if (location.hash === '#notifications') setTimeout(function () { cn.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 200);
+
     // profile
     var c3 = card('Your profile');
     var f = el('<form class="mv-form" novalidate>' +
