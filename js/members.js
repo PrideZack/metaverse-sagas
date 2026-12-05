@@ -464,7 +464,11 @@
     show(finishDlg);
   }
 
-  function signOut() { if (sb) return sb.auth.signOut().then(function () { toast('You’re logged out.'); }); }
+  function signOut() {
+    if (!sb) return;
+    var stop = window.TMVSPush ? window.TMVSPush.disable(sb).catch(function () {}) : Promise.resolve();
+    return stop.then(function () { return sb.auth.signOut(); }).then(function () { toast('You’re logged out.'); });
+  }
 
   /* ---------------------------------------------------------------- header button and menu */
   function headerUI() {
@@ -578,7 +582,7 @@
       }
       loadedOnce = true;
     }
-    var off = false;
+    var off = false, lastPushUser = null;
     function poll() {
       if (off || !state.user || d.hidden) return;
       sb.rpc('notif_unread_count').then(function (r) {
@@ -616,7 +620,27 @@
       panel.style.top = (r.bottom + 8) + 'px';
       panel.style.right = Math.max(8, innerWidth - r.right - 40) + 'px';
     }
-    function open() { place(); panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); load(false); }
+    function open() { place(); panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); load(false); pushRow(); }
+    // v20: pop-up notifications (js/push.js)
+    function pushRow() {
+      var box = $('.mv-n-push', panel), P = window.TMVSPush;
+      if (!P) { box.hidden = true; return; }
+      P.state().then(function (st) {
+        if (st === 'unsupported') { box.hidden = true; return; }
+        box.hidden = false;
+        box.innerHTML = st === 'on' ? '<span>🔔 Pop-ups are <b>on</b> in this browser.</span><button type="button" class="mv-linkbtn" data-push="off">Turn off</button>' :
+          st === 'denied' ? '<span>🔕 Pop-ups are blocked in this browser’s settings.</span>' :
+          st === 'ios-home' ? '<span>📱 Want pop-ups? Add this site to your Home Screen first (Share › Add to Home Screen).</span>' :
+          '<span>Get a pop-up even when the website is closed.</span><button type="button" class="btn btn-primary mv-n-pushbtn" data-push="on">Turn on pop-ups</button>';
+      });
+    }
+    function setPush(on) {
+      var P = window.TMVSPush; if (!P) return;
+      (on ? P.enable(sb) : P.disable(sb)).then(function (st) {
+        toast(st === 'on' ? '🔔 Pop-ups are on. You’ll get one for replies, mentions and new releases.' : 'Pop-ups are off in this browser.');
+        pushRow();
+      }, function (e) { toast(esc(P.message(e.message)), 8000); pushRow(); });
+    }
     function close() { if (!panel || panel.hidden) return; panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
 
     function mount(tools, before) {
@@ -626,6 +650,7 @@
         '<header class="mv-notif-head"><h2>Notifications</h2><div>' +
         '<button type="button" class="mv-linkbtn" data-allread>Mark all as read</button>' +
         '<a class="mv-notif-gear" href="' + root0 + 'account.html#notifications" aria-label="Notification settings" title="Notification settings">' + ICON.gear + '</a></div></header>' +
+        '<div class="mv-n-push" hidden></div>' +
         '<ul class="mv-n-list"></ul><button type="button" class="btn mv-n-more" hidden>Show older</button></section>');
       d.body.appendChild(panel);
       listEl = $('.mv-n-list', panel); moreBtn = $('.mv-n-more', panel);
@@ -634,6 +659,7 @@
       d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { close(); btn.focus(); } });
       addEventListener('resize', function () { if (!panel.hidden) place(); });
       moreBtn.addEventListener('click', function () { load(true); });
+      panel.addEventListener('click', function (e) { var b = e.target.closest('[data-push]'); if (b) { e.stopPropagation(); setPush(b.dataset.push === 'on'); } });
       $('[data-allread]', panel).addEventListener('click', function () {
         sb.rpc('mark_notifications_read', { p_ids: null, p_broadcasts: null }).then(function (r) {
           items.forEach(function (n) { n.read = true; }); setCount(r.data ? r.data.unread : 0); render();
@@ -660,11 +686,12 @@
         clearInterval(timer);
         if (!s.user) { close(); setCount(0); d.title = baseTitle; return; }
         poll(); timer = setInterval(poll, 60000);
+        if (window.TMVSPush && s.user.id !== lastPushUser) { lastPushUser = s.user.id; window.TMVSPush.resync(sb); }
       });
       d.addEventListener('visibilitychange', function () { if (!d.hidden) poll(); });
       addEventListener('focus', poll);
     }
-    return { mount: mount, open: function () { if (btn && !btn.hidden) open(); }, refresh: poll };
+    return { mount: mount, open: function () { if (btn && !btn.hidden) open(); }, refresh: poll, setPush: setPush };
   })();
 
   /* ---------------------------------------------------------------- share */
@@ -1112,6 +1139,6 @@
     on: on, ready: readyP, state: state, get sb() { return sb; }, enabled: ON, ERR: ERR, ICON: ICON,
     authForm: authForm, finishForm: finishForm, openAuth: openAuth, signOut: signOut, authError: authError,
     toast: toast, avatar: avatar, esc: esc, ago: ago, fullDate: fullDate, el: el, goBack: goBackIfWaiting, track: track,
-    openNotifications: function () { Notif.open(); }, refreshNotifications: function () { Notif.refresh(); }
+    openNotifications: function () { Notif.open(); }, refreshNotifications: function () { Notif.refresh(); }, setPush: function (on) { Notif.setPush(on); }
   };
 })();

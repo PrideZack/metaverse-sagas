@@ -53,3 +53,9 @@
   X-Robots-Tag: noindex, nofollow, noai, noimageai
 /members-config.js
   Cache-Control: no-cache
+
+# v20: the content lists (data/library.js and .json) change whenever TMVS Studio publishes, so browsers always check them
+/data/*
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache

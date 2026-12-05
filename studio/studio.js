@@ -143,7 +143,7 @@
           $('#st-out').addEventListener('click', function () { sb.auth.signOut(); });
           return;
         }
-        me = w; me.id = uid; shell(); route(); onAir(); Bell.start();
+        me = w; me.id = uid; shell(); startUploads(); route(); onAir(); Bell.start(); Push.studio();
       }).catch(fail);
     }, 0);
   });
@@ -159,8 +159,16 @@
     setInterval(onAir, 60000);
   }
   var VIEWS = { dashboard: dashboard, content: content, analytics: analytics, comments: comments, posts: posts, members: members };
-  var ORDER = ['dashboard', 'content', 'analytics', 'comments', 'posts', 'members'];
-  var NAMES = { dashboard: 'Dashboard', content: 'Content', analytics: 'Analytics', comments: 'Comments', posts: 'Posts', members: 'Members' };
+  var ORDER = ['dashboard', 'content', 'uploads', 'analytics', 'comments', 'posts', 'members'];
+  var NAMES = { dashboard: 'Dashboard', content: 'Content', uploads: 'Uploads', analytics: 'Analytics', comments: 'Comments', posts: 'Posts', members: 'Members' };
+  // v20: ＋ Create and the Uploads section live in studio-upload.js
+  var uploadsStarted = false;
+  function startUploads() {
+    if (uploadsStarted || !window.StudioUpload || !window.TMVSPKG) return; uploadsStarted = true;
+    window.StudioUpload({ sb: sb, rpc: rpc, me: function () { return me; }, toast: toast, esc: esc, main: main, site: site, ago: ago, dateLong: dateLong, num: num,
+      head: head, card: card, route: route,
+      addView: function (id, name, fn) { VIEWS[id] = fn; NAMES[id] = name; } });
+  }
   var takes = {}, lastView = null;
   function parseHash() {
     var h = (location.hash || '#dashboard').slice(1), q = '';
@@ -945,5 +953,27 @@
     d.addEventListener('visibilitychange', poll);
     return { start: function () { $('#st-bellwrap').hidden = false; poll(); clearInterval(timer); timer = setInterval(poll, 60000); } };
   })();
+  /* ---------------------------------------------------------------- v20: pop-ups for the team (js/push.js) */
+  var Push = {
+    studio: function () {
+      var box = $('#st-notif-push'), P = window.TMVSPush; if (!box || !P || Push.on) return; Push.on = true;
+      var draw = function () {
+        P.state().then(function (st) {
+          box.hidden = st === 'unsupported';
+          box.innerHTML = st === 'on' ? '<span>🔔 Pop-ups on in this browser (reports, replies, releases).</span><button class="st-linkbtn" type="button" data-push="off">Turn off</button>' :
+            st === 'denied' ? '<span>🔕 Pop-ups are blocked in this browser’s settings.</span>' :
+            st === 'ios-home' ? '<span>📱 Add the site to your Home Screen to get pop-ups on iPhone.</span>' :
+            '<span>Get a pop-up when a comment is reported, even with Studio closed.</span><button class="st-btn st-btn--sm st-btn--primary" type="button" data-push="on">Turn on pop-ups</button>';
+        });
+      };
+      box.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-push]'); if (!b) return; e.stopPropagation(); b.disabled = true;
+        (b.dataset.push === 'on' ? P.enable(sb) : P.disable(sb)).then(function (st) { toast(st === 'on' ? '🔔 Pop-ups are on for this browser.' : 'Pop-ups are off.'); draw(); },
+          function (er) { toast(P.message(er.message)); draw(); });
+      });
+      $('#st-bell').addEventListener('click', draw);
+      P.resync(sb); draw();
+    }
+  };
   function closeBell() { var p = $('#st-notif'); if (p && !p.hidden) { p.hidden = true; $('#st-bell').setAttribute('aria-expanded', 'false'); } }
 })();

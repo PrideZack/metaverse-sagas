@@ -317,3 +317,11 @@ dialog.mv-drawer { width: min(40rem, 100vw - 1.5rem); }
 .acct-toggles li:first-child label { border-top: 0; }
 .acct-toggles input { width: 1.3rem; height: 1.3rem; margin: .15rem 0 0; flex: none; accent-color: var(--ink); }
 .acct-toggles small { display: block; color: var(--muted); }
+
+/* v20: pop-up notifications switch (in the bell panel and on My account) */
+.mv-n-push { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .8rem; padding: .6rem .9rem .6rem 1rem;
+  background: var(--paper); border-bottom: 2px solid var(--ink); font-size: .86rem; }
+.mv-n-push[hidden] { display: none; }
+.mv-n-push .btn { padding: .35rem .8rem; min-height: 0; font-size: .85rem; }
+.acct-push { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: .8rem 1rem; margin: 0 0 1rem; border: 2px solid var(--ink); background: var(--paper); }
+.acct-push p { margin: 0; flex: 1 1 16rem; }

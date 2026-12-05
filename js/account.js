@@ -76,6 +76,7 @@
     // notifications (v19)
     var cn = card('Notifications'); cn.id = 'notifications';
     cn.insertAdjacentHTML('beforeend', '<p>Choose what the bell <span aria-hidden="true">🔔</span> at the top of every page tells you about.</p><ul class="acct-toggles"><li><p class="acct-wait">Loading…</p></li></ul>' +
+      '<div class="acct-push" hidden></div>' +
       '<p class="mv-fine">Notices about your account (for example if the team hides one of your comments) always come through.</p>' +
       '<div class="mv-row" style="margin-top:1rem"><button class="btn" type="button" data-opennotifs>Open my notifications</button></div>');
     cn.querySelector('[data-opennotifs]').addEventListener('click', function (e) { e.stopPropagation(); scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(M.openNotifications, 300); });
@@ -97,6 +98,26 @@
         });
       });
     });
+    // v20: pop-ups in this browser
+    function pushBox() {
+      var box = cn.querySelector('.acct-push'), P = window.TMVSPush; if (!P) return;
+      P.state().then(function (st) {
+        box.hidden = st === 'unsupported';
+        box.innerHTML = '<p><strong>Pop-up notifications</strong><br>' + (st === 'on' ? 'On in this browser: you get a pop-up even when the website is closed.' :
+          st === 'denied' ? 'Blocked in this browser’s settings. Allow notifications for this site there, then come back.' :
+          st === 'ios-home' ? 'On iPhone and iPad: tap Share › Add to Home Screen, open the site from your Home Screen, then turn them on.' :
+          'Get a pop-up on this device even when the website is closed.') + '</p>' +
+          (st === 'on' ? '<button class="btn" type="button" data-push="off">Turn off</button>' : st === 'off' ? '<button class="btn btn-primary" type="button" data-push="on">Turn on pop-ups</button>' : '');
+      });
+    }
+    cn.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-push]'); if (!b) return;
+      b.disabled = true;
+      (b.dataset.push === 'on' ? window.TMVSPush.enable(sb) : window.TMVSPush.disable(sb)).then(function (st) {
+        M.toast(st === 'on' ? '🔔 Pop-ups are on.' : 'Pop-ups are off in this browser.'); pushBox();
+      }, function (er) { M.toast(M.esc(window.TMVSPush.message(er.message)), 8000); pushBox(); });
+    });
+    pushBox();
     if (location.hash === '#notifications') setTimeout(function () { cn.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 200);
 
     // profile

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-lights="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="robots" content="noindex, nofollow">
+  <title>TMVS Packer · TMVS Studio</title>
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Comic+Neue:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script>try { var L = localStorage.getItem('stLights'); if (L) document.documentElement.dataset.lights = L; } catch (e) {}</script>
+  <link rel="stylesheet" href="studio.css?v=930ff55326">
+  <link rel="stylesheet" href="packer.css?v=045233744f">
+</head>
+<body class="pk-body">
+  <div class="st-desk" aria-hidden="true">
+    <span class="st-lamp"></span>
+    <span class="st-splat st-splat--1"></span><span class="st-splat st-splat--2"></span>
+  </div>
+  <header class="st-top pk-top">
+    <a class="st-logo" href="./" aria-label="Back to TMVS Studio">
+      <span class="st-clap" aria-hidden="true"><svg viewBox="0 0 32 28"><path class="arm" d="M2 9 L28 2 L29.5 7.5 L3.5 14.5Z"/><rect x="3" y="12" width="26" height="14" rx="1.5"/><path class="stripe" d="M6 3.5l3 5.4M12 2l3 5.4M18 .5l3 5.4M24-1l3 5.4"/></svg></span>
+      <span>TMVS <b>Packer</b></span>
+    </a>
+    <a class="st-linkbtn pk-back" href="./#uploads">← Back to Studio</a>
+  </header>
+  <main class="st-main pk-main" id="pk-main">
+    <div class="st-head"><div class="st-head-text"><h1 class="st-h1">Pack it up</h1>
+      <p class="st-sub">Turn pages, pictures or website files into one package. Then drop the package on Studio (＋ Create › Upload) and it lands in the right section by itself.</p></div>
+      <div class="st-cameo st-cameo--rin"><p class="st-bubble"><b>Rin:</b> Pick what you’re packing, drop the files, hit the big button. Even I can do it. Mostly.</p><img src="../img/peek-rin.webp" alt=""></div>
+    </div>
+
+    <section class="st-card">
+      <div class="st-card-head"><div><h2>1. What are you packing?</h2></div></div>
+      <div class="pk-types" id="pk-types" role="radiogroup" aria-label="Package type"></div>
+    </section>
+
+    <section class="st-card" id="pk-form" hidden></section>
+
+    <section class="st-card pk-out" id="pk-out" hidden>
+      <div class="st-card-head"><div><h2>3. Build the package</h2><p class="st-note" id="pk-out-note"></p></div></div>
+      <p class="st-msg" id="pk-msg"></p>
+      <div class="st-actions"><button class="st-btn st-btn--primary pk-go" type="button" id="pk-build">📦 Build package</button><span class="st-note" id="pk-progress"></span></div>
+      <div class="pk-done" id="pk-done" hidden></div>
+    </section>
+  </main>
+  <div class="st-toast" id="st-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../members-config.js"></script>
+  <script src="../js/vendor/supabase.js?v=cf704aeb7b"></script>
+  <script src="../js/vendor/jszip.min.js?v=2a8188d658"></script>
+  <script src="tmvs-packages.js?v=0b4f2adfa1"></script>
+  <script src="packer.js?v=43363522ba"></script>
+</body>
+</html>

@@ -18,6 +18,10 @@ var MEMBERS = {
   // Log-in buttons. Set one to false to hide it until you have switched it on in Supabase.
   providers: { google: false, discord: false },
 
+  // Pop-up notifications (v20): the public half of the website's push key. The private half is the
+  // VAPID_PRIVATE_KEY setting in Cloudflare. Leave this as it is.
+  push: { publicKey: "BN9-ZAcZqeOwwLWWF7xf6qy-owE3Z8dpZmqII21AbG7pIKo_T3vASQpfWNM1fMFDj5JeCPg0odwoCmlFMmz6kww" },
+
   // Members must be at least this old.
   minAge: 13
 };

@@ -7,11 +7,12 @@
   <meta name="robots" content="noindex, nofollow">
   <title>TMVS Studio</title>
   <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Comic+Neue:wght@400;700&amp;display=swap" rel="stylesheet">
   <script>try { var L = localStorage.getItem('stLights'); if (L) document.documentElement.dataset.lights = L; } catch (e) {}</script>
-  <link rel="stylesheet" href="studio.css?v=6026fe61b6">
+  <link rel="stylesheet" href="studio.css?v=930ff55326">
 </head>
 <body>
   <div class="st-desk" aria-hidden="true">
@@ -28,6 +29,14 @@
         <span class="st-onair-sign">ON AIR</span><span class="st-onair-n" id="st-onair-n"></span>
       </div>
       <div class="st-top-tools">
+        <span class="st-createwrap">
+          <button class="st-btn st-create" id="st-create" type="button" aria-haspopup="menu" aria-expanded="false" hidden><span aria-hidden="true">＋</span> Create</button>
+          <span class="st-create-menu" id="st-create-menu" role="menu" hidden>
+            <button type="button" role="menuitem" data-create="upload"><b>⬆️ Upload packages</b><small>Manga, Shenanigans, novel, GO! GO!, art, characters, news or website updates</small></button>
+            <button type="button" role="menuitem" data-create="post"><b>📣 Create post</b><small>An announcement or release alert for every member</small></button>
+            <button type="button" role="menuitem" data-create="packer"><b>📦 Open the Packer</b><small>Turn a folder of pages into a package</small></button>
+          </span>
+        </span>
         <span class="st-clock" id="st-clock" aria-hidden="true"></span>
         <label class="st-range" hidden><span class="sr-only">Time range</span>
           <select id="st-range">
@@ -54,6 +63,7 @@
     <nav class="st-side" id="st-nav" aria-label="Studio sections" hidden>
       <a href="#dashboard" data-view="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="4.5"/><rect x="13.5" y="11" width="7" height="9.5"/><rect x="3.5" y="13.5" width="7" height="7"/></svg><span>Dashboard</span></a>
       <a href="#content" data-view="content"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="1.5"/><path d="M10 9.5v5l4.5-2.5z"/></svg><span>Content</span></a>
+      <a href="#uploads" data-view="uploads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4M7.5 8.5 12 4l4.5 4.5M4.5 15v5h15v-5"/></svg><span>Uploads</span></a>
       <a href="#analytics" data-view="analytics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17M6 16.5l4-5 3.5 3 5-7"/></svg><span>Analytics</span></a>
       <a href="#comments" data-view="comments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-4.5 4v-4H4z"/></svg><span>Comments</span><span class="st-pill" id="st-reports" hidden></span></a>
       <a href="#posts" data-view="posts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10v4h3l7 4.5v-13l-7 4.5z"/><path d="M17 9a4 4 0 0 1 0 6M6.5 14l1 5h2.5l-1-4.4"/></svg><span>Posts</span></a>
@@ -74,6 +84,7 @@
   </div>
   <section class="st-notif" id="st-notif" role="dialog" aria-label="Notifications" hidden>
     <header><h2>Notifications</h2><button class="st-linkbtn" type="button" id="st-notif-all">Mark all as read</button></header>
+    <div class="st-notif-push" id="st-notif-push" hidden></div>
     <ul id="st-notif-list"></ul>
   </section>
   <div class="st-scene" id="st-scene" aria-hidden="true" hidden>
@@ -86,11 +97,16 @@
   <div class="st-toast" id="st-toast" role="status" aria-live="polite" hidden></div>
   <script src="../members-config.js"></script>
   <script src="../js/vendor/supabase.js?v=cf704aeb7b"></script>
-  <script src="../js/chapters.js?v=e4ab3b6df0"></script>
-  <script src="../js/content.js?v=349ddb0b4c"></script>
-  <script src="../js/updates.js?v=e8a36b0cce"></script>
-  <script src="../js/characters.js?v=4257b344f0"></script>
+  <script src="../data/library.js"></script>
+  <script src="../js/chapters.js?v=26b423a3e6"></script>
+  <script src="../js/content.js?v=3aa29cd837"></script>
+  <script src="../js/updates.js?v=5de47c8291"></script>
+  <script src="../js/characters.js?v=55c6935c4c"></script>
   <script src="../js/targets.js?v=95abc991d9"></script>
-  <script src="studio.js?v=02df949916"></script>
+  <script src="../js/vendor/jszip.min.js?v=2a8188d658"></script>
+  <script src="../js/push.js?v=5e05a23157"></script>
+  <script src="tmvs-packages.js?v=0b4f2adfa1"></script>
+  <script src="studio-upload.js?v=2831e51b78"></script>
+  <script src="studio.js?v=0d031107eb"></script>
 </body>
 </html>

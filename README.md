@@ -6,16 +6,33 @@ Live address: https://metaverse-sagas.xyz
 | What | Folder | Listed in |
 |---|---|---|
 | Home banner | img/kv-*.png (cast stickers), img/banner.jpg (share picture) | layout at the end of css/style.css |
-| Manga pages | chapters/01/001.jpg ... | MANGA in js/chapters.js |
-| Light novel pages | novel/01/001.jpg ... (page images, no PDFs) | NOVEL in js/chapters.js |
-| GO! GO! Book pages and art | gogo/power-system/001.jpg ..., gogo/art/ | GOGO in js/content.js |
-| Shenanigans pages | shenanigans/001/001.jpg ... | SHENANIGANS in js/content.js |
-| Behind the Scenes | bts/, manuscripts/name/001.jpg ... | BTS in js/content.js |
+| Manga pages | chapters/01/001.jpg ... | MANGA in data/library.json (upload a package in Studio) |
+| Light novel pages | novel/01/001.jpg ... (page images, no PDFs) | NOVEL in data/library.json (upload a package in Studio) |
+| GO! GO! Book pages and art | gogo/power-system/001.jpg ..., gogo/art/ | GOGO in data/library.json (upload a package in Studio) |
+| Shenanigans pages | shenanigans/001/001.jpg ... | SHENANIGANS in data/library.json (upload a package in Studio) |
+| Behind the Scenes | bts/, manuscripts/name/001.jpg ... | BTS in data/library.json (upload a package in Studio) |
 | Project SAKKA and team | (text) | PROJECT and TEAM in js/content.js |
-| Character files (profile, stats, personality...) | img/pose-*.jpg | CHARACTERS in js/characters.js (no spoilers!) |
+| Character files (profile, stats, personality...) | img/pose-*.jpg | CHARACTERS in data/library.json (upload a package in Studio) (no spoilers!) |
 | Your name and email | (text) | js/site.js |
 
 File names: lowercase, no spaces or brackets.
+
+## v20 (5 Dec 2026): ＋ Create (upload packages) and pop-up notifications
+- Content now lives in data/library.json (MANGA, NOVEL, SHENANIGANS, GOGO, BTS, CHARACTERS, UPDATES). data/library.js is made
+  from it and every page loads it before js/chapters.js. Don't edit either by hand any more: upload a package in TMVS Studio
+  (＋ Create › Upload packages), which updates both. (The old lists in js/chapters.js, content.js, characters.js and updates.js are gone.)
+- Packages: one zip file with a tmvs.json inside, and a different ending for each kind so several can go up at once:
+  .tmvsmanga .tmvsshen .tmvsnovel .tmvsgogo .tmvsbts .tmvschar .tmvsnews (moderators and admins),
+  .tmvspatch (only the changed website files) and .tmvssite (the whole website, chapters and pictures excluded) (admins only).
+  Make them with the Packer (studio/packer.html) or ask Claude. The format is described at the top of studio/tmvs-packages.js.
+- How uploads work: Studio compares each package with the live site (new / changed / unchanged / removed files), uploads the
+  files to GitHub through the website's own service (functions/, Cloudflare Pages Functions; the GitHub key stays in Cloudflare),
+  keeps them in a hidden draft, and publishes them as one commit (now, as a draft, or at a scheduled time). Cloudflare then puts
+  the site online by itself. Every upload can be undone in Studio › Uploads.
+- Pop-ups: sw.js + js/push.js + manifest.webmanifest. Members and the team switch them on from the bell or My account.
+  Supabase sends every new notification to /api/push, which signs it (VAPID) and passes it to the browser's push service.
+- Database: "v20 setup/v20-uploads-and-popups.sql" (after v19-notifications.sql). Cloudflare settings: GITHUB_TOKEN,
+  STUDIO_SECRET, VAPID_PRIVATE_KEY. The steps are in "v20 setup/Setup - do this once.txt".
 
 ## v19 (4 Dec 2026): notifications and a new TMVS Studio
 - Database: run "v18 setup/v19-notifications.sql" once in Supabase (SQL Editor), after schema.sql. It adds the notifications,
@@ -41,7 +58,7 @@ File names: lowercase, no spaces or brackets.
 
 ## v17 (1 Dec 2026)
 - Manga Chapter 02 "Never Stay Down": chapters/02/001.webp = front cover, 002-061 = pages 1-60 (60 = Translation Notes, 61 = Credits), 062 = back cover; thumb.webp for the list.
-- Light novel Chapter 03: novel-03.html (made from novel-02.html), listed in NOVEL in js/chapters.js.
+- Light novel Chapter 03: novel-03.html (made from novel-02.html), listed in NOVEL in data/library.json (upload a package in Studio).
 
 ## v13 (16 Nov 2026): colour mode
 - Settings > Display > Colour: Colour (default) or Black & white. Saved as "colour" in js/prefs.js; <html data-colour="colour|bw">.
@@ -54,7 +71,7 @@ File names: lowercase, no spaces or brackets.
 - Chapter 01 complete: chapters/01/055.webp-075.webp = pages 54-74 (73 = Translation Notes, 74 = Credits), 076.webp = back cover.
 
 ## v11 additions (9 Nov 2026)
-- What's new page: updates.html, entries in js/updates.js (add new ones at the TOP).
+- What’s new page: updates.html, entries in UPDATES in data/library.json (upload a What’s new package, or tick “Add a What’s new entry” when uploading).
 - Phones: the menu (☰, or swipe in from the left edge) is a drawer from the left; the header hides while scrolling down.
 - Readers: full screen keeps the toolbar and adds Back; on phones "Hide" removes the toolbar until full screen
   is closed (small ✕ in the corner). Code: ReaderFS in js/ui.js. Works on iPhone too (full-window view).
