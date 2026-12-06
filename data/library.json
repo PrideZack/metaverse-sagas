@@ -1375,6 +1375,22 @@
  ],
  "UPDATES": [
   {
+   "date": "2026-12-06",
+   "items": [
+    "<strong>Smoother page turns 📖:</strong> grab a page by the middle of its edge and it now turns over flat and lands square on the top of the page, like a real book. No more crooked, spinning pages.",
+    "<strong>Members only 🔐:</strong> The MetaVerse Sagas is now for members. Joining is still free and takes a minute: anyone who isn’t logged in sees the join window first, and members go straight in as usual.",
+    "<strong>Thank you for being here:</strong> your free account is your key to every chapter, issue and book, plus likes, comments and notifications."
+   ],
+   "links": [
+    {
+     "href": "read.html?ch=1",
+     "text": "Turn a page"
+    }
+   ],
+   "title": "Version 21: smoother page turns and members-only reading",
+   "version": "v21"
+  },
+  {
    "version": "v20",
    "date": "2026-12-05",
    "title": "Version 20: pop-up notifications",
