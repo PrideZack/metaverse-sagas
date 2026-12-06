@@ -3,7 +3,7 @@
    old pictures saved. The first time they open this version, they pass through reset-cache.html once (which throws the
    old saved copies away) and come straight back, so nothing from the old site gets mixed in. Change BUILD whenever a new version is published. */
 (function () {
-  var BUILD = 'v18-2026-12-02';
+  var BUILD = 'v21-2026-12-06';
   try {
     if (!/^https?:$/.test(location.protocol) || localStorage.getItem('mvsBuild') === BUILD) return;
     var returning = localStorage.length > 0;
@@ -12,6 +12,39 @@
     document.documentElement.style.visibility = 'hidden';            // don't flash the mixed-up page
     location.replace('/reset-cache.html?next=' + encodeURIComponent(location.pathname + location.search + location.hash));
   } catch (e) {}
+})();
+/* v21: MEMBERS ONLY. The whole website is for members: until someone has an account and is logged in, every page shows
+   only the join / log in window (js/members.js draws it and opens the page once they're in). This part runs first, in
+   <head>, so the page is never shown to someone who isn't logged in, not even for a moment. Someone who was logged in
+   last time sees the page straight away while js/members.js checks that the log-in is still good.
+   Open to everyone: account.html (where the email links land), privacy.html (the rules people agree to), reset-cache.html. */
+(function () {
+  var r = document.documentElement;
+  if (/\/(account|privacy|reset-cache)(\.html)?$/.test(location.pathname) || /^\/studio\//.test(location.pathname)) return;
+  var known = false;
+  try {
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (!/^sb-.+-auth-token$/.test(k)) continue;
+      var v = JSON.parse(localStorage.getItem(k) || 'null');
+      if (v && (v.refresh_token || (v.currentSession && v.currentSession.refresh_token))) known = true;
+    }
+    if (localStorage.getItem('mvsMember') !== '1') known = false;    // logged in, but hadn't finished joining yet
+  } catch (e) {}
+  if (known) return;
+  r.classList.add('mv-gated');
+  // If the log-in service can't be reached at all, say so instead of leaving a blank page.
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      if (!r.classList.contains('mv-gated') || document.querySelector('.mv-gate')) return;
+      var g = document.createElement('div'); g.className = 'mv-gate mv-gate--down';
+      g.innerHTML = '<div class="mv-gate-card"><div class="mv-gate-top"><span class="brand-mark" aria-hidden="true">M</span>' +
+        '<span class="brand-text">The MetaVerse Sagas</span></div><div class="mv-gate-body"><h1>Can\u2019t reach the log-in service</h1>' +
+        '<p>The MetaVerse Sagas is for members, and we couldn\u2019t check your account just now. Check your internet connection and try again.</p>' +
+        '<p><button type="button" class="btn btn-primary" onclick="location.reload()">Try again</button></p></div></div>';
+      document.body.appendChild(g);
+    }, 12000);
+  });
 })();
 /* Smoother loading: pictures further down the page (loading="lazy") fade in when they arrive instead of popping in.
    A picture that is already there when it is added to the page is shown straight away. */

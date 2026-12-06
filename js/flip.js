@@ -1,5 +1,5 @@
 /*
-  PAGE TURN (v15.5) — shared by the manga, Shenanigans, the light novel and the GO! GO! / Guide Book readers.
+  PAGE TURN (v15.5, middle-of-the-edge turns fixed in v21) — shared by the manga, Shenanigans, the light novel and the GO! GO! / Guide Book readers.
 
   A page turns like real paper: it folds along a line that follows the corner you are holding, the part
   that has turned over shows the back of the sheet, and the page underneath appears with a soft shadow
@@ -7,8 +7,8 @@
 
   Grab a page by its outer edge or a corner and drag (mouse, finger or pen); let go past the middle (or
   flick) and it turns, otherwise it falls back. Held by a corner, the page folds diagonally from that corner;
-  held by the middle part of the edge, it bends around the middle of the page (the fold stays upright and
-  tilts evenly as you move up or down). On a computer, pointing at a corner or the middle of the edge lifts
+  held by the middle part of the edge, the fold stays upright and the sheet turns over flat along the spine,
+  landing square on the top margin (moving up or down only tilts it a touch, and the tilt fades out as it lands). On a computer, pointing at a corner or the middle of the edge lifts
   it a little.
   Clicks, taps, swipes and the arrow keys still work: the readers call turn() and the page turns by itself.
   All of this only happens while the whole page (both pages in a spread) is on screen; when part of it is
@@ -131,11 +131,15 @@
     // where the corner can go: the sheet stays attached at the spine, like paper
     function isMid(C, H) { return C[1] > 0 && C[1] < H; }
     function limit(p, C, W, H) {
-      if (isMid(C, H)) {                                  // held by the middle of the edge: it stays joined at the spine,
-        var y = Math.max(C[1] - H * .28, Math.min(C[1] + H * .28, p[1]));   // and only tilts so far
-        var mx = p[0], my = y - C[1], md = Math.sqrt(mx * mx + my * my);
-        if (md > W) { mx = mx * W / md; my = my * W / md; }
-        return [mx, C[1] + my];
+      if (isMid(C, H)) {
+        // v21: held by the middle of the edge. The sheet is bound along the whole spine, so it can't swing around
+        // the middle of the spine: the fold stays (almost) upright and the turned sheet keeps its top edge level
+        // with the top of the page, like a real book. Moving up or down only tilts it a touch, and that tilt
+        // fades away as the sheet lands, so it always ends square on the top margin.
+        var x = Math.max(-W, Math.min(W, p[0]));
+        var room = Math.min(1, Math.max(0, (x + W) / W));          // 1 until halfway over, then down to 0 as it lands
+        var t = H * .035 * room;
+        return [x, Math.max(C[1] - t, Math.min(C[1] + t, p[1]))];
       }
       var top = C[1] === 0, s1 = top ? [0, 0] : [0, H], s2 = top ? [0, H] : [0, 0], D = Math.sqrt(W * W + H * H);
       var dx = p[0] - s1[0], dy = p[1] - s1[1], d = Math.sqrt(dx * dx + dy * dy);

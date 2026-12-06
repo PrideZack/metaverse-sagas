@@ -13,6 +13,8 @@
     "Do Not Track" or "Global Privacy Control" are never counted.
   - v19: a notification bell (replies, @mentions, team replies, announcements, new releases, account notices)
     and links straight to a comment: any page + ?comment=123 opens the comments with that one highlighted.
+  - v21: MEMBERS ONLY. Until someone is logged in to a finished account, every page shows only the join / log in
+    window (see gate() below and the first part of js/prefs.js). account.html and privacy.html stay open.
 
   Things that can be liked or commented on are called "targets":
     manga/1  manga/1/p/12  shenanigans/2  shenanigans/2/p/3  novel/3  news/v18
@@ -62,6 +64,8 @@
     return function () { listeners = listeners.filter(function (g) { return g !== fn; }); };
   }
   function isAccountPage() { return /\/account(\.html)?$/.test(location.pathname); }
+  // v21: every page is for members only, except these (where email links land, and the rules people agree to)
+  var GATED_PAGE = !/\/(account|privacy|reset-cache)(\.html)?$/.test(location.pathname) && !/^\/studio\//.test(location.pathname);
   function emit() { listeners.forEach(function (fn) { try { fn(state); } catch (e) { console.error(e); } }); }
   var readyResolve; var readyP = new Promise(function (r) { readyResolve = r; });
 
@@ -92,7 +96,7 @@
       if (uid) closeAuth();                 // signed in (e.g. with Google): the log-in pop-up is no longer needed
       if (changed && !first) Stats.refreshAll();
       emit();
-      if ((changed || first) && state.profile && !state.profile.age_ok && !isAccountPage()) openFinish();
+      if ((changed || first) && state.profile && !state.profile.age_ok && !isAccountPage() && !GATED_PAGE) openFinish();
       if (changed && uid && !first && state.profile && state.profile.age_ok) goBackIfWaiting();
     });
   }
@@ -195,7 +199,7 @@
     try { var r = d.referrer && new URL(d.referrer); return r && r.host !== location.host ? r.host : null; } catch (e) { return null; }
   }
   function track(kind, target, channel) {
-    if (!ON || dnt()) return;
+    if (!ON || dnt() || root.classList.contains('mv-gated')) return;   // v21: pages behind the join window aren't counted
     var tz = null; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
     var path = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
     sb.rpc('track', { p_kind: kind, p_path: path, p_target: target || null, p_visitor: visitor(),
@@ -356,7 +360,7 @@
       if (!/^\S+@\S+\.\S+$/.test(email)) return msg(f, 'Please type a valid email address.');
       if (pw.length < 8) return msg(f, 'Your password needs at least 8 characters.');
       if (!dob) return msg(f, 'Please choose your date of birth.');
-      if (ageOf(dob) < MIN_AGE) return msg(f, 'Sorry, you need to be ' + MIN_AGE + ' or older to be a member. You can still read everything on the site!');
+      if (ageOf(dob) < MIN_AGE) return msg(f, 'Sorry, you need to be ' + MIN_AGE + ' or older to join ' + SITE_NAME + '.');
       if (!f.accept.checked) return msg(f, 'Please tick the box to agree to the community rules.');
       msg(f, ''); busy(f, true);
       rememberReturn();
@@ -1121,6 +1125,64 @@
       $('[data-login]', box).addEventListener('click', function () { openAuth('login'); });
     });
   }
+
+
+  /* ---------------------------------------------------------------- v21: members only */
+  // Until someone is logged in to a finished account, the page is covered by the join / log in window and
+  // everything behind it is switched off (it can't be seen, clicked, scrolled or reached with the keyboard).
+  var gateEl = null, gateMode = '', gateOff = [];
+  function remember(member) { try { if (member) localStorage.setItem('mvsMember', '1'); else localStorage.removeItem('mvsMember'); } catch (e) {} }
+  function unlockSite() {
+    root.classList.remove('mv-gated');
+    gateOff.forEach(function (x) { x.inert = false; x.removeAttribute('aria-hidden'); }); gateOff = [];
+    if (gateEl) { gateEl.remove(); gateEl = null; gateMode = ''; }
+  }
+  function lockSite(mode) {
+    root.classList.add('mv-gated');
+    var dead = $('.mv-gate--down'); if (dead) dead.remove();
+    if (!gateEl || gateMode !== mode) {
+      if (gateEl) gateEl.remove();
+      gateMode = mode;
+      gateEl = el('<div class="mv-gate" role="dialog" aria-modal="true" aria-labelledby="mv-gate-h">' +
+        '<div class="mv-gate-card">' +
+          '<div class="mv-gate-top"><span class="brand-mark" aria-hidden="true">M</span>' +
+          '<span class="brand-text">' + SITE_NAME + '<small lang="ja">メタバース・サーガ</small></span></div>' +
+          '<div class="mv-gate-intro">' +
+            (mode === 'finish'
+              ? '<h1 id="mv-gate-h">Nearly there!</h1><p>Finish joining to open the website.</p>'
+              : mode === 'down'
+              ? '<h1 id="mv-gate-h">Can’t reach the log-in service</h1><p>' + SITE_NAME + ' is for members, and we couldn’t check your account just now. Check your internet connection and try again.</p>'
+              : '<h1 id="mv-gate-h">Members only</h1><p>Create your free account to read the manga, the light novel, Shenanigans and everything else on ' + SITE_NAME + '. Already a member? Log in.</p>') +
+          '</div></div></div>');
+      var card = $('.mv-gate-card', gateEl);
+      if (mode === 'finish') {
+        var ff = finishForm(function () {}); var h = $('h3', ff); if (h) h.remove();
+        var hp = $('p', ff); if (hp && !hp.closest('label')) hp.remove();
+        card.appendChild(ff);
+      } else if (mode === 'down') {
+        card.appendChild(el('<div class="mv-gate-intro"><button type="button" class="btn btn-primary" onclick="location.reload()">Try again</button></div>'));
+      } else card.appendChild(authForm('join'));
+      card.appendChild(el('<p class="mv-gate-foot"><a href="privacy.html#rules" target="_blank" rel="noopener">Community rules</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>'));
+      d.body.appendChild(gateEl);
+    }
+    // switch off everything behind the window (but keep the little messages at the bottom working)
+    Array.prototype.forEach.call(d.body.children, function (x) {
+      if (x === gateEl || x.classList.contains('mv-toast') || x.tagName === 'SCRIPT' || x.inert) return;
+      x.inert = true; x.setAttribute('aria-hidden', 'true'); gateOff.push(x);
+    });
+    $$('dialog[open]').forEach(function (dl) { if (!gateEl.contains(dl)) try { dl.close(); } catch (e) {} });
+  }
+  function gate(s) {
+    if (!GATED_PAGE) { root.classList.remove('mv-gated'); return; }
+    if (!s.user) { remember(false); lockSite('join'); return; }
+    if (s.profile && !s.profile.age_ok) { remember(false); lockSite('finish'); return; }
+    remember(!!s.profile);                 // (logged in but the account details didn't load: let them in rather than shut a member out)
+    unlockSite();
+  }
+  if (!ON) {
+    // members-config.js is filled in but the log-in library didn't load (blocked or offline): stay closed and say so
+    if (CFG.url && CFG.key && GATED_PAGE) lockSite('down'); else root.classList.remove('mv-gated');
+  } else on(gate);
 
   function start() {
     if (!ON) return;                      // members-config.js not filled in yet: the site works exactly as before
