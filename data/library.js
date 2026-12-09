@@ -1172,17 +1172,70 @@ var CHARACTERS = [
   "id": "kigiraya",
   "no": "03",
   "name": "Kigiraya Sakura",
-  "tagline": "Age 58 · Rin’s guardian (hogosha)",
-  "role": "Rin’s guardian",
-  "quote": "“It is now. I just said it. Write it down.”",
-  "quoteBy": "Kigiraya, on his fake proverbs",
-  "action": "img/action-kigiraya.webp",
   "pose": {
+   "alt": "Kigiraya Sakura leaning on his walking stick, flashing a peace sign",
    "src": "img/pose-kigiraya.webp",
    "width": 634,
-   "height": 1280,
-   "alt": "Kigiraya Sakura leaning on his walking stick, flashing a peace sign"
+   "height": 1280
   },
+  "role": "Rin’s guardian",
+  "quote": "“It is now. I just said it. Write it down.”",
+  "stats": [
+   {
+    "key": "HP",
+    "note": "Durable, though age has reduced his resilience",
+    "label": "Health Points",
+    "value": 80
+   },
+   {
+    "key": "EP",
+    "note": "High mental and spiritual stamina; moderate physical stamina",
+    "label": "Energy Points",
+    "value": 60
+   },
+   {
+    "key": "DEX",
+    "note": "Still nimble; precise hands",
+    "label": "Dexterity",
+    "value": 70
+   },
+   {
+    "key": "STR",
+    "note": "A small frame, never focused on brute force",
+    "label": "Strength",
+    "value": 50
+   },
+   {
+    "key": "SPD",
+    "note": "Slower than his prime, but still unpredictable",
+    "label": "Speed",
+    "value": 55
+   },
+   {
+    "key": "INT",
+    "note": "Extremely cunning, strategic and knowledgeable",
+    "label": "Intelligence",
+    "value": 95
+   }
+  ],
+  "action": "img/action-kigiraya.webp",
+  "outfits": [
+   {
+    "id": "default",
+    "name": "Default outfit",
+    "caption": "His patched grey cardigan, white T-shirt, baggy trousers and flip-flops, glasses pushed up into his hair, walking stick in hand."
+   },
+   {
+    "id": "jester",
+    "src": "img/outfit-kigiraya-jester.webp",
+    "name": "Jester outfit",
+    "colour": true,
+    "unlock": {
+     "future": true
+    },
+    "caption": "???"
+   }
+  ],
   "profile": [
    [
     "Full name",
@@ -1225,60 +1278,24 @@ var CHARACTERS = [
     "A masked jester: two-tone jester hat with bells, a cracked white porcelain mask with a painted grin, a long dark coat over a harlequin suit, and a silver-topped cane. Same short body underneath"
    ]
   ],
-  "personality": [
-   "Kigiraya has loads of experience and knowledge. He’s lived through wars, wandered the world and, if the rumours are true, once fought gods and survived. Unfortunately, he’s also a shameless, perverted old man. He wiggles his eyebrows at every attractive woman he meets, makes flirty comments that make Rin want to sink into the floor, and gets suspiciously interested in parent-teacher meetings whenever Rin mentions his (scary, smoking, bear-killing) teacher.",
-   "For all his wisdom, he can be just as stupid as Rin. He forgets everything (Rin’s age, what day it is, the glasses on top of his own head), and the two of them bicker like kids of the same age, overreacting to the same silly things. He loves inventing proverbs that sound wise but mean absolutely nothing (“A frog in a well does not know the price of bread”). Every so often, though, he says something truly profound, and people remember who he really is.",
-   "Behind the jokes, and the cracked jester mask he wears out in the world, Kigiraya cares about Rin more than anything. He rarely says it out loud. Instead he notices everything (the bump Rin tries to hide, the bad day on his face) and quietly fixes it with a warm meal (curry, every time), a terrible joke, or an ice pack slipped into Rin’s bag. When he’s scared, he calls Rin “Rin-kun” without noticing."
-  ],
+  "quoteBy": "Kigiraya, on his fake proverbs",
+  "tagline": "Age 58 · Rin’s guardian (hogosha)",
+  "statsNote": "",
   "appearance": [
    "His big, expressive hands make every gesture theatrical.",
    "His thick black glasses live on his forehead, which is exactly why he can never find them.",
    "In jester form, the cracked mask hides his emotions, but glimpses of silver eyes give away a sharp, analytical mind.",
    "His movements are slow and deliberate, but every action carries hidden intent."
   ],
-  "stats": [
-   {
-    "key": "HP",
-    "label": "Health Points",
-    "value": 80,
-    "note": "Durable, though age has reduced his resilience"
-   },
-   {
-    "key": "EP",
-    "label": "Energy Points",
-    "value": 60,
-    "note": "High mental and spiritual stamina; moderate physical stamina"
-   },
-   {
-    "key": "DEX",
-    "label": "Dexterity",
-    "value": 70,
-    "note": "Still nimble; precise hands"
-   },
-   {
-    "key": "STR",
-    "label": "Strength",
-    "value": 50,
-    "note": "A small frame, never focused on brute force"
-   },
-   {
-    "key": "SPD",
-    "label": "Speed",
-    "value": 55,
-    "note": "Slower than his prime, but still unpredictable"
-   },
-   {
-    "key": "INT",
-    "label": "Intelligence",
-    "value": 95,
-    "note": "Extremely cunning, strategic and knowledgeable"
-   }
+  "personality": [
+   "Kigiraya has loads of experience and knowledge. He’s lived through wars, wandered the world and, if the rumours are true, once fought gods and survived. Unfortunately, he’s also a shameless, perverted old man. He wiggles his eyebrows at every attractive woman he meets, makes flirty comments that make Rin want to sink into the floor, and gets suspiciously interested in parent-teacher meetings whenever Rin mentions his (scary, smoking, bear-killing) teacher.",
+   "For all his wisdom, he can be just as stupid as Rin. He forgets everything (Rin’s age, what day it is, the glasses on top of his own head), and the two of them bicker like kids of the same age, overreacting to the same silly things. He loves inventing proverbs that sound wise but mean absolutely nothing (“A frog in a well does not know the price of bread”). Every so often, though, he says something truly profound, and people remember who he really is.",
+   "Behind the jokes, and the cracked jester mask he wears out in the world, Kigiraya cares about Rin more than anything. He rarely says it out loud. Instead he notices everything (the bump Rin tries to hide, the bad day on his face) and quietly fixes it with a warm meal (curry, every time), a terrible joke, or an ice pack slipped into Rin’s bag. When he’s scared, he calls Rin “Rin-kun” without noticing."
   ],
-  "statsNote": "",
   "relationships": [
    {
-    "name": "Rin Tomura",
     "id": "rin",
+    "name": "Rin Tomura",
     "text": "Raised him as his own. Calls him “Rin-chan” (on purpose) and “Rin-kun” (by accident)."
    }
   ]
