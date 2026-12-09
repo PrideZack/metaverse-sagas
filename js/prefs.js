@@ -3,7 +3,7 @@
    old pictures saved. The first time they open this version, they pass through reset-cache.html once (which throws the
    old saved copies away) and come straight back, so nothing from the old site gets mixed in. Change BUILD whenever a new version is published. */
 (function () {
-  var BUILD = 'v21-2026-12-06';
+  var BUILD = 'v22-2026-12-09';
   try {
     if (!/^https?:$/.test(location.protocol) || localStorage.getItem('mvsBuild') === BUILD) return;
     var returning = localStorage.length > 0;
@@ -76,10 +76,10 @@
   var COLOUR_ART = [
     // e.g. 'kv-rin.webp', 'pose-rin.webp', 'action-rin.webp', 'face-rin.webp'
     'kv-banner.webp', 'cover-bts.webp', 'kv-base.webp', 'kv-rin.webp', 'kv-kigi.webp', 'kv-eira.webp', 'kv-hashi.webp', 'card-rin.webp', 'card-eira.webp', 'card-kigiraya.webp', 'card-kurosaki.webp', 'cover-manga.webp', 'cover-novel.webp', 'cover-shenanigans.webp', 'cover-gogo.webp',
-    'pose-rin.webp', 'pose-eira.webp', 'pose-kigiraya.webp', 'pose-kurosaki.webp',
+    'pose-rin.webp', 'pose-eira.webp', 'pose-kigiraya.webp', 'pose-kurosaki.webp', 'pose-hiruzen.webp',
     'face-rin.webp', 'face-eira.webp', 'face-kigiraya.webp', 'face-kurosaki.webp',
     'photo-rin.webp', 'photo-eira.webp', 'photo-kigiraya.webp', 'photo-kurosaki.webp',
-    'action-rin.webp', 'action-eira.webp', 'action-kigiraya.webp', 'action-kurosaki.webp'
+    'action-rin.webp', 'action-eira.webp', 'action-kigiraya.webp', 'action-kurosaki.webp', 'action-hiruzen.webp'
   ];
   var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   var SECTION = /^gogo/.test(page) ? 'eira' : /^characters/.test(page) ? 'hashi' : /^shenanigans/.test(page) ? 'kigiraya' : 'rin';
@@ -141,6 +141,8 @@
     });
   }
   window.swapArt = swapArt;
+  // Outfit pictures (v22) register their colour versions here, e.g. addColourArt('outfit-rin-hospital.webp').
+  window.addColourArt = function (name) { if (name && COLOUR_ART.indexOf(name) < 0) COLOUR_ART.push(name); };
   document.addEventListener('DOMContentLoaded', function () {
     swapArt(document);
     if (window.MutationObserver) new MutationObserver(function (list) {

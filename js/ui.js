@@ -924,14 +924,15 @@
   if (castTrack && window.CHARACTERS) {
     var link = function (r) { return r.id ? '<a href="#' + esc(r.id) + '">' + esc(r.name) + '</a>' : esc(r.name); };
     castTrack.innerHTML = CHARACTERS.map(function (c) {
-      return '<article class="profile card sheet" id="' + esc(c.id) + '" data-no="' + esc(c.no) + '">' +
+      return '<article class="profile card sheet' + (c.mystery ? ' is-mystery' : '') + '" id="' + esc(c.id) + '" data-no="' + esc(c.no) + '">' +
         '<div class="sheet-side">' +
           '<img class="pose" src="' + esc(c.pose.src) + '" width="' + c.pose.width + '" height="' + c.pose.height + '" alt="' + esc(c.pose.alt) + '" loading="lazy">' +
           (c.stats && c.stats.length ? '<section class="stats" aria-label="' + esc(c.name) + '’s stats"><h3>Stats</h3><ul>' +
             c.stats.map(function (st) {
+              var hid = st.value == null;                       // a mystery file: the value is ??
               return '<li><span class="stat-key" title="' + esc(st.label) + '">' + esc(st.key) + '</span>' +
-                '<span class="stat-bar" style="--v:' + Number(st.value) + '" role="img" aria-label="' + esc(st.label) + ': ' + Number(st.value) + ' out of 100"><span></span></span>' +
-                '<span class="stat-val">' + Number(st.value) + '</span><small>' + esc(st.label) + (st.note ? ' · ' + esc(st.note) : '') + '</small></li>';
+                '<span class="stat-bar' + (hid ? ' is-hidden' : '') + '" style="--v:' + (hid ? 0 : Number(st.value)) + '" role="img" aria-label="' + esc(st.label) + ': ' + (hid ? 'unknown' : Number(st.value) + ' out of 100') + '"><span></span></span>' +
+                '<span class="stat-val">' + (hid ? '??' : Number(st.value)) + '</span><small>' + esc(st.label) + (st.note ? ' · ' + esc(st.note) : '') + '</small></li>';
             }).join('') + '</ul>' + (c.statsNote ? '<p class="stat-note">' + esc(c.statsNote) + '</p>' : '') + '</section>' : '') +
         '</div>' +
         '<div class="prose">' +
@@ -1028,50 +1029,172 @@
     goTo(start < 0 ? 0 : start, 1);
   }
 
-  /* ---------- Character "action view" (v11): tap a character's picture to see them animated, with only their stats and profile ---------- */
+  /* ---------- Character "action view" (v11, outfits + mystery files v22): tap a character's picture to see them animated,
+     with only their stats and profile. v22: each character can have several outfits ("outfits" in data/library.json),
+     browsed with arrows under the picture, each with a short caption. An outfit with "unlock" stays a locked ??? slide
+     until its chapter or Shenanigans issue is on the website. A "mystery" character (Hiruzen) opens, shows everything for
+     a moment, then gets cut in two and the window glitches shut. ---------- */
   if (castTrack && window.CHARACTERS) {
+    var pad2 = function (n) { n = String(n); return n.length < 2 ? '0' + n : n; };
+    var published = function (list, n) {
+      return (list || []).some(function (x) { return Number(x.number) === Number(n) && x.pages && x.pages.length; });
+    };
+    var isUnlocked = function (o) {
+      var u = o.unlock; if (!u) return true;
+      if (u.future) return false;
+      if (u.manga != null) return published(window.MANGA, u.manga);
+      if (u.shenanigans != null) return published(window.SHENANIGANS, u.shenanigans);
+      return true;
+    };
+    var unlockText = function (u) {
+      if (!u || u.future) return 'Unlocks in a future chapter';
+      if (u.manga != null) return 'Unlocks with Chapter ' + pad2(u.manga);
+      if (u.shenanigans != null) return 'Unlocks with Shenanigans Issue #' + u.shenanigans;
+      return 'Locked';
+    };
+    var outfitsOf = function (c) {
+      var list = (c.outfits && c.outfits.length) ? c.outfits.slice() : [{ id: 'default', name: 'Default outfit', src: c.action || c.pose.src }];
+      if (!list[0].src) list[0] = Object.assign({}, list[0], { src: c.action || c.pose.src });
+      return list;
+    };
+    // colour versions of the outfit pictures (img/colour/outfit-*.webp) join the colour switch in js/prefs.js
+    CHARACTERS.forEach(function (c) {
+      (c.outfits || []).forEach(function (o) {
+        var m = o.colour && o.src && /^img\/([^\/?#]+)$/.exec(o.src);
+        if (m && window.addColourArt) addColourArt(m[1]);
+      });
+    });
+    var statsHtml = function (c, stats) {
+      return '<section class="stats cm-stats" aria-label="' + esc(c.name) + '’s stats"><h3>Stats</h3><ul>' +
+        stats.map(function (st, i) {
+          var v = Number(st.value);
+          return '<li style="--i:' + i + '"><span class="stat-key" title="' + esc(st.label) + '">' + esc(st.key) + '</span>' +
+            '<span class="stat-bar" style="--v:' + v + '" role="img" aria-label="' + esc(st.label) + ': ' + v + ' out of 100"><span></span></span>' +
+            '<span class="stat-val">' + v + '</span><small>' + esc(st.label) + '</small></li>';
+        }).join('') + '</ul></section>';
+    };
     var cm = document.createElement('dialog');
     cm.className = 'char-modal';
     cm.setAttribute('aria-labelledby', 'cm-name');
     document.body.appendChild(cm);
+    var cutTimer = null, opener = null;
     var openChar = function (c) {
+      clearTimeout(cutTimer); cm.classList.remove('is-cut', 'is-glitch');
+      var mystery = !!c.mystery, sec = c.secret || {};
+      var outfits = mystery ? [{ id: 'reveal', src: sec.action || c.action || c.pose.src }] : outfitsOf(c);
+      var stats = mystery ? (sec.stats || []) : (c.stats || []);
+      var profile = mystery ? (sec.profile || c.profile) : c.profile;
+      var many = outfits.length > 1;
       cm.setAttribute('data-char', c.id);
+      cm.classList.toggle('is-mystery', mystery);
       cm.innerHTML =
         '<div class="cm-inner">' +
         '<button type="button" class="icon-btn cm-close" aria-label="Close">' + ICON.close + '</button>' +
-        '<div class="cm-stage" aria-hidden="true"><span class="cm-lines"></span><span class="cm-burst"></span>' +
-          '<img class="cm-pose" src="' + esc(c.action || c.pose.src) + '" alt="">' +
-          '<span class="cm-sfx">' + esc(c.sfx || 'ドン') + '</span></div>' +
+        '<div class="cm-side">' +
+          '<div class="cm-stage" aria-hidden="true"><span class="cm-lines"></span><span class="cm-burst"></span>' +
+            '<img class="cm-pose" src="" alt="">' +
+            '<span class="cm-lock" hidden><span class="cm-lock-q">?</span></span>' +
+            '<span class="cm-sfx">' + esc(mystery ? '斬' : (c.sfx || 'ドン')) + '</span></div>' +
+          (mystery ? '' :
+          '<div class="cm-outfit" role="group" aria-label="' + esc(c.name) + '’s outfits">' +
+            (many ? '<button type="button" class="cm-arrow cm-prev" aria-label="Previous outfit">' + ICON.left + '</button>' : '') +
+            '<p class="cm-cap" aria-live="polite"><span class="cm-cap-name"></span><span class="cm-cap-text"></span>' +
+              (many ? '<span class="cm-cap-count"></span>' : '') + '</p>' +
+            (many ? '<button type="button" class="cm-arrow cm-next" aria-label="Next outfit">' + ICON.right + '</button>' : '') +
+          '</div>') +
+        '</div>' +
         '<div class="cm-info">' +
           '<p class="file-no">File No.' + esc(c.no) + '</p>' +
-          '<h2 id="cm-name">' + esc(c.name) + '</h2>' +
-          (c.stats && c.stats.length ? '<section class="stats cm-stats" aria-label="' + esc(c.name) + '’s stats"><h3>Stats</h3><ul>' +
-            c.stats.map(function (st, i) {
-              return '<li style="--i:' + i + '"><span class="stat-key" title="' + esc(st.label) + '">' + esc(st.key) + '</span>' +
-                '<span class="stat-bar" style="--v:' + Number(st.value) + '" role="img" aria-label="' + esc(st.label) + ': ' + Number(st.value) + ' out of 100"><span></span></span>' +
-                '<span class="stat-val">' + Number(st.value) + '</span><small>' + esc(st.label) + '</small></li>';
-            }).join('') + '</ul></section>' : '') +
+          '<h2 id="cm-name">' + esc(mystery ? (sec.name || c.name) : c.name) + '</h2>' +
+          (stats.length ? statsHtml(c, stats) : '') +
           '<h3 class="sheet-h">Profile</h3><dl class="facts sheet-table">' +
-            c.profile.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
+            profile.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
         '</div></div>';
+      var img = $('.cm-pose', cm), lock = $('.cm-lock', cm), stage = $('.cm-stage', cm);
+      var capName = $('.cm-cap-name', cm), capText = $('.cm-cap-text', cm), capCount = $('.cm-cap-count', cm);
+      var at = 0;
+      var show = function (i, dir) {
+        at = (i + outfits.length) % outfits.length;
+        var o = outfits[at], open = mystery || isUnlocked(o);
+        img.removeAttribute('data-bw-src');                     // let the colour switch pair the new picture
+        img.hidden = !open;
+        if (open) img.setAttribute('src', o.src || c.action || c.pose.src);
+        lock.hidden = open;
+        stage.classList.toggle('is-locked', !open);
+        if (capName) {
+          capName.textContent = open ? (o.name || 'Outfit') : '???';
+          capText.textContent = open ? (o.caption || '') : unlockText(o.unlock);
+          if (capCount) capCount.textContent = (at + 1) + ' / ' + outfits.length;
+        }
+        if (dir && !reduced()) { stage.classList.remove('swap-l', 'swap-r'); void stage.offsetWidth; stage.classList.add(dir > 0 ? 'swap-r' : 'swap-l'); }
+      };
+      show(0);
+      if (many) {
+        $('.cm-prev', cm).onclick = function () { show(at - 1, -1); };
+        $('.cm-next', cm).onclick = function () { show(at + 1, 1); };
+        var sx = null;
+        stage.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+        stage.addEventListener('touchend', function (e) {
+          if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null;
+          if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+        });
+      }
+      cm.onkeydown = function (e) {
+        if (!many || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+        if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1, 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1, -1); }
+      };
       $('.cm-close', cm).onclick = function () { cm.close(); };
-      $('.cm-pose', cm).addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      img.addEventListener('contextmenu', function (e) { e.preventDefault(); });
       document.documentElement.classList.add('modal-open');
       if (cm.showModal) cm.showModal(); else cm.setAttribute('open', '');
       cm.scrollTop = 0;
+      if (mystery) cutTimer = setTimeout(function () { cutOpen(); }, reduced() ? 1100 : 1500);
+    };
+    /* Hiruzen: one clean diagonal cut (his left shoulder to his right hip, the same cut as Rin's), the window falls
+       apart, glitches, and shuts before you can read anything. */
+    var cutOpen = function () {
+      if (!cm.open) return;
+      if (reduced()) { cm.classList.add('is-glitch'); cutTimer = setTimeout(function () { cm.close(); }, 260); return; }
+      var inner = $('.cm-inner', cm); if (!inner) return;
+      var box = inner.getBoundingClientRect();
+      var wrap = document.createElement('div'); wrap.className = 'cm-cut'; wrap.setAttribute('aria-hidden', 'true');
+      wrap.style.width = box.width + 'px'; wrap.style.height = box.height + 'px';
+      // the line runs from the top right corner to the bottom left (his left shoulder is on the reader's right)
+      var a = inner.cloneNode(true), b = inner.cloneNode(true);
+      a.className += ' cm-half cm-half-a'; b.className += ' cm-half cm-half-b';
+      [a, b].forEach(function (h) { h.style.width = box.width + 'px'; h.style.height = box.height + 'px'; $$('[id]', h).forEach(function (n) { n.removeAttribute('id'); }); });
+      var slash = document.createElement('span'); slash.className = 'cm-slash';
+      var len = Math.hypot(box.width, box.height), ang = Math.atan2(box.height, -box.width) * 180 / Math.PI;
+      slash.style.width = len + 'px'; slash.style.setProperty('--ang', ang + 'deg');
+      wrap.appendChild(a); wrap.appendChild(b); wrap.appendChild(slash);
+      cm.scrollTop = 0;
+      inner.style.visibility = 'hidden';
+      cm.appendChild(wrap);
+      cm.classList.add('is-cut');
+      cutTimer = setTimeout(function () {
+        cm.classList.add('is-glitch');
+        cutTimer = setTimeout(function () { cm.close(); }, 520);
+      }, 430);
     };
     cm.addEventListener('click', function (e) { if (e.target === cm) cm.close(); });
-    cm.addEventListener('close', function () { document.documentElement.classList.remove('modal-open'); });
+    cm.addEventListener('close', function () {
+      clearTimeout(cutTimer);
+      document.documentElement.classList.remove('modal-open');
+      cm.classList.remove('is-cut', 'is-glitch', 'is-mystery');
+      cm.innerHTML = '';
+      if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
+    });
     CHARACTERS.forEach(function (c) {
       var card = document.getElementById(c.id); if (!card) return;
       var pose = $('.pose', card); if (!pose) return;
       var btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'pose-btn';
-      btn.setAttribute('aria-label', 'Open ' + c.name + '’s action view: animated pose, stats and profile');
+      btn.setAttribute('aria-label', c.mystery ? 'Open the hooded stranger’s file' : 'Open ' + c.name + '’s action view: animated pose, outfits, stats and profile');
       pose.parentNode.insertBefore(btn, pose); btn.appendChild(pose);
-      var tag = document.createElement('span'); tag.className = 'pose-tag'; tag.textContent = 'Tap for action view'; tag.setAttribute('aria-hidden', 'true');
+      var tag = document.createElement('span'); tag.className = 'pose-tag'; tag.textContent = c.mystery ? 'Tap to open the file' : 'Tap for action view'; tag.setAttribute('aria-hidden', 'true');
       btn.appendChild(tag);
-      btn.addEventListener('click', function () { openChar(c); });
+      btn.addEventListener('click', function () { opener = btn; openChar(c); });
     });
   }
 })();
