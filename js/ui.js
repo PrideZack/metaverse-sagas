@@ -1078,6 +1078,13 @@
     cm.setAttribute('aria-labelledby', 'cm-name');
     document.body.appendChild(cm);
     var cutTimer = null, opener = null;
+    // v22.1: fetch a mystery file's picture early, so it is already there for the blink before the cut
+    setTimeout(function () {
+      (window.CHARACTERS || []).forEach(function (c) {
+        var src = c.mystery && ((c.secret && c.secret.action) || c.action); if (!src) return;
+        var pre = new Image(); pre.setAttribute('src', src); if (window.swapArt) window.swapArt(pre);
+      });
+    }, 1200);
     var openChar = function (c) {
       clearTimeout(cutTimer); cm.classList.remove('is-cut', 'is-glitch');
       var mystery = !!c.mystery, sec = c.secret || {};
@@ -1149,13 +1156,19 @@
       document.documentElement.classList.add('modal-open');
       if (cm.showModal) cm.showModal(); else cm.setAttribute('open', '');
       cm.scrollTop = 0;
-      if (mystery) cutTimer = setTimeout(function () { cutOpen(); }, reduced() ? 1100 : 1500);
+      // v22.1: the file is on screen for a blink (about 0.18 s, faster than anyone can react), then the cut.
+      // The clock only starts once his picture has loaded, so the blink is the same on a slow connection.
+      if (mystery) {
+        var go = function () { clearTimeout(cutTimer); cutTimer = setTimeout(function () { cutOpen(); }, 180); };
+        if (img.complete && img.naturalWidth) go();
+        else { img.addEventListener('load', go, { once: true }); img.addEventListener('error', go, { once: true }); cutTimer = setTimeout(go, 4000); }
+      }
     };
     /* Hiruzen: one clean diagonal cut (his left shoulder to his right hip, the same cut as Rin's), the window falls
        apart, glitches, and shuts before you can read anything. */
     var cutOpen = function () {
       if (!cm.open) return;
-      if (reduced()) { cm.classList.add('is-glitch'); cutTimer = setTimeout(function () { cm.close(); }, 260); return; }
+      if (reduced()) { cm.classList.add('is-glitch'); cutTimer = setTimeout(function () { cm.close(); }, 200); return; }
       var inner = $('.cm-inner', cm); if (!inner) return;
       var box = inner.getBoundingClientRect();
       var wrap = document.createElement('div'); wrap.className = 'cm-cut'; wrap.setAttribute('aria-hidden', 'true');
@@ -1174,8 +1187,8 @@
       cm.classList.add('is-cut');
       cutTimer = setTimeout(function () {
         cm.classList.add('is-glitch');
-        cutTimer = setTimeout(function () { cm.close(); }, 520);
-      }, 430);
+        cutTimer = setTimeout(function () { cm.close(); }, 260);
+      }, 140);
     };
     cm.addEventListener('click', function (e) { if (e.target === cm) cm.close(); });
     cm.addEventListener('close', function () {

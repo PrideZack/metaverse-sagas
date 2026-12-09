@@ -1496,6 +1496,16 @@ dialog.char-modal::backdrop { background: rgba(0, 0, 0, .62); }
 /* ---------- v22: outfits in the action view, and the mystery file (Hiruzen) ---------- */
 .cm-side { position: relative; display: flex; flex-direction: column; min-width: 0; border-right: 3px solid var(--ink); }
 .cm-side .cm-stage { flex: 1 1 auto; border-right: 0; }
+/* v22.1: on wider screens the window keeps a fixed height. The picture shrinks to fit ABOVE the outfit caption (so the
+   caption is never pushed off the bottom), and only the text column on the right scrolls. */
+@media (min-width: 761px) {
+  dialog.char-modal { height: min(92dvh, 860px); overflow: hidden; }
+  .cm-inner { height: 100%; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+  .cm-side { min-height: 0; }
+  .cm-side .cm-stage { flex: 1 1 0; min-height: 0; container-type: size; }
+  .cm-side .cm-stage .cm-pose { max-height: calc(100cqh - 2.2rem); max-width: 86cqw; }
+  .cm-info { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+}
 .cm-outfit { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .55rem; padding: .65rem .75rem; border-top: 3px solid var(--ink); background: var(--surface); }
 .cm-outfit > .cm-cap:only-child { grid-column: 1 / -1; }
 .cm-arrow {
@@ -1541,6 +1551,8 @@ html:not([data-motion="reduce"]) .profile.is-mystery.is-active h2 { animation: m
 
 /* Hiruzen's action view: the cut, the glitch, and the window shuts */
 .char-modal.is-mystery .cm-sfx { color: #f2f2f2; }
+/* v22.1: his whole file appears at once (no slide-in, no filling bars), so the blink before the cut shows everything */
+.char-modal.is-mystery[open], .char-modal.is-mystery[open] .cm-inner * { animation: none !important; transition: none !important; }
 .char-modal.is-cut { overflow: hidden; background: transparent; border-color: transparent; box-shadow: none; }
 .cm-cut { position: absolute; top: 0; left: 0; z-index: 10; pointer-events: none; }
 .cm-half { position: absolute; top: 0; left: 0; background: var(--surface); box-shadow: inset 0 0 0 3px var(--ink); will-change: transform; }
@@ -1551,15 +1563,15 @@ html:not([data-motion="reduce"]) .profile.is-mystery.is-active h2 { animation: m
   position: absolute; left: 100%; top: 0; height: 5px; margin-top: -2px; border-radius: 3px; background: #fff;
   box-shadow: 0 0 0 1px #111, 0 0 18px 4px rgba(255, 255, 255, .95); transform-origin: 0 50%; transform: rotate(var(--ang)) scaleX(0);
 }
-.char-modal.is-cut .cm-slash { animation: cmSlash .16s cubic-bezier(.7, 0, 1, .5) forwards, cmSlashFade .3s .2s ease-out forwards; }
-.char-modal.is-cut .cm-half-a { animation: cmHalfA .5s .14s cubic-bezier(.5, 0, .9, .45) forwards; }
-.char-modal.is-cut .cm-half-b { animation: cmHalfB .5s .14s cubic-bezier(.5, 0, .9, .45) forwards; }
-.char-modal.is-glitch .cm-cut { animation: cmGlitch .5s steps(1) forwards; }
+.char-modal.is-cut .cm-slash { animation: cmSlash .06s cubic-bezier(.7, 0, 1, .5) forwards, cmSlashFade .12s .08s ease-out forwards; }
+.char-modal.is-cut .cm-half-a { animation: cmHalfA .3s .04s cubic-bezier(.5, 0, .9, .45) forwards; }
+.char-modal.is-cut .cm-half-b { animation: cmHalfB .3s .04s cubic-bezier(.5, 0, .9, .45) forwards; }
+.char-modal.is-glitch .cm-cut { animation: cmGlitch .26s steps(1) forwards; }
 .char-modal.is-glitch::after {
   content: ""; position: absolute; inset: 0; z-index: 11; pointer-events: none;
   background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .35) 0 2px, transparent 2px 5px);
 }
-html:not([data-motion="reduce"]) .char-modal.is-glitch::after { animation: cmScan .5s steps(6) forwards; }
+html:not([data-motion="reduce"]) .char-modal.is-glitch::after { animation: cmScan .26s steps(4) forwards; }
 @keyframes cmSlash { to { transform: rotate(var(--ang)) scaleX(1); } }
 @keyframes cmSlashFade { to { opacity: 0; } }
 @keyframes cmHalfA { 0% { transform: none; } 30% { transform: translate(-.6%, -.6%); } 100% { transform: translate(-6%, -8%) rotate(-2.5deg); } }

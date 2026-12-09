@@ -3,7 +3,7 @@
    old pictures saved. The first time they open this version, they pass through reset-cache.html once (which throws the
    old saved copies away) and come straight back, so nothing from the old site gets mixed in. Change BUILD whenever a new version is published. */
 (function () {
-  var BUILD = 'v22-2026-12-09';
+  var BUILD = 'v22.1-2026-12-09';
   try {
     if (!/^https?:$/.test(location.protocol) || localStorage.getItem('mvsBuild') === BUILD) return;
     var returning = localStorage.length > 0;
