@@ -1563,15 +1563,15 @@ html:not([data-motion="reduce"]) .profile.is-mystery.is-active h2 { animation: m
   position: absolute; left: 100%; top: 0; height: 5px; margin-top: -2px; border-radius: 3px; background: #fff;
   box-shadow: 0 0 0 1px #111, 0 0 18px 4px rgba(255, 255, 255, .95); transform-origin: 0 50%; transform: rotate(var(--ang)) scaleX(0);
 }
-.char-modal.is-cut .cm-slash { animation: cmSlash .06s cubic-bezier(.7, 0, 1, .5) forwards, cmSlashFade .12s .08s ease-out forwards; }
-.char-modal.is-cut .cm-half-a { animation: cmHalfA .3s .04s cubic-bezier(.5, 0, .9, .45) forwards; }
-.char-modal.is-cut .cm-half-b { animation: cmHalfB .3s .04s cubic-bezier(.5, 0, .9, .45) forwards; }
-.char-modal.is-glitch .cm-cut { animation: cmGlitch .26s steps(1) forwards; }
+.char-modal.is-cut .cm-slash { animation: cmSlash .02s linear forwards, cmSlashFade .06s .03s ease-out forwards; }
+.char-modal.is-cut .cm-half-a { animation: cmHalfA .18s 0s cubic-bezier(.5, 0, .9, .45) forwards; }
+.char-modal.is-cut .cm-half-b { animation: cmHalfB .18s 0s cubic-bezier(.5, 0, .9, .45) forwards; }
+.char-modal.is-glitch .cm-cut { animation: cmGlitch .15s steps(1) forwards; }
 .char-modal.is-glitch::after {
   content: ""; position: absolute; inset: 0; z-index: 11; pointer-events: none;
   background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .35) 0 2px, transparent 2px 5px);
 }
-html:not([data-motion="reduce"]) .char-modal.is-glitch::after { animation: cmScan .26s steps(4) forwards; }
+html:not([data-motion="reduce"]) .char-modal.is-glitch::after { animation: cmScan .15s steps(3) forwards; }
 @keyframes cmSlash { to { transform: rotate(var(--ang)) scaleX(1); } }
 @keyframes cmSlashFade { to { opacity: 0; } }
 @keyframes cmHalfA { 0% { transform: none; } 30% { transform: translate(-.6%, -.6%); } 100% { transform: translate(-6%, -8%) rotate(-2.5deg); } }

@@ -1154,21 +1154,24 @@
       $('.cm-close', cm).onclick = function () { cm.close(); };
       img.addEventListener('contextmenu', function (e) { e.preventDefault(); });
       document.documentElement.classList.add('modal-open');
-      if (cm.showModal) cm.showModal(); else cm.setAttribute('open', '');
-      cm.scrollTop = 0;
-      // v22.1: the file is on screen for a blink (about 0.18 s, faster than anyone can react), then the cut.
-      // The clock only starts once his picture has loaded, so the blink is the same on a slow connection.
-      if (mystery) {
-        var go = function () { clearTimeout(cutTimer); cutTimer = setTimeout(function () { cutOpen(); }, 180); };
-        if (img.complete && img.naturalWidth) go();
-        else { img.addEventListener('load', go, { once: true }); img.addEventListener('error', go, { once: true }); cutTimer = setTimeout(go, 4000); }
-      }
+      var showIt = function () { if (cm.showModal) cm.showModal(); else cm.setAttribute('open', ''); cm.scrollTop = 0; };
+      if (!mystery) { showIt(); return; }
+      // v22.1 (Hiruzen): his picture is loaded and decoded BEFORE the window opens, the window is drawn for a single
+      // frame, and the cut starts on the very next one: faster than anyone can react.
+      if (window.swapArt) window.swapArt(img);                  // switch to the colour picture now, so we wait for the right one
+      var ready = img.decode ? img.decode() : new Promise(function (res) { if (img.complete) res(); else { img.onload = img.onerror = res; } });
+      var fired = false, once = function () {
+        if (fired) return; fired = true; clearTimeout(cutTimer);
+        showIt();
+        requestAnimationFrame(function () { requestAnimationFrame(cutOpen); });
+      };
+      ready.then(once, once); cutTimer = setTimeout(once, 3000);
     };
     /* Hiruzen: one clean diagonal cut (his left shoulder to his right hip, the same cut as Rin's), the window falls
        apart, glitches, and shuts before you can read anything. */
     var cutOpen = function () {
       if (!cm.open) return;
-      if (reduced()) { cm.classList.add('is-glitch'); cutTimer = setTimeout(function () { cm.close(); }, 200); return; }
+      if (reduced()) { cm.classList.add('is-glitch'); cutTimer = setTimeout(function () { cm.close(); }, 120); return; }
       var inner = $('.cm-inner', cm); if (!inner) return;
       var box = inner.getBoundingClientRect();
       var wrap = document.createElement('div'); wrap.className = 'cm-cut'; wrap.setAttribute('aria-hidden', 'true');
@@ -1187,8 +1190,8 @@
       cm.classList.add('is-cut');
       cutTimer = setTimeout(function () {
         cm.classList.add('is-glitch');
-        cutTimer = setTimeout(function () { cm.close(); }, 260);
-      }, 140);
+        cutTimer = setTimeout(function () { cm.close(); }, 150);
+      }, 50);
     };
     cm.addEventListener('click', function (e) { if (e.target === cm) cm.close(); });
     cm.addEventListener('close', function () {
