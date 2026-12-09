@@ -866,17 +866,100 @@
    "id": "rin",
    "no": "01",
    "name": "Rin Tomura",
-   "tagline": "Age 9 · MetaVerse [Z] main protagonist",
-   "role": "The boy who wants to be a superhero",
-   "quote": "“Cool. Cool cool cool. Add ‘lamp’ to the list.”",
-   "quoteBy": "Rin, when the lamp dies too",
-   "action": "img/action-rin.webp",
    "pose": {
+    "alt": "Rin Tomura flashing a peace sign, one hand in his hoodie pocket",
     "src": "img/pose-rin.webp",
     "width": 567,
-    "height": 1280,
-    "alt": "Rin Tomura flashing a peace sign, one hand in his hoodie pocket"
+    "height": 1280
    },
+   "role": "The boy who wants to be a superhero",
+   "quote": "“Cool. Cool cool cool. Add ‘lamp’ to the list.”",
+   "stats": [
+    {
+     "key": "HP",
+     "note": "Very low; one fall or illness tires him out quickly",
+     "label": "Health Points",
+     "value": 10
+    },
+    {
+     "key": "EP",
+     "note": "Extremely limited stamina; easily fatigued",
+     "label": "Energy Points",
+     "value": 1
+    },
+    {
+     "key": "DEX",
+     "note": "Minimal coordination; clumsy at times",
+     "label": "Dexterity",
+     "value": 1
+    },
+    {
+     "key": "STR",
+     "note": "Physically weak; can’t lift heavy objects",
+     "label": "Strength",
+     "value": 1
+    },
+    {
+     "key": "SPD",
+     "note": "Slow for his age compared to trained children",
+     "label": "Speed",
+     "value": 1
+    },
+    {
+     "key": "INT",
+     "note": "Basic problem-solving; mostly runs on instinct",
+     "label": "Intelligence",
+     "value": 1
+    }
+   ],
+   "action": "img/action-rin.webp",
+   "outfits": [
+    {
+     "id": "default",
+     "name": "Default outfit",
+     "caption": "His oversized black hoodie, grey shorts and scuffed high-tops, with a plaster on his right knee, as always."
+    },
+    {
+     "id": "hospital",
+     "src": "img/outfit-rin-hospital.webp",
+     "name": "Hospital outfit",
+     "colour": true,
+     "unlock": {
+      "manga": 2
+     },
+     "caption": "Chapter 02. A plain hospital gown, his ribs strapped up and a cast on his left leg after the beating."
+    },
+    {
+     "id": "pyjamas",
+     "src": "img/outfit-rin-pyjamas.webp",
+     "name": "Pyjamas",
+     "colour": true,
+     "unlock": {
+      "manga": 3
+     },
+     "caption": "Chapter 03. Light button-up pyjamas for his week of rest at home, bed hair included."
+    },
+    {
+     "id": "damaged-hoodie",
+     "src": "img/outfit-rin-damaged-hoodie.webp",
+     "name": "Damaged hoodie",
+     "colour": true,
+     "unlock": {
+      "manga": 3
+     },
+     "caption": "Chapter 03. His hoodie after the stranger’s single attack: one long, straight rip from the left shoulder to the opposite hip."
+    },
+    {
+     "id": "torn-hoodie",
+     "src": "img/outfit-rin-torn-hoodie.webp",
+     "name": "Torn hoodie",
+     "colour": true,
+     "unlock": {
+      "manga": 3
+     },
+     "caption": "Chapter 03. The same hoodie, ripped open along its front seam and worn over the bandages around his chest. He refuses to throw it out."
+    }
+   ],
    "profile": [
     [
      "Full name",
@@ -935,75 +1018,39 @@
      "To become the world’s first superhero"
     ]
    ],
-   "personality": [
-    "Rin is a stubborn optimist in a world that has given him every reason not to be. He gets frustrated, loudly and often, at how broken everything around him is, but he never accepts that it has to stay that way. Deep down, he believes the world can change as long as someone is crazy enough to change it, and he’s already decided that someone is going to be him. His dream of becoming a superhero gets laughed at by almost everyone, but he means every word of it.",
-    "He also has a completely unhinged sense of humour. He cracks dark jokes about how miserable life is with a grin on his face, talks straight to the reader whenever he feels like it, overreacts wildly to tiny things while staying weirdly calm about terrible ones, and has absolutely no filter: whatever he’s thinking flies out of his mouth at the worst possible moment. He hates being called “-chan”, hates bullies even more, and has a soft spot for anyone being picked on.",
-    "Underneath the chaos, Rin is curious, defiant and fiercely loyal. He’ll charge headfirst into trouble for the people he cares about, especially Eira, his partner in crime, and he bickers with Kigiraya like they’re the same age. He still flashes a peace sign at the worst possible times. And he’s obsessed with anime. Like, really obsessed."
-   ],
+   "quoteBy": "Rin, when the lamp dies too",
+   "tagline": "Age 9 · MetaVerse [Z] main protagonist",
+   "statsNote": "Every stat reflects Rin’s very early stage: a raw, untrained child. Rank: Level F (he doesn’t even know the system exists yet).",
    "appearance": [
     "His hair is perpetually messy, sticking out in every direction.",
     "His default face is stubborn, a little grumpy and very determined; the big toothy grin comes out for jokes and wins.",
     "The hoodie and shorts are practical for a boy who’s always climbing, running or getting into trouble.",
     "Dirt smudges, small scrapes, a bruise on his cheek and a plaster on his right knee are permanent features."
    ],
-   "stats": [
-    {
-     "key": "HP",
-     "label": "Health Points",
-     "value": 10,
-     "note": "Very low; one fall or illness tires him out quickly"
-    },
-    {
-     "key": "EP",
-     "label": "Energy Points",
-     "value": 1,
-     "note": "Extremely limited stamina; easily fatigued"
-    },
-    {
-     "key": "DEX",
-     "label": "Dexterity",
-     "value": 1,
-     "note": "Minimal coordination; clumsy at times"
-    },
-    {
-     "key": "STR",
-     "label": "Strength",
-     "value": 1,
-     "note": "Physically weak; can’t lift heavy objects"
-    },
-    {
-     "key": "SPD",
-     "label": "Speed",
-     "value": 1,
-     "note": "Slow for his age compared to trained children"
-    },
-    {
-     "key": "INT",
-     "label": "Intelligence",
-     "value": 1,
-     "note": "Basic problem-solving; mostly runs on instinct"
-    }
+   "personality": [
+    "Rin is a stubborn optimist in a world that has given him every reason not to be. He gets frustrated, loudly and often, at how broken everything around him is, but he never accepts that it has to stay that way. Deep down, he believes the world can change as long as someone is crazy enough to change it, and he’s already decided that someone is going to be him. His dream of becoming a superhero gets laughed at by almost everyone, but he means every word of it.",
+    "He also has a completely unhinged sense of humour. He cracks dark jokes about how miserable life is with a grin on his face, talks straight to the reader whenever he feels like it, overreacts wildly to tiny things while staying weirdly calm about terrible ones, and has absolutely no filter: whatever he’s thinking flies out of his mouth at the worst possible moment. He hates being called “-chan”, hates bullies even more, and has a soft spot for anyone being picked on.",
+    "Underneath the chaos, Rin is curious, defiant and fiercely loyal. He’ll charge headfirst into trouble for the people he cares about, especially Eira, his partner in crime, and he bickers with Kigiraya like they’re the same age. He still flashes a peace sign at the worst possible times. And he’s obsessed with anime. Like, really obsessed."
    ],
-   "statsNote": "Every stat reflects Rin’s very early stage: a raw, untrained child. Rank: Level F (he doesn’t even know the system exists yet).",
    "relationships": [
     {
-     "name": "Kigiraya Sakura",
      "id": "kigiraya",
+     "name": "Kigiraya Sakura",
      "text": "Guardian (hogosha) and grandpa figure. They bicker constantly; Rin calls him O-ji-san."
     },
     {
-     "name": "Eira Kuro",
      "id": "eira",
+     "name": "Eira Kuro",
      "text": "Best friend and partner in crime: she makes the plans, he charges in."
     },
     {
-     "name": "Kurosaki Hashirama",
      "id": "kurosaki",
+     "name": "Kurosaki Hashirama",
      "text": "Teacher → role model → sensei. She finds him hilarious."
     },
     {
-     "name": "Classmate 1",
      "id": "",
+     "name": "Classmate 1",
      "text": "The bully who calls him “Zack”."
     }
    ]
