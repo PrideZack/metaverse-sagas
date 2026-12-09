@@ -1648,6 +1648,23 @@
  ],
  "UPDATES": [
   {
+   "date": "2026-12-09",
+   "items": [
+    "<strong>Outfits 👕:</strong> open a character’s action view (tap their picture on the Characters page) and use the arrows to flip through their outfits, each with a short note on where it’s from. Rin, Eira, Hashi-san and Kigiraya all have new looks.",
+    "<strong>No spoilers:</strong> outfits from chapters and issues that aren’t out yet stay locked and show when they unlock. Keep reading to fill the wardrobe.",
+    "<strong>Swipe or use the arrow keys</strong> to change outfits, and colour mode works on every outfit too.",
+    "<strong>A new file has appeared</strong> on the Characters page. We don’t know much about him yet… open it at your own risk."
+   ],
+   "links": [
+    {
+     "href": "characters.html",
+     "text": "See the outfits"
+    }
+   ],
+   "title": "Version 22: outfits and a new file",
+   "version": "v22"
+  },
+  {
    "date": "2026-12-06",
    "items": [
     "<strong>Smoother page turns 📖:</strong> grab a page by the middle of its edge and it now turns over flat and lands square on the top of the page, like a real book. No more crooked, spinning pages.",
