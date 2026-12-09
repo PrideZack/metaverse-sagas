@@ -1288,17 +1288,77 @@
    "id": "kurosaki",
    "no": "04",
    "name": "Kurosaki Hashirama",
-   "tagline": "Age 32 · Rin’s teacher, role model and sensei",
-   "role": "Hashi-san, the teacher nobody talks back to",
-   "quote": "“Tomura. I can hear you.”",
-   "quoteBy": "Hashi-san, without looking up",
-   "action": "img/action-kurosaki.webp",
    "pose": {
+    "alt": "Kurosaki Hashirama standing with one hand in her pocket",
     "src": "img/pose-kurosaki.webp",
     "width": 478,
-    "height": 1280,
-    "alt": "Kurosaki Hashirama standing with one hand in her pocket"
+    "height": 1280
    },
+   "role": "Hashi-san, the teacher nobody talks back to",
+   "quote": "“Tomura. I can hear you.”",
+   "stats": [
+    {
+     "key": "HP",
+     "note": "Extremely durable; trained body and endurance",
+     "label": "Health Points",
+     "value": 95
+    },
+    {
+     "key": "EP",
+     "note": "Exceptional stamina and mental fortitude",
+     "label": "Energy Points",
+     "value": 85
+    },
+    {
+     "key": "DEX",
+     "note": "Precise movement; masterful coordination in combat",
+     "label": "Dexterity",
+     "value": 90
+    },
+    {
+     "key": "STR",
+     "note": "Strong enough to overpower opponents",
+     "label": "Strength",
+     "value": 80
+    },
+    {
+     "key": "SPD",
+     "note": "Fast and agile; reacts to threats instantly",
+     "label": "Speed",
+     "value": 85
+    },
+    {
+     "key": "INT",
+     "note": "Tactical genius; expert in combat strategy and teaching",
+     "label": "Intelligence",
+     "value": 95
+    }
+   ],
+   "action": "img/action-kurosaki.webp",
+   "outfits": [
+    {
+     "id": "default",
+     "name": "Default outfit",
+     "caption": "White shirt, slim tie, lanyard and slacks under her long grey overcoat, always worn open."
+    },
+    {
+     "id": "rolled-sleeves",
+     "src": "img/outfit-kurosaki-rolled-sleeves.webp",
+     "name": "Sleeves rolled up",
+     "colour": true,
+     "unlock": {
+      "manga": 2
+     },
+     "caption": "Ready to spar with Kigiraya: the sleeves of her coat and shirt shoved up to the elbows, cigarette still in."
+    },
+    {
+     "id": "no-coat",
+     "src": "img/outfit-kurosaki-no-coat.webp",
+     "name": "Without her coat",
+     "colour": true,
+     "caption": "Straight from her character sheet: just the white shirt, tie and lanyard, no overcoat."
+    }
+   ],
    "profile": [
     [
      "Full name",
@@ -1345,11 +1405,9 @@
      "Teacher at Rin’s school"
     ]
    ],
-   "personality": [
-    "Kurosaki Hashirama is a hothead with a short fuse, a loud mouth and a cigarette almost always hanging from her lips. She acts cocky about everything, swears without a second thought, and runs her classroom like a battlefield she’s already won.",
-    "The arrogance is backed up. Beneath the attitude is a formidable battle IQ: she reads people in an instant, spots weaknesses at a glance (she’ll tell you your shoelace is untied without looking) and is always three moves ahead, which makes her as dangerous in a fight as she is in an argument. She beat five drunk men in nine seconds without dropping her cigarette, and then complained she was getting slow.",
-    "She also has a vast sense of humour. Most of the time it’s bone-dry: she says outrageous things with a completely straight face and lets her students panic. (Whatever she pulled on a student in Chapter 01 had to be covered with a CENSORED box.) When something truly entertains her, though, she laughs loudly and without shame, and nothing entertains her more than chaos, a good fight, or a student brave (or stupid) enough to talk back. Rin falls firmly into that last category. She finds him hilarious and picks on him constantly."
-   ],
+   "quoteBy": "Hashi-san, without looking up",
+   "tagline": "Age 32 · Rin’s teacher, role model and sensei",
+   "statsNote": "She can’t see the stat system yet. These are the numbers the system would show.",
    "appearance": [
     "Her high ponytail flows like a battle ribbon.",
     "Loose strands framing her face soften her otherwise intimidating look.",
@@ -1357,54 +1415,20 @@
     "A cigarette almost always hangs from her lips. She lights a new one when she’s thinking and crushes it when she’s about to fight.",
     "Her half-lidded eyes look bored, right up until they don’t."
    ],
-   "stats": [
-    {
-     "key": "HP",
-     "label": "Health Points",
-     "value": 95,
-     "note": "Extremely durable; trained body and endurance"
-    },
-    {
-     "key": "EP",
-     "label": "Energy Points",
-     "value": 85,
-     "note": "Exceptional stamina and mental fortitude"
-    },
-    {
-     "key": "DEX",
-     "label": "Dexterity",
-     "value": 90,
-     "note": "Precise movement; masterful coordination in combat"
-    },
-    {
-     "key": "STR",
-     "label": "Strength",
-     "value": 80,
-     "note": "Strong enough to overpower opponents"
-    },
-    {
-     "key": "SPD",
-     "label": "Speed",
-     "value": 85,
-     "note": "Fast and agile; reacts to threats instantly"
-    },
-    {
-     "key": "INT",
-     "label": "Intelligence",
-     "value": 95,
-     "note": "Tactical genius; expert in combat strategy and teaching"
-    }
+   "personality": [
+    "Kurosaki Hashirama is a hothead with a short fuse, a loud mouth and a cigarette almost always hanging from her lips. She acts cocky about everything, swears without a second thought, and runs her classroom like a battlefield she’s already won.",
+    "The arrogance is backed up. Beneath the attitude is a formidable battle IQ: she reads people in an instant, spots weaknesses at a glance (she’ll tell you your shoelace is untied without looking) and is always three moves ahead, which makes her as dangerous in a fight as she is in an argument. She beat five drunk men in nine seconds without dropping her cigarette, and then complained she was getting slow.",
+    "She also has a vast sense of humour. Most of the time it’s bone-dry: she says outrageous things with a completely straight face and lets her students panic. (Whatever she pulled on a student in Chapter 01 had to be covered with a CENSORED box.) When something truly entertains her, though, she laughs loudly and without shame, and nothing entertains her more than chaos, a good fight, or a student brave (or stupid) enough to talk back. Rin falls firmly into that last category. She finds him hilarious and picks on him constantly."
    ],
-   "statsNote": "She can’t see the stat system yet. These are the numbers the system would show.",
    "relationships": [
     {
-     "name": "Rin Tomura",
      "id": "rin",
+     "name": "Rin Tomura",
      "text": "Her student. She finds him openly hilarious."
     },
     {
-     "name": "Eira Kuro",
      "id": "eira",
+     "name": "Eira Kuro",
      "text": "A sharp student; mutual respect, mutual suspicion."
     }
    ]
