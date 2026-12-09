@@ -1012,17 +1012,90 @@
    "id": "eira",
    "no": "02",
    "name": "Eira Kuro",
-   "tagline": "Age 7 · Rin’s best friend and partner in crime",
-   "role": "The inventor who logs everything",
-   "quote": "“Mark One is when it works.”",
-   "quoteBy": "Eira, on the Kuro-Tron Mark Zero",
-   "action": "img/action-eira.webp",
    "pose": {
+    "alt": "Eira Kuro hugging her notebook",
     "src": "img/pose-eira.webp",
     "width": 434,
-    "height": 1280,
-    "alt": "Eira Kuro hugging her notebook"
+    "height": 1280
    },
+   "role": "The inventor who logs everything",
+   "quote": "“Mark One is when it works.”",
+   "stats": [
+    {
+     "key": "HP",
+     "note": "Physically fragile; easily exhausted",
+     "label": "Health Points",
+     "value": 10
+    },
+    {
+     "key": "EP",
+     "note": "Slightly more stamina than Rin, thanks to careful movement",
+     "label": "Energy Points",
+     "value": 2
+    },
+    {
+     "key": "DEX",
+     "note": "Great at fine movements: writing, building, tinkering",
+     "label": "Dexterity",
+     "value": 2
+    },
+    {
+     "key": "STR",
+     "note": "Physically weak",
+     "label": "Strength",
+     "value": 1
+    },
+    {
+     "key": "SPD",
+     "note": "Slow and cautious; never moves recklessly",
+     "label": "Speed",
+     "value": 1
+    },
+    {
+     "key": "INT",
+     "note": "Highly analytical for her age; excels at observation and planning",
+     "label": "Intelligence",
+     "value": 5
+    }
+   ],
+   "action": "img/action-eira.webp",
+   "outfits": [
+    {
+     "id": "default",
+     "name": "Default outfit",
+     "caption": "White blouse, cream cardigan and navy pinafore, with her round glasses, a pencil behind her ear and her notebook."
+    },
+    {
+     "id": "yeti",
+     "src": "img/outfit-eira-yeti.webp",
+     "name": "Yeti-hunting gear",
+     "colour": true,
+     "unlock": {
+      "shenanigans": 5
+     },
+     "caption": "Shenanigans Issue #5. Bobble hat, striped scarf, puffy winter coat, mittens, snow boots and a torch. Day 31 of the hunt."
+    },
+    {
+     "id": "labcoat",
+     "src": "img/outfit-eira-labcoat.webp",
+     "name": "Oversized lab coat",
+     "colour": true,
+     "unlock": {
+      "manga": 3
+     },
+     "caption": "Chapter 03. A hospital lab coat three sizes too big, sleeves rolled up and hem dragging, for playing doctor while Rin is stuck in bed. Run."
+    },
+    {
+     "id": "no-cardigan",
+     "src": "img/outfit-eira-no-cardigan.webp",
+     "name": "Without her cardigan",
+     "colour": true,
+     "unlock": {
+      "manga": 3
+     },
+     "caption": "Chapter 03. She took her cardigan off and laid it over Rin while she stitched him up."
+    }
+   ],
    "profile": [
     [
      "Full name",
@@ -1069,65 +1142,29 @@
      "To become the greatest inventor the world has ever seen"
     ]
    ],
-   "personality": [
-    "Eira is a pessimist with a calculator for a brain. She expects the worst from people, from the world and from her own inventions, and she usually has the numbers to prove it. Years of being mocked as the class nerd, in a city where nothing ever seems to work, taught her that hoping for the best is a good way to get hurt, so she plans for the worst instead.",
-    "She’s sharp-tongued, blunt and brutally logical, and rarely bothers to sugar-coat anything, especially with Rin, whom she calls a “dumbass” or a “baka” several times a day. She thinks in odds, probabilities and backup plans, records everything in her notebook (including Rin: “Logged.”), and has an unmistakable mad-scientist streak: give her a willing (or unwilling) test subject and her eyes light up in a way that frightens everyone nearby.",
-    "With Rin she’s a partner in crime: she makes the plans, he charges in, and she complains the whole way. She’d never admit it, but she cares about him more than almost anyone, and beneath all her pessimism hides a secret hope that this reckless boy who believes the world can change might actually prove her wrong. Her dream is the one thing she refuses to be pessimistic about, even if she calculates the odds at one in four million."
-   ],
+   "quoteBy": "Eira, on the Kuro-Tron Mark Zero",
+   "tagline": "Age 7 · Rin’s best friend and partner in crime",
+   "statsNote": "Her stats match the Scientist Sect pattern (INT highest).",
    "appearance": [
     "Her twin tails bounce when she moves.",
     "Behind the big round glasses, her eyes are always analysing; when she’s calculating, the lenses flash white and you can practically see the numbers running.",
     "Her neat, orderly clothes reflect how much she values structure and precision.",
     "The notebook is her constant companion, full of sketches, observations, experiments and an alarming number of notes about Rin."
    ],
-   "stats": [
-    {
-     "key": "HP",
-     "label": "Health Points",
-     "value": 10,
-     "note": "Physically fragile; easily exhausted"
-    },
-    {
-     "key": "EP",
-     "label": "Energy Points",
-     "value": 2,
-     "note": "Slightly more stamina than Rin, thanks to careful movement"
-    },
-    {
-     "key": "DEX",
-     "label": "Dexterity",
-     "value": 2,
-     "note": "Great at fine movements: writing, building, tinkering"
-    },
-    {
-     "key": "STR",
-     "label": "Strength",
-     "value": 1,
-     "note": "Physically weak"
-    },
-    {
-     "key": "SPD",
-     "label": "Speed",
-     "value": 1,
-     "note": "Slow and cautious; never moves recklessly"
-    },
-    {
-     "key": "INT",
-     "label": "Intelligence",
-     "value": 5,
-     "note": "Highly analytical for her age; excels at observation and planning"
-    }
+   "personality": [
+    "Eira is a pessimist with a calculator for a brain. She expects the worst from people, from the world and from her own inventions, and she usually has the numbers to prove it. Years of being mocked as the class nerd, in a city where nothing ever seems to work, taught her that hoping for the best is a good way to get hurt, so she plans for the worst instead.",
+    "She’s sharp-tongued, blunt and brutally logical, and rarely bothers to sugar-coat anything, especially with Rin, whom she calls a “dumbass” or a “baka” several times a day. She thinks in odds, probabilities and backup plans, records everything in her notebook (including Rin: “Logged.”), and has an unmistakable mad-scientist streak: give her a willing (or unwilling) test subject and her eyes light up in a way that frightens everyone nearby.",
+    "With Rin she’s a partner in crime: she makes the plans, he charges in, and she complains the whole way. She’d never admit it, but she cares about him more than almost anyone, and beneath all her pessimism hides a secret hope that this reckless boy who believes the world can change might actually prove her wrong. Her dream is the one thing she refuses to be pessimistic about, even if she calculates the odds at one in four million."
    ],
-   "statsNote": "Her stats match the Scientist Sect pattern (INT highest).",
    "relationships": [
     {
-     "name": "Rin Tomura",
      "id": "rin",
+     "name": "Rin Tomura",
      "text": "Best friend, partner in crime, favourite test subject."
     },
     {
-     "name": "Kurosaki Hashirama",
      "id": "kurosaki",
+     "name": "Kurosaki Hashirama",
      "text": "Her teacher: “Dangerous. Laughs too loud. Possibly a genius.”"
     }
    ]
