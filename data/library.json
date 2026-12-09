@@ -1496,6 +1496,154 @@
      "text": "A sharp student; mutual respect, mutual suspicion."
     }
    ]
+  },
+  {
+   "id": "hiruzen",
+   "no": "05",
+   "name": "???",
+   "pose": {
+    "alt": "A tall hooded figure in a long, ragged black cloak, his face lost in the shadow of the hood",
+    "src": "img/pose-hiruzen.webp",
+    "width": 606,
+    "height": 1280
+   },
+   "role": "A hooded stranger",
+   "stats": [
+    {
+     "key": "HP",
+     "label": "Health Points",
+     "value": null
+    },
+    {
+     "key": "EP",
+     "label": "Energy Points",
+     "value": null
+    },
+    {
+     "key": "DEX",
+     "label": "Dexterity",
+     "value": null
+    },
+    {
+     "key": "STR",
+     "label": "Strength",
+     "value": null
+    },
+    {
+     "key": "SPD",
+     "label": "Speed",
+     "value": null
+    },
+    {
+     "key": "INT",
+     "label": "Intelligence",
+     "value": null
+    }
+   ],
+   "action": "img/action-hiruzen.webp",
+   "secret": {
+    "name": "???",
+    "stats": [
+     {
+      "key": "HP",
+      "label": "Health Points",
+      "value": 90
+     },
+     {
+      "key": "EP",
+      "label": "Energy Points",
+      "value": 85
+     },
+     {
+      "key": "DEX",
+      "label": "Dexterity",
+      "value": 80
+     },
+     {
+      "key": "STR",
+      "label": "Strength",
+      "value": 85
+     },
+     {
+      "key": "SPD",
+      "label": "Speed",
+      "value": 80
+     },
+     {
+      "key": "INT",
+      "label": "Intelligence",
+      "value": 95
+     }
+    ],
+    "action": "img/action-hiruzen.webp",
+    "profile": [
+     [
+      "Height / weight",
+      "1.82 m / 78 kg"
+     ],
+     [
+      "Hair",
+      "Ashen grey, short and messy, with black roots"
+     ],
+     [
+      "Eyes",
+      "Pale grey"
+     ],
+     [
+      "Physique",
+      "Muscular and scarred from years of battle"
+     ],
+     [
+      "Outfit",
+      "A plain, dark fighter’s gi with the sleeves torn off, a black belt and flat black shoes"
+     ]
+    ]
+   },
+   "mystery": true,
+   "profile": [
+    [
+     "Full name",
+     "???"
+    ],
+    [
+     "Age",
+     "???"
+    ],
+    [
+     "Height / weight",
+     "??? / ???"
+    ],
+    [
+     "Hair",
+     "???"
+    ],
+    [
+     "Eyes",
+     "Pale grey (the only thing the hood doesn’t hide)"
+    ],
+    [
+     "Outfit",
+     "A long, ragged, dark hooded cloak"
+    ],
+    [
+     "Affiliation",
+     "???"
+    ],
+    [
+     "Goal",
+     "???"
+    ]
+   ],
+   "tagline": "Age ??? · ???",
+   "statsNote": "Data unavailable.",
+   "appearance": [
+    "A tall figure in a long, ragged, dark hooded cloak.",
+    "The hood keeps his face in shadow. Only his pale grey eyes show."
+   ],
+   "personality": [
+    "???"
+   ],
+   "relationships": []
   }
  ],
  "UPDATES": [
