@@ -1718,6 +1718,27 @@ var CHARACTERS = [
 ];
 var UPDATES = [
  {
+  "date": "2026-12-10",
+  "items": [
+   "<strong>Chapter 03, “Rin’s Training Arc Part I” 📖:</strong> all 62 pages, from the hospital bed to a week of rest at home to the goodbye at the edge of town, plus the bonus omake “The Evening Before, on the Roof”.",
+   "<strong>New outfits unlocked 👕:</strong> Rin’s pyjamas, his damaged hoodie and his torn hoodie, Eira’s oversized lab coat and her look without the cardigan, and two new Kigiraya looks: glasses on (pure concentration) and serious, with the glasses off. Open a character’s picture on the Characters page and flip through them with the arrows.",
+   "<strong>Rin & Eira are on TikTok 🎬:</strong> watch cool edits on their account. You’ll find it on the About page with the rest of our contact details.",
+   "<strong>Translation notes</strong> at the end of the chapter explain the Japanese words, from “Ittekimasu” to “Yakusoku da”."
+  ],
+  "links": [
+   {
+    "href": "read.html?ch=3",
+    "text": "Read Chapter 03"
+   },
+   {
+    "href": "characters.html",
+    "text": "See the new outfits"
+   }
+  ],
+  "title": "Version 23: Manga Chapter 03 is here!",
+  "version": "v23"
+ },
+ {
   "version": "v22.1",
   "date": "2026-12-10",
   "items": [
