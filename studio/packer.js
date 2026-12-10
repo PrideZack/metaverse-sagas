@@ -1,6 +1,6 @@
 /*
-  TMVS PACKER (v20): makes .tmvs* packages in the browser. Nothing is uploaded from here: the package is downloaded
-  to your computer, and you drop it on Studio (＋ Create › Upload). The formats are described in tmvs-packages.js.
+  TMVS PACKER (v20, v22.2): makes .tmvs* packages in the browser. Nothing is uploaded from here: the package is saved
+  into your Pakages folder (or your Downloads), and you drop it on Studio (＋ Create › Upload). The formats are described in tmvs-packages.js.
   Pictures are converted to WebP (the website's picture format) and shrunk if they're bigger than the site needs.
 */
 (function () {
@@ -285,6 +285,85 @@
     });
   }
 
+  /* ---------------------------------------------------------------- where packages are saved (v22.2)
+     With Chrome or Edge you choose the Pakages folder once (…\Studio SAKKA Productions\04 Website\Pakages). The Packer
+     remembers it, and every package goes straight into a version folder inside it, like Pakages\v23\, numbered in the
+     order you make them ("1 …", "2 …"), which is also the order to upload them in. Making the same package again replaces
+     it and keeps its number. Without the folder (or in other browsers), packages go to your Downloads as before. */
+  var DIR = null, verTouched = false;
+  var FS_OK = typeof window.showDirectoryPicker === 'function';
+  function idb(mode, fn) {
+    return new Promise(function (res, rej) {
+      var rq = indexedDB.open('tmvs-packer', 1);
+      rq.onupgradeneeded = function () { rq.result.createObjectStore('kv'); };
+      rq.onerror = function () { rej(rq.error); };
+      rq.onsuccess = function () {
+        var db = rq.result, tx = db.transaction('kv', mode), st = tx.objectStore('kv'), r = fn(st);
+        tx.oncomplete = function () { db.close(); res(r && 'result' in r ? r.result : undefined); };
+        tx.onerror = function () { db.close(); rej(tx.error); };
+      };
+    });
+  }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function topMajor() { var t = (LIB && LIB.UPDATES || [])[0], m = t && /^v(\d+)/.exec(t.version || ''); return m ? +m[1] : 0; }
+  function cleanVer(v) { v = String(v || '').trim().replace(/[\\/:*?"<>|]+/g, '').replace(/\s+/g, ' '); return /^\d/.test(v) ? 'v' + v : v; }
+  function defaultVer() { return lsGet('pkVerFolder') || ('v' + (topMajor() + 1)); }
+  function newsVer() { var m = /^v?(\d+)/.exec(val('version')); return m ? 'v' + m[1] : ''; }
+  function showDir() {
+    $('#pk-dir').textContent = DIR ? DIR.name + '\\' + (cleanVer($('#pk-ver').value) || '…') + '\\' : 'your Downloads';
+    $('#pk-dir-pick').textContent = DIR ? 'Change folder…' : 'Choose the Pakages folder…';
+    $('#pk-dir-forget').hidden = !DIR; $('#pk-ver-row').hidden = !DIR;
+    var n = $('#pk-save-note');
+    if (!FS_OK) { n.hidden = false; n.textContent = 'This browser saves packages to your Downloads. Open the Packer in Chrome or Edge to save them straight into the Pakages folder.'; $('#pk-dir-pick').hidden = true; }
+    else if (DIR && DIR.name.toLowerCase().indexOf('pakage') < 0 && DIR.name.toLowerCase().indexOf('package') < 0) { n.hidden = false; n.textContent = 'Heads up: this folder is called “' + DIR.name + '”, not “Pakages”. Packages will still be saved there.'; }
+    else n.hidden = true;
+  }
+  function syncVer() {
+    if (type === 'news' && !verTouched && newsVer()) $('#pk-ver').value = newsVer();
+    showDir();
+  }
+  $('#pk-ver').value = lsGet('pkVerFolder') || '';
+  $('#pk-ver').addEventListener('input', function () { verTouched = true; showDir(); });
+  d.addEventListener('input', function (e) { if (e.target && e.target.name === 'version') syncVer(); });
+  libP.then(function () { if (!$('#pk-ver').value) $('#pk-ver').value = defaultVer(); showDir(); });
+  if (FS_OK) idb('readonly', function (st) { return st.get('dir'); }).then(function (h) { if (h) { DIR = h; showDir(); } }).catch(function () {});
+  else showDir();
+  $('#pk-dir-pick').addEventListener('click', function () {
+    window.showDirectoryPicker({ id: 'tmvs-pakages', mode: 'readwrite', startIn: 'documents' }).then(function (h) {
+      DIR = h; showDir(); toast('Packages will be saved into ' + h.name + '.');
+      return idb('readwrite', function (st) { return st.put(h, 'dir'); });
+    }).catch(function (e) { if (e && e.name !== 'AbortError') toast('Couldn’t use that folder: ' + (e.message || e)); });
+  });
+  $('#pk-dir-forget').addEventListener('click', function () {
+    DIR = null; showDir(); idb('readwrite', function (st) { return st.delete('dir'); }).catch(function () {});
+  });
+  // Ask for write permission while the click is still "fresh" (browsers only allow the prompt inside a click).
+  function askPermission() {
+    if (!DIR) return Promise.resolve(false);
+    var o = { mode: 'readwrite' };
+    return DIR.queryPermission(o).then(function (p) { return p === 'granted' ? p : DIR.requestPermission(o); })
+      .then(function (p) { return p === 'granted'; }).catch(function () { return false; });
+  }
+  // → the name the file was saved under
+  function saveToFolder(blob, name, ver) {
+    return DIR.getDirectoryHandle(ver, { create: true }).then(function (sub) {
+      var names = [], it = sub.values();
+      function next() {
+        return it.next().then(function (r) { if (r.done) return; if (r.value.kind === 'file') names.push(r.value.name); return next(); });
+      }
+      return next().then(function () {
+        var strip = function (n) { return n.replace(/^\d+\s+/, ''); };
+        var same = names.filter(function (n) { return strip(n) === name; })[0];
+        var max = names.reduce(function (m, n) { var k = /^(\d+)\s/.exec(n); return k ? Math.max(m, +k[1]) : m; }, 0);
+        var final = same || ((max + 1) + ' ' + name);
+        return sub.getFileHandle(final, { create: true }).then(function (fh) { return fh.createWritable(); })
+          .then(function (w) { return w.write(blob).then(function () { return w.close(); }); })
+          .then(function () { return final; });
+      });
+    });
+  }
+
   /* ---------------------------------------------------------------- building */
   function note() {
     var n = $('#pk-out-note'); if (!n || !type) return;
@@ -292,21 +371,39 @@
     if (type === 'bts' && man.group !== '__new') man.groupTitle = ((LIB.BTS || []).filter(function (g) { return g.id === man.group; })[0] || {}).title;
     if (type === 'character') { try { man.entry = JSON.parse(val('entry')); } catch (e) {} }
     $('#pk-out-note').innerHTML = 'You’ll get <b>' + esc(P.fileName(man)) + '</b>. Drop it on Studio to upload it.';
+    if (typeof syncVer === 'function') syncVer();
   }
   $('#pk-build').addEventListener('click', function () {
     var b = this, msg = $('#pk-msg'); msg.textContent = '';
     var progress = function (t) { $('#pk-progress').textContent = t; };
     b.disabled = true;
-    Promise.resolve().then(collect).then(function (r) {
+    var ver = cleanVer($('#pk-ver').value) || defaultVer(), canWrite = askPermission();
+    canWrite.then(function () { return collect(); }).then(function (r) {
       progress('Zipping…');
       return P.build(r.man, r.files).then(function (blob) { return { blob: blob, man: r.man, count: r.files.length }; });
     }).then(function (r) {
       var name = P.fileName(r.man), url = URL.createObjectURL(r.blob);
-      var a = d.createElement('a'); a.href = url; a.download = name; d.body.appendChild(a); a.click(); a.remove();
-      var done = $('#pk-done'); done.hidden = false;
-      done.innerHTML = '<p class="st-ok">✓ Packed ' + r.count + ' file' + (r.count === 1 ? '' : 's') + ' into <b>' + esc(name) + '</b> (' + (r.blob.size / 1048576).toFixed(1) + ' MB). It’s in your Downloads.</p>' +
-        '<p><a class="st-btn" href="' + url + '" download="' + esc(name) + '">Download again</a> <a class="st-btn st-btn--primary" href="./#uploads">Go to Studio and upload it →</a></p>';
-      progress('');
+      var size = ' (' + (r.blob.size / 1048576).toFixed(1) + ' MB)', count = r.count + ' file' + (r.count === 1 ? '' : 's');
+      var finish = function (where) {
+        var done = $('#pk-done'); done.hidden = false;
+        done.innerHTML = '<p class="st-ok">✓ Packed ' + count + ' into <b>' + esc(where.name) + '</b>' + size + '. ' + where.text + '</p>' +
+          '<p><a class="st-btn" href="' + url + '" download="' + esc(name) + '">Download a copy</a> <a class="st-btn st-btn--primary" href="./#uploads">Go to Studio and upload it →</a></p>';
+        progress('');
+      };
+      var download = function (why) {
+        var a = d.createElement('a'); a.href = url; a.download = name; d.body.appendChild(a); a.click(); a.remove();
+        finish({ name: name, text: 'It’s in your Downloads.' + (why ? ' (' + why + ')' : '') });
+      };
+      return canWrite.then(function (ok) {
+        if (!DIR) return download();
+        if (!ok) return download('The Packer wasn’t allowed to save into ' + DIR.name + ', so it went to Downloads.');
+        progress('Saving into ' + DIR.name + '\\' + ver + '…');
+        return saveToFolder(r.blob, name, ver).then(function (final) {
+          lsSet('pkVerFolder', ver);
+          finish({ name: final, text: 'It’s saved in <b>' + esc(DIR.name + '\\' + ver) + '</b>.' });
+          toast('Saved: ' + DIR.name + '\\' + ver + '\\' + final);
+        }, function (e) { download('Couldn’t save into the folder: ' + (e.message || e)); });
+      });
     }).catch(function (e) { msg.textContent = e.message || String(e); progress(''); }).then(function () { b.disabled = false; });
   });
   function need(c, m) { if (!c) throw new Error(m); }

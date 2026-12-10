@@ -56,3 +56,11 @@
 .pk-done { margin-top: 1rem; }
 .pk-out .st-msg:empty { display: none; }
 @media (max-width: 700px) { .pk-grid { grid-template-columns: 1fr; } .pk-thumbrow { grid-template-columns: 1fr; } }
+
+/* v22.2: save straight into the Pakages folder */
+.pk-save { display: grid; gap: .6rem; margin: 0 0 1rem; padding: .8rem 1rem; border: 2px dashed currentColor; border-radius: 10px; opacity: .95; }
+.pk-save-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.pk-save-lab { font-weight: 700; }
+.pk-save-dir { font-family: ui-monospace, Consolas, monospace; word-break: break-all; }
+.pk-save-ver { max-width: 26rem; }
+.pk-save-ver .st-input { max-width: 9rem; }

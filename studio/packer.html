@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Comic+Neue:wght@400;700&amp;display=swap" rel="stylesheet">
   <script>try { var L = localStorage.getItem('stLights'); if (L) document.documentElement.dataset.lights = L; } catch (e) {}</script>
   <link rel="stylesheet" href="studio.css?v=930ff55326">
-  <link rel="stylesheet" href="packer.css?v=045233744f">
+  <link rel="stylesheet" href="packer.css?v=471a500e99">
 </head>
 <body class="pk-body">
   <div class="st-desk" aria-hidden="true">
@@ -41,6 +41,13 @@
 
     <section class="st-card pk-out" id="pk-out" hidden>
       <div class="st-card-head"><div><h2>3. Build the package</h2><p class="st-note" id="pk-out-note"></p></div></div>
+      <div class="pk-save" id="pk-save">
+        <div class="pk-save-row"><span class="pk-save-lab">📁 Saves into</span> <b class="pk-save-dir" id="pk-dir">your Downloads</b>
+          <button type="button" class="st-btn" id="pk-dir-pick">Choose the Pakages folder…</button>
+          <button type="button" class="st-linkbtn" id="pk-dir-forget" hidden>Use Downloads instead</button></div>
+        <div class="pk-save-row" id="pk-ver-row" hidden><label class="pk-field pk-save-ver"><span>Version folder</span><input class="st-input" id="pk-ver" type="text" autocomplete="off" spellcheck="false"><small id="pk-ver-hint">Packages for the same version go in the same folder, numbered in the order you make them (that's the order to upload them in).</small></label></div>
+        <p class="st-note" id="pk-save-note" hidden></p>
+      </div>
       <p class="st-msg" id="pk-msg"></p>
       <div class="st-actions"><button class="st-btn st-btn--primary pk-go" type="button" id="pk-build">📦 Build package</button><span class="st-note" id="pk-progress"></span></div>
       <div class="pk-done" id="pk-done" hidden></div>
@@ -52,6 +59,6 @@
   <script src="../js/vendor/supabase.js?v=cf704aeb7b"></script>
   <script src="../js/vendor/jszip.min.js?v=2a8188d658"></script>
   <script src="tmvs-packages.js?v=0b4f2adfa1"></script>
-  <script src="packer.js?v=43363522ba"></script>
+  <script src="packer.js?v=31fa5a2749"></script>
 </body>
 </html>
