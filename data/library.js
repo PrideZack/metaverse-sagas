@@ -154,6 +154,77 @@ var MANGA = [
    "chapters/02/061.webp",
    "chapters/02/062.webp"
   ]
+ },
+ {
+  "cover": "chapters/03/thumb.webp",
+  "pages": [
+   "chapters/03/001.webp",
+   "chapters/03/002.webp",
+   "chapters/03/003.webp",
+   "chapters/03/004.webp",
+   "chapters/03/005.webp",
+   "chapters/03/006.webp",
+   "chapters/03/007.webp",
+   "chapters/03/008.webp",
+   "chapters/03/009.webp",
+   "chapters/03/010.webp",
+   "chapters/03/011.webp",
+   "chapters/03/012.webp",
+   "chapters/03/013.webp",
+   "chapters/03/014.webp",
+   "chapters/03/015.webp",
+   "chapters/03/016.webp",
+   "chapters/03/017.webp",
+   "chapters/03/018.webp",
+   "chapters/03/019.webp",
+   "chapters/03/020.webp",
+   "chapters/03/021.webp",
+   "chapters/03/022.webp",
+   "chapters/03/023.webp",
+   "chapters/03/024.webp",
+   "chapters/03/025.webp",
+   "chapters/03/026.webp",
+   "chapters/03/027.webp",
+   "chapters/03/028.webp",
+   "chapters/03/029.webp",
+   "chapters/03/030.webp",
+   "chapters/03/031.webp",
+   "chapters/03/032.webp",
+   "chapters/03/033.webp",
+   "chapters/03/034.webp",
+   "chapters/03/035.webp",
+   "chapters/03/036.webp",
+   "chapters/03/037.webp",
+   "chapters/03/038.webp",
+   "chapters/03/039.webp",
+   "chapters/03/040.webp",
+   "chapters/03/041.webp",
+   "chapters/03/042.webp",
+   "chapters/03/043.webp",
+   "chapters/03/044.webp",
+   "chapters/03/045.webp",
+   "chapters/03/046.webp",
+   "chapters/03/047.webp",
+   "chapters/03/048.webp",
+   "chapters/03/049.webp",
+   "chapters/03/050.webp",
+   "chapters/03/051.webp",
+   "chapters/03/052.webp",
+   "chapters/03/053.webp",
+   "chapters/03/054.webp",
+   "chapters/03/055.webp",
+   "chapters/03/056.webp",
+   "chapters/03/057.webp",
+   "chapters/03/058.webp",
+   "chapters/03/059.webp",
+   "chapters/03/060.webp",
+   "chapters/03/061.webp",
+   "chapters/03/062.webp",
+   "chapters/03/063.webp"
+  ],
+  "title": "Rin's Training Arc Part I",
+  "number": 3,
+  "status": "Complete · 62 pages"
  }
 ];
 var NOVEL = [
@@ -1646,6 +1717,20 @@ var CHARACTERS = [
  }
 ];
 var UPDATES = [
+ {
+  "version": "v22.1",
+  "date": "2026-12-10",
+  "items": [
+   "<strong>Manga Chapter 03, “Rin's Training Arc Part I”:</strong> One week to heal, one stubborn new sensei and one very old red car: Rin leaves town to train for two years. Plus a bonus omake on the roof."
+  ],
+  "links": [
+   {
+    "href": "read.html?ch=3",
+    "text": "Read Chapter 03"
+   }
+  ],
+  "title": "Manga Chapter 03: “Rin's Training Arc Part I”"
+ },
  {
   "date": "2026-12-09",
   "items": [
