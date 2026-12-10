@@ -1344,6 +1344,26 @@ var CHARACTERS = [
     "caption": "His patched grey cardigan, white T-shirt, baggy trousers and flip-flops, glasses pushed up into his hair, walking stick in hand."
    },
    {
+    "id": "glasses",
+    "src": "img/outfit-kigiraya-glasses.webp",
+    "name": "Glasses on",
+    "colour": true,
+    "unlock": {
+     "manga": 2
+    },
+    "caption": "Chapters 02 and 03. Glasses on his nose for once: his state of pure concentration, because he can’t see a thing without them."
+   },
+   {
+    "id": "serious",
+    "src": "img/outfit-kigiraya-serious.webp",
+    "name": "Serious (glasses off)",
+    "colour": true,
+    "unlock": {
+     "manga": 2
+    },
+    "caption": "Chapters 02 and 03. No jokes, no nonsense, glasses folded away in his cardigan pocket: the face he wears when he spars with Hashi-san, and when he lets her take Rin away for two years."
+   },
+   {
     "id": "jester",
     "src": "img/outfit-kigiraya-jester.webp",
     "name": "Jester outfit",
