@@ -1433,6 +1433,146 @@ var CHARACTERS = [
  {
   "id": "kigiraya",
   "no": "03",
+  "arcs": [
+   {
+    "id": "pop-pre",
+    "name": "Prologue of Power – Pre‑Training",
+    "short": "Vol. 001 · Pt. 1"
+   },
+   {
+    "id": "pop-post",
+    "data": {
+     "pose": {
+      "alt": "Kigiraya Sakura at sixty, leaning on his taped walking stick and giving a big thumbs-up",
+      "src": "img/pose-kigiraya-post.webp",
+      "width": 768,
+      "height": 1280
+     },
+     "role": "Same old man, two more patches",
+     "quote": "“A cardigan with patches has been more places than a cardigan without.”",
+     "stats": [
+      {
+       "key": "HP",
+       "note": "Durable, though age reduces his resilience slightly",
+       "label": "Health Points",
+       "value": 95
+      },
+      {
+       "key": "EP",
+       "note": "High mental and spiritual stamina; moderate physical stamina",
+       "label": "Energy Points",
+       "value": 75
+      },
+      {
+       "key": "DEX",
+       "note": "Still nimble despite his age; precise hand movements",
+       "label": "Dexterity",
+       "value": 78
+      },
+      {
+       "key": "STR",
+       "note": "A small frame, never focused on brute force",
+       "label": "Strength",
+       "value": 55
+      },
+      {
+       "key": "SPD",
+       "note": "Slower than his prime, but still unpredictable",
+       "label": "Speed",
+       "value": 60
+      },
+      {
+       "key": "INT",
+       "note": "Extremely cunning, strategic and knowledgeable",
+       "label": "Intelligence",
+       "value": 100
+      }
+     ],
+     "action": "img/action-kigiraya-post.webp",
+     "outfits": [
+      {
+       "id": "default",
+       "name": "Default outfit",
+       "caption": "Age 60: the same patched grey cardigan (two patches more), rolled-up trousers, flip-flops, a red charm on his belt and a taped walking stick."
+      }
+     ],
+     "profile": [
+      [
+       "Full name",
+       "Kigiraya Sakura"
+      ],
+      [
+       "Called",
+       "“O-ji-san” (by Rin); “Kigiraya-san” (to others)"
+      ],
+      [
+       "Age",
+       "60"
+      ],
+      [
+       "Height / weight",
+       "About 1.4 m / 75 kg: still a little taller than Rin, much shorter than Hashi-san"
+      ],
+      [
+       "Hair",
+       "Short, spiky and white, thinning a little on top"
+      ],
+      [
+       "Eyes",
+       "Silver, but usually closed in a happy, mischievous squint; they glow when he’s serious (rarely seen)"
+      ],
+      [
+       "Complexion",
+       "Round, deeply wrinkled face (forehead lines, crow’s feet, smile lines) with big ears; weathered, but still resilient"
+      ],
+      [
+       "Physique",
+       "Very short and stocky, with a round belly, sloping shoulders and big hands; slow on his feet, but with surprisingly fluid movement"
+      ],
+      [
+       "At home",
+       "The same worn, baggy grey cardigan, now with two more sewn-on patches and a saggy hem; a white T-shirt and a brown belt with a small red omamori (protection charm) hanging from it; baggy trousers rolled up once at the ankles; flip-flops; and his wooden walking stick, its handle now wrapped in cloth tape. His thick black glasses are still pushed up on his forehead"
+      ],
+      [
+       "Out in the world",
+       "A masked jester: two-tone jester hat with bells, a cracked white porcelain mask with a painted grin, a long dark coat over a harlequin suit, and a silver-topped cane. Same short body underneath"
+      ]
+     ],
+     "quoteBy": "Kigiraya, on fashion",
+     "tagline": "Age 60 · Rin’s guardian (hogosha)",
+     "statsNote": "",
+     "appearance": [
+      "Two years on, he looks exactly the same; only his clothes show the time, with more patches, rolled-up trousers and a taped walking stick.",
+      "A small red omamori now hangs from his belt.",
+      "His big, expressive hands make every gesture theatrical.",
+      "His thick black glasses still live on his forehead, which is exactly why he can never find them.",
+      "His movements are slow and deliberate, but every action carries hidden intent."
+     ],
+     "personality": [
+      "Kigiraya still has loads of experience and knowledge. He’s lived through wars, wandered the world and, if the rumours are true, once fought gods and survived. Unfortunately, two more years have done nothing to make him less of a shameless, perverted old man: he still wiggles his eyebrows at every attractive woman he meets and makes flirty comments that make Rin want to sink into the floor.",
+      "For all his wisdom, he can still be just as stupid as Rin. He forgets everything (Rin’s age, what day it is, the glasses on top of his own head), and the two of them still bicker like kids of the same age. He still invents proverbs that sound wise but mean absolutely nothing. Every so often, though, he says something truly profound, and people remember who he really is.",
+      "Behind the jokes, and the cracked jester mask he wears out in the world, Kigiraya cares about Rin more than anything. Letting Hashi-san take him away for two years was the hardest thing he’s ever done, and he’ll never say so. He just notices everything, and quietly fixes it with a warm meal (curry, every time), a terrible joke, or an ice pack slipped into Rin’s bag."
+     ],
+     "relationships": [
+      {
+       "id": "rin",
+       "name": "Rin Tomura",
+       "text": "Raised him as his own, then let Hashi-san take him away for two years. Still calls him “Rin-chan” (on purpose) and “Rin-kun” (by accident)."
+      },
+      {
+       "id": "kurosaki",
+       "name": "Kurosaki Hashirama",
+       "text": "Rin’s sensei and his sparring partner. He trusted her with Rin for two years."
+      }
+     ]
+    },
+    "name": "Prologue of Power – Post‑Training",
+    "short": "Vol. 001 · Pt. 2",
+    "unlock": {
+     "manga": 4
+    }
+   }
+  ],
   "name": "Kigiraya Sakura",
   "pose": {
    "alt": "Kigiraya Sakura leaning on his walking stick, flashing a peace sign",
