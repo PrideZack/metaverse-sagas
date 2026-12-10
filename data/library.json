@@ -936,6 +936,168 @@
   {
    "id": "rin",
    "no": "01",
+   "arcs": [
+    {
+     "id": "pop-pre",
+     "name": "Prologue of Power – Pre‑Training",
+     "short": "Vol. 001 · Pt. 1"
+    },
+    {
+     "id": "pop-post",
+     "data": {
+      "pose": {
+       "alt": "Rin Tomura at eleven, grinning and flashing a peace sign with a bandaged hand, his cropped torn hoodie open",
+       "src": "img/pose-rin-post.webp",
+       "width": 583,
+       "height": 1280
+      },
+      "role": "Two years of Hashi-sensei’s training later: stronger, and not one bit calmer",
+      "quote": "“Gloves are for people who plan ahead.”",
+      "stats": [
+       {
+        "key": "HP",
+        "note": "Increased durability from training",
+        "label": "Health Points",
+        "value": 20
+       },
+       {
+        "key": "EP",
+        "note": "Greater stamina and endurance",
+        "label": "Energy Points",
+        "value": 5
+       },
+       {
+        "key": "DEX",
+        "note": "Improved coordination and reflexes",
+        "label": "Dexterity",
+        "value": 5
+       },
+       {
+        "key": "STR",
+        "note": "Physical strength has increased with exercise",
+        "label": "Strength",
+        "value": 5
+       },
+       {
+        "key": "SPD",
+        "note": "Faster, more agile, capable of quick manoeuvres",
+        "label": "Speed",
+        "value": 5
+       },
+       {
+        "key": "INT",
+        "note": "Sharper fight instincts; book smarts unchanged (Eira still checks his homework)",
+        "label": "Intelligence",
+        "value": 3
+       }
+      ],
+      "action": "img/action-rin-post.webp",
+      "outfits": [
+       {
+        "id": "default",
+        "name": "Default outfit",
+        "caption": "Age 11: the torn hoodie he refuses to replace, now cropped and too small, bandage-wrapped hands and self-cut training shorts."
+       }
+      ],
+      "profile": [
+       [
+        "Full name",
+        "Rin Tomura (still called “Zack” by anyone who wants to get punched)"
+       ],
+       [
+        "Age",
+        "11"
+       ],
+       [
+        "Height / weight",
+        "1.45 m / 36 kg"
+       ],
+       [
+        "Hair",
+        "Chestnut-brown with warm highlights: a big, wild mop of spikes, even messier than before"
+       ],
+       [
+        "Eyes",
+        "Amber-gold"
+       ],
+       [
+        "Complexion",
+        "Fair, lightly tanned from outdoor training; a long healed scar runs diagonally down the middle of his chest, with faint scars and bruises on his forearms, knees and shins, and the usual bruise and dirt smudges on his cheeks"
+       ],
+       [
+        "Blood type",
+        "AB"
+       ],
+       [
+        "Physique",
+        "Lean, wiry and slightly muscular for his age, the result of two years of Kurosaki’s training"
+       ],
+       [
+        "Outfit",
+        "His old black hoodie, still ripped straight down the front and now too small for him (cropped above the hips, sleeves folded up to just below the elbows), worn open over his bare chest; white bandage wraps on his hands and wrists; charcoal training pants with a thin red side stripe that he cut into frayed shorts himself; his iconic black high-top sneakers with white laces and white soles"
+       ],
+       [
+        "Guardian",
+        "Kigiraya Sakura (“O-ji-san”)"
+       ],
+       [
+        "Best friend",
+        "Eira Kuro (“Nedi-chan”)"
+       ],
+       [
+        "Teacher",
+        "Kurosaki Hashirama (“Hashi-sensei”)"
+       ],
+       [
+        "Dream",
+        "To become the world’s first superhero (still)"
+       ]
+      ],
+      "quoteBy": "Rin, on his bandage wraps",
+      "tagline": "Age 11 · MetaVerse [Z] main protagonist",
+      "statsNote": "Two years of Kurosaki’s training: still a beginner, but no longer the weakest kid in the city.",
+      "appearance": [
+       "His hair is a big, wild mop of chestnut spikes, like a storm in motion, and just as impossible to tame as before.",
+       "His amber-gold eyes still shine with mischief, but they lock on hard the moment a fight starts.",
+       "The long scar down his chest from the villain’s attack is always on show: he refuses to replace the torn hoodie, so the villain never gets to think he won.",
+       "The hoodie is too small for him now (cropped above the hips, sleeves folded up to the elbows), and he has swapped gloves for bandage wraps because, in his words, “gloves are for people who plan ahead”.",
+       "He cut his tight training pants into shorts himself because he simply prefers shorts. Faint scars on his forearms and knees are souvenirs of Kurosaki’s training."
+      ],
+      "personality": [
+       "Two years of training under Kurosaki Hashirama made Rin a lot stronger, but did absolutely nothing to calm him down. He is the same stubborn optimist he always was: still frustrated, loudly and often, at how broken everything around him is, and still convinced it can change as long as someone is crazy enough to change it. That someone is still going to be him. His dream of becoming a superhero still gets laughed at by almost everyone, and he still means every word of it.",
+       "His sense of humour is as unhinged as ever. He cracks dark jokes between push-ups, talks straight to the reader in the middle of a sparring match, overreacts wildly to tiny things while staying weirdly calm about terrible ones, and still has absolutely no filter: whatever he is thinking still flies out of his mouth at the worst possible moment. He still hates being called “-chan”, hates bullies even more, and has a soft spot for anyone who is being picked on.",
+       "Beneath the chaos, Rin is still curious, defiant and fiercely loyal. He still charges headfirst into trouble for the people he cares about (the only difference is that he now hits a lot harder when he gets there), still lets Eira use him as her favourite test subject, and still bickers with Kigiraya like the two of them are the same age. And yes, he still flashes a peace sign at the worst possible times."
+      ],
+      "relationships": [
+       {
+        "id": "kigiraya",
+        "name": "Kigiraya Sakura",
+        "text": "Guardian (hogosha) and grandpa figure. They still bicker like they’re the same age."
+       },
+       {
+        "id": "eira",
+        "name": "Eira Kuro",
+        "text": "Best friend and partner in crime. She still uses him as her favourite test subject, and still checks his homework."
+       },
+       {
+        "id": "kurosaki",
+        "name": "Kurosaki Hashirama",
+        "text": "Sensei. Two years of her bare-handed training, no weapons, no shortcuts and absolutely no sympathy. She still laughs her head off while knocking him flat."
+       },
+       {
+        "id": "",
+        "name": "Classmate 1",
+        "text": "The bully who calls him “Zack”."
+       }
+      ]
+     },
+     "name": "Prologue of Power – Post‑Training",
+     "short": "Vol. 001 · Pt. 2",
+     "unlock": {
+      "manga": 4
+     }
+    }
+   ],
    "name": "Rin Tomura",
    "pose": {
     "alt": "Rin Tomura flashing a peace sign, one hand in his hoodie pocket",
