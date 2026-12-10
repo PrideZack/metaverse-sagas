@@ -921,34 +921,172 @@
 
   /* ---------- Character files (from js/characters.js) ---------- */
   var castTrack = $('#cast-slider .slider-track');
-  if (castTrack && window.CHARACTERS) {
+  /* v23: ARCS. A character can have several versions, one per arc ("arcs" in data/library.json). The first arc is the
+     character file itself; each later arc lists only what changes ("data": stats, profile, pictures, outfits...). The short
+     label sits beside the name; clicking it opens the list of the character's arcs. A version marked "same" just shows
+     the first one again (Hiruzen: he stayed the same). Readers always start on the first arc. */
+  /* v23: LOCKS. Outfits, arcs and secret files can be locked until a chapter or issue is on the website
+     ("unlock": {"manga": 4} / {"shenanigans": 5} / {"future": true}). Only the ADMIN account sees locked content (with a
+     "See it as readers do" switch to preview what everyone else sees); every other account sees the lock. */
+  var ADMIN = false;
+  var readerView = function () { try { return sessionStorage.getItem('mvReaderView') === '1'; } catch (e) { return false; } };
+  var isAdmin = function () { return ADMIN && !readerView(); };
+  var pad2 = function (n) { n = String(n); return n.length < 2 ? '0' + n : n; };
+  var published = function (list, n) {
+    return (list || []).some(function (x) { return Number(x.number) === Number(n) && x.pages && x.pages.length; });
+  };
+  var unlockOk = function (u) {
+    if (!u || isAdmin()) return true;
+    if (u.future) return false;
+    if (u.manga != null) return published(window.MANGA, u.manga);
+    if (u.shenanigans != null) return published(window.SHENANIGANS, u.shenanigans);
+    return true;
+  };
+  var unlockText = function (u) {
+    if (!u || u.future) return 'Unlocks in a future chapter';
+    if (u.manga != null) return 'Unlocks with Chapter ' + pad2(u.manga);
+    if (u.shenanigans != null) return 'Unlocks with Shenanigans Issue #' + u.shenanigans;
+    return 'Locked';
+  };
+  var ARC = {};
+  var arcsOf = function (c) { return c.arcs && c.arcs.length ? c.arcs : null; };
+  var arcView = function (c) {
+    var arcs = arcsOf(c); if (!arcs) return c;
+    var a = arcs.filter(function (x) { return x.id === ARC[c.id] && unlockOk(x.unlock); })[0] || arcs[0];
+    var v = Object.assign({}, c, a.same ? {} : (a.data || {}));
+    v._arc = a; return v;
+  };
+  var arcPicker = function (c, v) {
+    var arcs = arcsOf(c); if (!arcs) return '';
+    var cur = v._arc;
+    return '<div class="arc-pick">' +
+      '<button type="button" class="arc-btn" aria-haspopup="true" aria-expanded="false" aria-label="' + esc(cur.name) + '. Show ' + esc(c.mystery ? 'this file' : c.name + '’s') + ' arcs">(' + esc(cur.short) + ')<span class="arc-caret" aria-hidden="true">▾</span></button>' +
+      '<ul class="arc-list" role="menu" hidden>' + arcs.map(function (a) {
+        var on = a.id === cur.id, ok = unlockOk(a.unlock), adminPeek = ok && a.unlock && ADMIN;
+        return '<li role="none"><button type="button" role="menuitemradio" aria-checked="' + on + '"' + (ok ? ' data-arc="' + esc(a.id) + '"' : ' aria-disabled="true" class="is-locked"') + '>' +
+          '<b>' + (ok ? '' : '🔒 ') + esc(a.name) + '</b><small>' + esc(a.short) + (a.same ? ' · unchanged' : '') +
+          (ok ? (adminPeek ? ' · 🔓 locked for readers: ' + esc(unlockText(a.unlock).toLowerCase()) : '') : ' · ' + esc(unlockText(a.unlock))) + '</small></button></li>';
+      }).join('') + '</ul></div>';
+  };
+  var sheetHtml = function (c) {
+    var v = arcView(c);
     var link = function (r) { return r.id ? '<a href="#' + esc(r.id) + '">' + esc(r.name) + '</a>' : esc(r.name); };
+    return '<div class="sheet-side">' +
+        '<img class="pose" src="' + esc(v.pose.src) + '" width="' + v.pose.width + '" height="' + v.pose.height + '" alt="' + esc(v.pose.alt) + '" loading="lazy">' +
+        (v.stats && v.stats.length ? '<section class="stats" aria-label="' + esc(v.name) + '’s stats"><h3>Stats</h3><ul>' +
+          v.stats.map(function (st) {
+            var hid = st.value == null;                       // a mystery file: the value is ??
+            return '<li><span class="stat-key" title="' + esc(st.label) + '">' + esc(st.key) + '</span>' +
+              '<span class="stat-bar' + (hid ? ' is-hidden' : '') + '" style="--v:' + (hid ? 0 : Number(st.value)) + '" role="img" aria-label="' + esc(st.label) + ': ' + (hid ? 'unknown' : Number(st.value) + ' out of 100') + '"><span></span></span>' +
+              '<span class="stat-val">' + (hid ? '??' : Number(st.value)) + '</span><small>' + esc(st.label) + (st.note ? ' · ' + esc(st.note) : '') + '</small></li>';
+          }).join('') + '</ul>' + (v.statsNote ? '<p class="stat-note">' + esc(v.statsNote) + '</p>' : '') + '</section>' : '') +
+      '</div>' +
+      '<div class="prose">' +
+        '<p class="file-no">File No.' + esc(v.no) + '</p>' +
+        '<div class="name-row"><h2>' + esc(v.name) + '</h2>' + arcPicker(c, v) + '</div>' +
+        (v._arc && v._arc.same ? '<p class="arc-same">' + esc(v._arc.note || 'Unchanged in this part of the arc.') + '</p>' : '') +
+        (v.tagline ? '<p class="tagline">' + esc(v.tagline) + '</p>' : '') +
+        '<p class="role">' + esc(v.role) + '</p>' +
+        (v.quote ? '<blockquote class="bubble"><p>' + esc(v.quote) + '</p><span class="who">' + esc(v.quoteBy || '') + '</span></blockquote>' : '') +
+        '<h3 class="sheet-h">Profile</h3><dl class="facts sheet-table">' +
+          v.profile.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
+        (v.personality && v.personality.length ? '<h3 class="sheet-h">Personality</h3>' + v.personality.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') : '') +
+        (v.appearance && v.appearance.length ? '<h3 class="sheet-h">Appearance notes</h3><ul class="notes">' + v.appearance.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>' : '') +
+        (v.relationships && v.relationships.length ? '<h3 class="sheet-h">Relationships</h3><dl class="facts">' +
+          v.relationships.map(function (r) { return '<dt>' + link(r) + '</dt><dd>' + esc(r.text) + '</dd>'; }).join('') + '</dl>' : '') +
+      '</div>';
+  };
+  var wirePose = null;                                   // set by the action view below: wraps the pose in its button
+  if (castTrack && window.CHARACTERS) {
     castTrack.innerHTML = CHARACTERS.map(function (c) {
-      return '<article class="profile card sheet' + (c.mystery ? ' is-mystery' : '') + '" id="' + esc(c.id) + '" data-no="' + esc(c.no) + '">' +
-        '<div class="sheet-side">' +
-          '<img class="pose" src="' + esc(c.pose.src) + '" width="' + c.pose.width + '" height="' + c.pose.height + '" alt="' + esc(c.pose.alt) + '" loading="lazy">' +
-          (c.stats && c.stats.length ? '<section class="stats" aria-label="' + esc(c.name) + '’s stats"><h3>Stats</h3><ul>' +
-            c.stats.map(function (st) {
-              var hid = st.value == null;                       // a mystery file: the value is ??
-              return '<li><span class="stat-key" title="' + esc(st.label) + '">' + esc(st.key) + '</span>' +
-                '<span class="stat-bar' + (hid ? ' is-hidden' : '') + '" style="--v:' + (hid ? 0 : Number(st.value)) + '" role="img" aria-label="' + esc(st.label) + ': ' + (hid ? 'unknown' : Number(st.value) + ' out of 100') + '"><span></span></span>' +
-                '<span class="stat-val">' + (hid ? '??' : Number(st.value)) + '</span><small>' + esc(st.label) + (st.note ? ' · ' + esc(st.note) : '') + '</small></li>';
-            }).join('') + '</ul>' + (c.statsNote ? '<p class="stat-note">' + esc(c.statsNote) + '</p>' : '') + '</section>' : '') +
-        '</div>' +
-        '<div class="prose">' +
-          '<p class="file-no">File No.' + esc(c.no) + '</p>' +
-          '<h2>' + esc(c.name) + '</h2>' +
-          (c.tagline ? '<p class="tagline">' + esc(c.tagline) + '</p>' : '') +
-          '<p class="role">' + esc(c.role) + '</p>' +
-          (c.quote ? '<blockquote class="bubble"><p>' + esc(c.quote) + '</p><span class="who">' + esc(c.quoteBy || '') + '</span></blockquote>' : '') +
-          '<h3 class="sheet-h">Profile</h3><dl class="facts sheet-table">' +
-            c.profile.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
-          (c.personality && c.personality.length ? '<h3 class="sheet-h">Personality</h3>' + c.personality.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') : '') +
-          (c.appearance && c.appearance.length ? '<h3 class="sheet-h">Appearance notes</h3><ul class="notes">' + c.appearance.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>' : '') +
-          (c.relationships && c.relationships.length ? '<h3 class="sheet-h">Relationships</h3><dl class="facts">' +
-            c.relationships.map(function (r) { return '<dt>' + link(r) + '</dt><dd>' + esc(r.text) + '</dd>'; }).join('') + '</dl>' : '') +
-        '</div></article>';
+      return '<article class="profile card sheet' + (c.mystery ? ' is-mystery' : '') + '" id="' + esc(c.id) + '" data-no="' + esc(c.no) + '">' + sheetHtml(c) + '</article>';
     }).join('');
+    // the arc label and its list
+    var closeArcLists = function (except) {
+      $$('.arc-list', castTrack).forEach(function (l) {
+        if (l === except) return;
+        l.hidden = true; var b = l.previousElementSibling; if (b) b.setAttribute('aria-expanded', 'false');
+      });
+    };
+    castTrack.addEventListener('click', function (e) {
+      var btn = e.target.closest('.arc-btn'), item = e.target.closest('[data-arc]');
+      if (e.target.closest('.arc-list .is-locked')) return;
+      if (btn) {
+        var list = btn.nextElementSibling, open = list.hidden;
+        closeArcLists(list); list.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+        if (open) {
+          // keep the list on screen (on phones the label sits near the right edge)
+          list.style.left = ''; var r = list.getBoundingClientRect(), over = r.right - (document.documentElement.clientWidth - 8);
+          if (over > 0) list.style.left = Math.max(-r.left + 8, -over) + 'px';
+          var on = $('[aria-checked="true"]', list) || $('button', list); if (on) on.focus();
+        }
+        return;
+      }
+      if (item) {
+        var card = item.closest('.profile'), c = CHARACTERS.filter(function (x) { return x.id === card.id; })[0];
+        if (!c) return;
+        var changed = ARC[c.id] !== item.dataset.arc && !(ARC[c.id] == null && item.dataset.arc === arcsOf(c)[0].id);
+        ARC[c.id] = item.dataset.arc;
+        if (!changed) { closeArcLists(); $('.arc-btn', card).focus(); return; }
+        card.innerHTML = sheetHtml(c);
+        var h2 = $('h2', card); if (h2) h2.tabIndex = -1;
+        if (wirePose) wirePose(c, card);
+        if (window.swapArt) window.swapArt(card);
+        card.classList.remove('arc-swap'); void card.offsetWidth; card.classList.add('arc-swap');
+        var b2 = $('.arc-btn', card); if (b2) b2.focus({ preventScroll: true });
+        $$('img', card).forEach(function (im) { im.addEventListener('load', function () { dispatchEvent(new Event('resize')); }); });
+        dispatchEvent(new Event('resize'));                // the slider re-measures the card's height
+      }
+    });
+    castTrack.addEventListener('keydown', function (e) {
+      var list = e.target.closest('.arc-list');
+      if (e.key === 'Escape' && (list || e.target.closest('.arc-btn'))) {
+        var l = list || e.target.closest('.arc-pick').querySelector('.arc-list');
+        if (!l.hidden) { e.preventDefault(); e.stopPropagation(); closeArcLists(); l.previousElementSibling.focus(); }
+        return;
+      }
+      if (list && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+        e.preventDefault(); e.stopPropagation();
+        var items = $$('button', list), i = items.indexOf(e.target);
+        items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus();
+      }
+      if (list && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) e.stopPropagation();   // don't slide to another character
+    });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.arc-pick')) closeArcLists(); });
+    var rerenderAll = function () {
+      CHARACTERS.forEach(function (c) {
+        var card = document.getElementById(c.id); if (!card) return;
+        card.innerHTML = sheetHtml(c);
+        var h2 = $('h2', card); if (h2) h2.tabIndex = -1;
+        if (wirePose) wirePose(c, card);
+        if (window.swapArt) window.swapArt(card);
+        $$('img', card).forEach(function (im) { im.addEventListener('load', function () { dispatchEvent(new Event('resize')); }); });
+      });
+      dispatchEvent(new Event('resize'));
+    };
+    var bar = document.createElement('p');
+    bar.className = 'admin-bar'; bar.hidden = true; bar.setAttribute('role', 'status');
+    var sliderEl = $('#cast-slider'); if (sliderEl) sliderEl.parentNode.insertBefore(bar, sliderEl);
+    var drawBar = function () {
+      bar.hidden = !ADMIN;
+      if (!ADMIN) return;
+      bar.innerHTML = readerView()
+        ? '<span>👀 <b>Reader view:</b> you’re seeing the locks everyone else sees.</span> <button type="button" class="admin-bar-btn">Show locked content again</button>'
+        : '<span>🔓 <b>Admin view:</b> you can see locked outfits, arcs and secret files. Everyone else sees them locked.</span> <button type="button" class="admin-bar-btn">See it as readers do</button>';
+    };
+    bar.addEventListener('click', function (e) {
+      if (!e.target.closest('.admin-bar-btn')) return;
+      try { if (readerView()) sessionStorage.removeItem('mvReaderView'); else sessionStorage.setItem('mvReaderView', '1'); } catch (err) {}
+      drawBar(); rerenderAll();
+    });
+    var hookMembers = function () {
+      if (!window.MVS || !MVS.on) return;
+      MVS.on(function (st) {
+        var was = ADMIN; ADMIN = !!(st && st.profile && st.profile.role === 'admin');
+        if (was !== ADMIN) { drawBar(); rerenderAll(); }
+      });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hookMembers); else setTimeout(hookMembers, 0);
   }
 
   /* ---------- Character slider ---------- */
@@ -1035,23 +1173,7 @@
      until its chapter or Shenanigans issue is on the website. A "mystery" character (Hiruzen) opens, shows everything for
      a moment, then gets cut in two and the window glitches shut. ---------- */
   if (castTrack && window.CHARACTERS) {
-    var pad2 = function (n) { n = String(n); return n.length < 2 ? '0' + n : n; };
-    var published = function (list, n) {
-      return (list || []).some(function (x) { return Number(x.number) === Number(n) && x.pages && x.pages.length; });
-    };
-    var isUnlocked = function (o) {
-      var u = o.unlock; if (!u) return true;
-      if (u.future) return false;
-      if (u.manga != null) return published(window.MANGA, u.manga);
-      if (u.shenanigans != null) return published(window.SHENANIGANS, u.shenanigans);
-      return true;
-    };
-    var unlockText = function (u) {
-      if (!u || u.future) return 'Unlocks in a future chapter';
-      if (u.manga != null) return 'Unlocks with Chapter ' + pad2(u.manga);
-      if (u.shenanigans != null) return 'Unlocks with Shenanigans Issue #' + u.shenanigans;
-      return 'Locked';
-    };
+    var isUnlocked = function (o) { return unlockOk(o.unlock); };
     var outfitsOf = function (c) {
       var list = (c.outfits && c.outfits.length) ? c.outfits.slice() : [{ id: 'default', name: 'Default outfit', src: c.action || c.pose.src }];
       if (!list[0].src) list[0] = Object.assign({}, list[0], { src: c.action || c.pose.src });
@@ -1059,9 +1181,14 @@
     };
     // colour versions of the outfit pictures (img/colour/outfit-*.webp) join the colour switch in js/prefs.js
     CHARACTERS.forEach(function (c) {
-      (c.outfits || []).forEach(function (o) {
+      var lists = [c.outfits || []].concat((c.arcs || []).map(function (a) { return (a.data && a.data.outfits) || []; }));
+      lists.forEach(function (l) { l.forEach(function (o) {
         var m = o.colour && o.src && /^img\/([^\/?#]+)$/.exec(o.src);
         if (m && window.addColourArt) addColourArt(m[1]);
+      }); });
+      (c.arcs || []).forEach(function (a) {                  // an arc's own card and action pictures
+        var d2 = a.data || {};
+        [d2.pose && d2.pose.src, d2.action].forEach(function (src) { var m = src && d2.colour !== false && /^img\/([^\/?#]+)$/.exec(src); if (m && window.addColourArt) addColourArt(m[1]); });
       });
     });
     var statsHtml = function (c, stats) {
@@ -1085,9 +1212,11 @@
         var pre = new Image(); pre.setAttribute('src', src); if (window.swapArt) window.swapArt(pre);
       });
     }, 1200);
-    var openChar = function (c) {
+    var openChar = function (c0) {
+      var c = arcView(c0);                                   // v23: the arc chosen beside the name
       clearTimeout(cutTimer); cm.classList.remove('is-cut', 'is-glitch');
-      var mystery = !!c.mystery, sec = c.secret || {};
+      var sec = c.secret || {}, mystery = !!c.mystery && !isAdmin();
+      if (c.mystery && !mystery) c = Object.assign({}, c, { name: sec.name || c.name, stats: sec.stats || c.stats, profile: sec.profile || c.profile, action: sec.action || c.action, outfits: [{ id: 'default', name: 'Secret file', caption: 'Admin view: readers only get a glimpse of this before the file is cut.', src: sec.action || c.action }] });
       var outfits = mystery ? [{ id: 'reveal', src: sec.action || c.action || c.pose.src }] : outfitsOf(c);
       var stats = mystery ? (sec.stats || []) : (c.stats || []);
       var profile = mystery ? (sec.profile || c.profile) : c.profile;
@@ -1112,7 +1241,7 @@
         '</div>' +
         '<div class="cm-info">' +
           '<p class="file-no">File No.' + esc(c.no) + '</p>' +
-          '<h2 id="cm-name">' + esc(mystery ? (sec.name || c.name) : c.name) + '</h2>' +
+          '<h2 id="cm-name">' + esc(mystery ? (sec.name || c.name) : c.name) + (c._arc ? ' <span class="cm-arc">(' + esc(c._arc.short) + ')</span>' : '') + '</h2>' +
           (stats.length ? statsHtml(c, stats) : '') +
           '<h3 class="sheet-h">Profile</h3><dl class="facts sheet-table">' +
             profile.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
@@ -1125,7 +1254,10 @@
         var o = outfits[at], open = mystery || isUnlocked(o);
         img.removeAttribute('data-bw-src');                     // let the colour switch pair the new picture
         img.hidden = !open;
-        if (open) img.setAttribute('src', o.src || c.action || c.pose.src);
+        if (open) {
+          img.onerror = function () { img.hidden = true; lock.hidden = false; stage.classList.add('is-locked'); if (capText) capText.textContent = 'Admin view: this picture isn’t on the website yet.'; };
+          img.setAttribute('src', o.src || c.action || c.pose.src);
+        }
         lock.hidden = open;
         stage.classList.toggle('is-locked', !open);
         if (capName) {
@@ -1201,8 +1333,7 @@
       cm.innerHTML = '';
       if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
     });
-    CHARACTERS.forEach(function (c) {
-      var card = document.getElementById(c.id); if (!card) return;
+    wirePose = function (c, card) {
       var pose = $('.pose', card); if (!pose) return;
       var btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'pose-btn';
@@ -1211,6 +1342,7 @@
       var tag = document.createElement('span'); tag.className = 'pose-tag'; tag.textContent = c.mystery ? 'Tap to open the file' : 'Tap for action view'; tag.setAttribute('aria-hidden', 'true');
       btn.appendChild(tag);
       btn.addEventListener('click', function () { opener = btn; openChar(c); });
-    });
+    };
+    CHARACTERS.forEach(function (c) { var card = document.getElementById(c.id); if (card) wirePose(c, card); });
   }
 })();

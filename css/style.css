@@ -3161,3 +3161,48 @@ html.mv-gated body {
   .mv-gate { padding-left: .5rem; padding-right: calc(.5rem + 6px); }
   .mv-gate-card { box-shadow: 6px 6px 0 var(--ink); }
 }
+
+/* ---------- v23: character arcs (the label beside the name and its list) ---------- */
+.name-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .6rem; margin-bottom: .25rem; position: relative; z-index: 40; }
+.name-row h2 { margin-bottom: 0; }
+.arc-pick { position: relative; }
+.arc-btn {
+  font: 700 .95rem/1.2 var(--font-body, inherit); color: color-mix(in srgb, var(--ink) 68%, transparent);
+  background: none; border: 0; padding: .2rem .15rem; cursor: pointer; white-space: nowrap;
+  border-bottom: 2px dotted currentColor; border-radius: 0;
+}
+.arc-btn:hover, .arc-btn[aria-expanded="true"] { color: var(--ink); }
+.arc-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.arc-caret { display: inline-block; margin-left: .25rem; font-size: .75em; transition: transform .15s; }
+.arc-btn[aria-expanded="true"] .arc-caret { transform: rotate(180deg); }
+.arc-list {
+  position: absolute; z-index: 30; left: 0; top: calc(100% + .35rem); min-width: 17.5rem; max-width: min(24rem, 80vw);
+  margin: 0; padding: .35rem; list-style: none; background: var(--paper, #fff); color: var(--ink);
+  border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); animation: arcPop .14s ease-out;
+}
+.arc-list[hidden] { display: none; }
+.arc-list button {
+  display: grid; gap: .1rem; width: 100%; text-align: left; padding: .5rem .65rem; border: 0; background: none; color: inherit;
+  font: inherit; cursor: pointer; border-radius: 4px;
+}
+.arc-list button b { font-size: .98rem; }
+.arc-list button small { font-size: .8rem; opacity: .75; }
+.arc-list button:hover, .arc-list button:focus-visible { background: color-mix(in srgb, var(--accent) 22%, transparent); outline: none; }
+.arc-list button[aria-checked="true"] { box-shadow: inset 4px 0 0 var(--ink); }
+.arc-list button[aria-checked="true"] b::after { content: " ✓"; }
+.arc-same { margin: .1rem 0 .4rem; font-size: .9rem; font-style: italic; opacity: .8; }
+.cm-arc { font-size: .55em; font-weight: 700; opacity: .7; white-space: nowrap; }
+.profile.arc-swap .sheet-side, .profile.arc-swap .prose { animation: arcSwap .35s ease-out; }
+@keyframes arcPop { from { opacity: 0; transform: translateY(-4px); } }
+@keyframes arcSwap { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .arc-list, .profile.arc-swap .sheet-side, .profile.arc-swap .prose { animation: none; } }
+html[data-motion="reduce"] .arc-list, html[data-motion="reduce"] .profile.arc-swap .sheet-side, html[data-motion="reduce"] .profile.arc-swap .prose { animation: none; }
+.arc-list button.is-locked { cursor: not-allowed; opacity: .6; }
+.arc-list button.is-locked:hover { background: none; }
+.admin-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin: 0 0 1rem; padding: .55rem .85rem;
+  border: 2px dashed var(--ink); border-radius: 8px; font-size: .9rem; background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.admin-bar[hidden] { display: none; }
+.admin-bar-btn { font: inherit; font-weight: 700; padding: .3rem .7rem; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; box-shadow: 2px 2px 0 var(--ink); }
+.admin-bar-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
