@@ -1129,6 +1129,150 @@
   {
    "id": "eira",
    "no": "02",
+   "arcs": [
+    {
+     "id": "pop-pre",
+     "name": "Prologue of Power – Pre‑Training",
+     "short": "Vol. 001 · Pt. 1"
+    },
+    {
+     "id": "pop-post",
+     "data": {
+      "pose": {
+       "alt": "Eira Kuro at nine, her loose silver hair falling past her shoulders, holding her tabbed notebook",
+       "src": "img/pose-eira-post.webp",
+       "width": 499,
+       "height": 1280
+      },
+      "role": "Two years older, a little taller, and still logging everything",
+      "quote": "“Probability this works: eleven percent. Hold still.”",
+      "stats": [
+       {
+        "key": "HP",
+        "note": "Sturdier than before, though still not built for fights",
+        "label": "Health Points",
+        "value": 20
+       },
+       {
+        "key": "EP",
+        "note": "Can work through the night on an invention (and often does)",
+        "label": "Energy Points",
+        "value": 10
+       },
+       {
+        "key": "DEX",
+        "note": "Steady, precise hands for building and tinkering",
+        "label": "Dexterity",
+        "value": 7
+       },
+       {
+        "key": "STR",
+        "note": "Still physically weak; her inventions do the heavy lifting",
+        "label": "Strength",
+        "value": 3
+       },
+       {
+        "key": "SPD",
+        "note": "Quicker on her feet, mostly from running away from explosions",
+        "label": "Speed",
+        "value": 5
+       },
+       {
+        "key": "INT",
+        "note": "Far beyond her age; plans, calculates and invents at a level few adults can follow",
+        "label": "Intelligence",
+        "value": 25
+       }
+      ],
+      "action": "img/action-eira-post.webp",
+      "outfits": [
+       {
+        "id": "default",
+        "name": "Default outfit",
+        "caption": "Age 9: loose silver hair, cream cardigan with stuffed pockets, navy skirt and braces, tool pouch, lace-up boots and her tabbed notebook."
+       }
+      ],
+      "profile": [
+       [
+        "Full name",
+        "Eira Kuro"
+       ],
+       [
+        "Nickname",
+        "“Nedi-chan” (Rin’s nickname for her); she prefers “Kuro-kun” (businesslike, like a scientist)"
+       ],
+       [
+        "Age",
+        "9"
+       ],
+       [
+        "Height / weight",
+        "1.35 m (still a head shorter than Rin) / 30 kg"
+       ],
+       [
+        "Hair",
+        "Soft silver, now worn loose and straight, falling just past her shoulders, with straight-cut bangs and one small black ribbon clip on the left side (the twin tails are gone)"
+       ],
+       [
+        "Eyes",
+        "Pale blue, wide and constantly observing"
+       ],
+       [
+        "Glasses",
+        "Large, perfectly round, thin-rimmed; they still flash opaque white when she’s calculating"
+       ],
+       [
+        "Complexion",
+        "Fair, smooth, almost porcelain-like"
+       ],
+       [
+        "Physique",
+        "Petite and slim; a little taller than before, with longer arms and legs and a slightly less round face"
+       ],
+       [
+        "Outfit",
+        "A white blouse with a rounded collar and a small black ribbon bow, under an open, slightly oversized cream cardigan with the sleeves pushed up and the pockets stuffed with a screwdriver, pencils and a folded blueprint; a navy high-waisted pleated skirt with thin navy braces and a brown belt, a tan canvas tool pouch on her right hip, white knee socks and sturdy black lace-up ankle boots. The GO! GO! Book (now bristling with sticky-note tabs) is always with her, and a pencil is tucked behind her ear"
+       ],
+       [
+        "Dream",
+        "To become the greatest inventor the world has ever seen"
+       ]
+      ],
+      "quoteBy": "Eira, to her favourite test subject",
+      "tagline": "Age 9 · Rin’s best friend and partner in crime",
+      "statsNote": "Her stats still match the Scientist Sect pattern (INT highest).",
+      "appearance": [
+       "Her loose silver hair swings when she turns, and she tucks it behind her ear when she’s concentrating. The little black ribbon clip is all that’s left of her old twin tails.",
+       "Behind her big round glasses (which flash white when she’s calculating), her pale blue eyes are always analysing.",
+       "Her clothes are still neat and orderly, but more practical now: an inventor’s tools are always within reach in her cardigan pockets and her tool pouch.",
+       "She swapped her Mary Janes for boots that can survive an explosion or two.",
+       "The notebook is still her constant companion, now bristling with colourful sticky-note tabs."
+      ],
+      "personality": [
+       "Two years on, Eira is still a pessimist with a calculator for a brain. She expects the worst from people, from the world and from her own inventions, and she usually has the numbers to prove it. Hoping for the best is a good way to get hurt, so she still plans for the worst instead.",
+       "She’s as sharp-tongued, blunt and brutally logical as ever, and Rin still gets called a “dumbass” or a “baka” several times a day. She thinks in odds, probabilities and backup plans, records everything in her notebook, and her mad-scientist streak has only grown: give her a willing (or unwilling) test subject and her eyes light up in a way that frightens everyone nearby.",
+       "With Rin she’s still a partner in crime: she makes the plans, he charges in, and she complains the whole way. She’d never admit it, but she cares about him more than almost anyone, and beneath all her pessimism hides a secret hope that this reckless boy might actually prove her wrong. Her dream is the one thing she refuses to be pessimistic about."
+      ],
+      "relationships": [
+       {
+        "id": "rin",
+        "name": "Rin Tomura",
+        "text": "Best friend, partner in crime, and still her favourite test subject."
+       },
+       {
+        "id": "kurosaki",
+        "name": "Kurosaki Hashirama",
+        "text": "Rin’s sensei: “Dangerous. Laughs too loud. Possibly a genius.” She still hasn’t changed her notes."
+       }
+      ]
+     },
+     "name": "Prologue of Power – Post‑Training",
+     "short": "Vol. 001 · Pt. 2",
+     "unlock": {
+      "manga": 4
+     }
+    }
+   ],
    "name": "Eira Kuro",
    "pose": {
     "alt": "Eira Kuro hugging her notebook",
