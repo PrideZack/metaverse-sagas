@@ -10,9 +10,10 @@ var SITE = {
   // To change one, edit its address. To hide one, set it to "".
   contact: {
     phone:     "+263 77 747 4831",
-    whatsapp:  "https://whatsapp.com/channel/0029Vb9RBpIK0IBg1O7ZcV1U",
+    whatsapp:  "",                                    // the WhatsApp channel is switched off
     instagram: "https://www.instagram.com/metaverse_saga",
     tiktok:    "https://www.tiktok.com/@meta.verse.saga",
+    rinEira:   "https://www.tiktok.com/@rintomura6",   // Rin & Eira's TikTok: cool edits
     youtube:   "https://youtu.be/lESAUiaEYQI",
     website:   "https://metaverse-sagas.xyz/"
   },
@@ -20,10 +21,10 @@ var SITE = {
   // LATEST UPDATE banner on the home page.
   // Change these when you post something new. Set text to "" to hide the banner.
   latest: {
-    date: "2026-12-01",                      // year-month-day
-    text: "Manga Chapter 02, “Never Stay Down”, is here: all 60 pages, from the bar fight to the bottle cap to the piggyback home. And light novel Chapter 03, “Rin’s Training Arc Part I”, is out too!",
-    link: "read.html?ch=2",                    // where the button goes ("" for no button)
-    linkText: "Read Chapter 02"
+    date: "2026-12-10",                      // year-month-day
+    text: "Manga Chapter 03, “Rin’s Training Arc Part I”, is here: all 62 pages, from the hospital bed to the very old red car, plus a bonus omake on the roof. New outfits are unlocked on the Characters page too!",
+    link: "read.html?ch=3",                    // where the button goes ("" for no button)
+    linkText: "Read Chapter 03"
   }
 };
 
@@ -61,6 +62,7 @@ document.querySelectorAll('[data-email]').forEach(function (el) {
     whatsapp: I('<path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9 8.5c0 3.3 2.2 6 5.6 6.6l1-1.6-2-1-1 1c-1.2-.5-2.1-1.4-2.6-2.6l1-1-1-2z"/>'),
     instagram: I('<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/>'),
     tiktok: I('<path d="M13.5 3.5v11.2a3.3 3.3 0 1 1-3.3-3.3"/><path d="M13.5 3.5c.5 2.6 2.3 4.3 5 4.6"/>'),
+    rineira: I('<path d="M13.5 3.5v11.2a3.3 3.3 0 1 1-3.3-3.3"/><path d="M13.5 3.5c.5 2.6 2.3 4.3 5 4.6"/>'),
     youtube: I('<rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.2v5.6l4.8-2.8z"/>'),
     website: I('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.3 3.5 8.5S14.4 18.1 12 20.5M12 3.5C9.6 5.9 8.5 8.8 8.5 12s1.1 6.1 3.5 8.5"/>')
   };
@@ -71,6 +73,7 @@ document.querySelectorAll('[data-email]').forEach(function (el) {
   if (c.whatsapp) cards.push({ k: 'whatsapp', label: 'WhatsApp channel', value: 'The MetaVerse Sagas', href: c.whatsapp, act: 'Follow the channel', ext: true });
   if (c.instagram) cards.push({ k: 'instagram', label: 'Instagram', value: '@' + short(c.instagram).split('/').pop(), href: c.instagram, act: 'Follow on Instagram', ext: true });
   if (c.tiktok) cards.push({ k: 'tiktok', label: 'TikTok', value: short(c.tiktok).split('/').pop(), href: c.tiktok, act: 'Follow on TikTok', ext: true });
+  if (c.rinEira) cards.push({ k: 'rineira', label: 'Cool edits: Rin & Eira on TikTok', value: short(c.rinEira).split('/').pop(), href: c.rinEira, act: 'Watch the edits', ext: true });
   if (c.youtube) cards.push({ k: 'youtube', label: 'YouTube', value: 'The MetaVerse Sagas', href: c.youtube, act: 'Watch on YouTube', ext: true });
   list.innerHTML = cards.map(function (x) {
     return '<li><a class="contact-card contact-card--' + x.k + '" href="' + esc(x.href) + '"' + (x.ext ? ' target="_blank" rel="noopener"' : '') + '>' +

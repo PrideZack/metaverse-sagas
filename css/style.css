@@ -3004,7 +3004,7 @@ html.ab-enter body::after { content: ""; position: fixed; inset: 0; z-index: 214
 .contact-text em { font-style: normal; font-size: .88rem; color: var(--muted); }
 :root[data-colour="colour"] .contact-card--whatsapp .contact-icon { background: #1f9d55; color: #fff; }
 :root[data-colour="colour"] .contact-card--instagram .contact-icon { background: linear-gradient(135deg, #f5a623, #e1306c 55%, #833ab4); color: #fff; }
-:root[data-colour="colour"] .contact-card--tiktok .contact-icon { background: #111; color: #fff; box-shadow: -2px -2px 0 #25f4ee, 2px 2px 0 #fe2c55; }
+:root[data-colour="colour"] .contact-card--tiktok .contact-icon, :root[data-colour="colour"] .contact-card--rineira .contact-icon { background: #111; color: #fff; box-shadow: -2px -2px 0 #25f4ee, 2px 2px 0 #fe2c55; }
 :root[data-colour="colour"] .contact-card--youtube .contact-icon { background: #e62117; color: #fff; }
 .share-site {
   display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; margin-top: 1.5rem; padding: 1.1rem 1.25rem;
