@@ -2186,6 +2186,138 @@ var CHARACTERS = [
     "id": "pop-pre",
     "name": "Prologue of Power – Pre‑Training",
     "short": "Vol. 001 · Pt. 1"
+   },
+   {
+    "id": "pop-post",
+    "data": {
+     "name": "Hiruzen Kaguya",
+     "pose": {
+      "alt": "Hiruzen Kaguya without his cloak: a scarred man in a sleeveless dark gi, dark purple smoke curling from his fists",
+      "src": "img/pose-hiruzen-post.webp",
+      "width": 500,
+      "height": 1280
+     },
+     "role": "The tragic hero turned villain",
+     "stats": [
+      {
+       "key": "HP",
+       "note": "Resilient and experienced; scars reflect past battles",
+       "label": "Health Points",
+       "value": 70
+      },
+      {
+       "key": "EP",
+       "note": "Can sustain extended combat, though emotionally volatile",
+       "label": "Energy Points",
+       "value": 50
+      },
+      {
+       "key": "DEX",
+       "note": "Skilled in precision strikes and tactical movement",
+       "label": "Dexterity",
+       "value": 60
+      },
+      {
+       "key": "STR",
+       "note": "Strong and capable of overpowering most opponents",
+       "label": "Strength",
+       "value": 50
+      },
+      {
+       "key": "SPD",
+       "note": "Fast and reactive, combining instinct with experience",
+       "label": "Speed",
+       "value": 55
+      },
+      {
+       "key": "INT",
+       "note": "Brilliant strategist; exploits psychological and physical weaknesses",
+       "label": "Intelligence",
+       "value": 60
+      }
+     ],
+     "action": "img/action-hiruzen-post.webp",
+     "mystery": false,
+     "outfits": [
+      {
+       "id": "default",
+       "name": "Default outfit",
+       "caption": "The hood is down: his sleeveless fighter’s gi, scarred arms and dark aura."
+      }
+     ],
+     "profile": [
+      [
+       "Full name",
+       "Hiruzen Kaguya"
+      ],
+      [
+       "Age",
+       "30"
+      ],
+      [
+       "Height / weight",
+       "1.85 m / 80 kg"
+      ],
+      [
+       "Hair",
+       "Ashen-grey, short and messy, with black roots"
+      ],
+      [
+       "Eyes",
+       "Crimson-violet"
+      ],
+      [
+       "Complexion",
+       "Pale, with dark shadows under the eyes, a thin scar across the bridge of his nose and one cheek, and old battle scars on his chest and arms"
+      ],
+      [
+       "Physique",
+       "Muscular, well-defined, scarred from years of battle"
+      ],
+      [
+       "Outfit",
+       "A plain, dark fighter’s gi with the sleeves torn off at the shoulders, a plain black belt, matching trousers and flat black martial-arts shoes; arms bare, showing veins that glow faintly when anger rises. Before he reveals himself, he hides under a long, ragged, dark hooded cloak, his face lost in the shadow of the hood"
+      ]
+     ],
+     "tagline": "Age 30 · Kurosaki Hashirama’s former student",
+     "backstory": [
+      "Hiruzen Kaguya was once a promising hero, a man of ideals and compassion, deeply trusted by allies and respected by foes. He was once Kurosaki Hashirama’s student, and he trained relentlessly, mastering combat, strategy, and the arcane arts, with a vision of protecting those he loved and maintaining balance in the world.",
+      "However, betrayal struck him early and often — close friends turning against him, allies failing in crucial moments, and the harsh realities of war chipping away at his morality. The cracks began as small doubts, but over time, they festered into deep resentment and bitterness.",
+      "By his late twenties, Hiruzen had become a shadow of his former self. His once-pure heart was clouded by vengeance, grief, and obsession, and he embraced the darkness to survive and dominate. The dark aura that now surrounds him is a manifestation of both power and inner corruption, representing the emotional and spiritual toll of his journey.",
+      "Despite his villainous path, traces of the old Hiruzen remain. In rare moments, his decisions are influenced by lingering compassion or nostalgia for what he once was. These flickers of humanity are most evident when facing those reminiscent of his younger allies or innocent children, such as Rin.",
+      "Hiruzen’s story is a study in contrasts: the brilliance of a strategist, the raw power of a warrior, and the tragedy of a man consumed by the very corruption he sought to fight against. His life is a cautionary tale of how love, trust, and idealism, once broken, can twist even the strongest hearts."
+     ],
+     "statsNote": "",
+     "appearance": [
+      "Short ashen-grey hair with black roots reflects his inner corruption consuming what was once pure.",
+      "Crimson-violet eyes are sharp and calculating, often flickering with suppressed emotion.",
+      "His plain, sleeveless fighter’s gi is all that is left of the martial artist he trained to be: no rank, no crest, nothing to show the hero he once was.",
+      "Muscular, scarred arms showcase both experience and the toll of conflict. The hooded cloak hides all of it until the moment he chooses to be seen.",
+      "Smoky, dissolving dark aura represents unstable power and inner turmoil.",
+      "His expression toward Rin alternates between hatred and sorrow, emphasizing his tragic duality."
+     ],
+     "personality": [
+      "Hiruzen embodies the tragic hero turned villain archetype. Once compassionate and idealistic, his experiences of betrayal, loss, and corruption have twisted him into a cold, calculating figure. He is driven by a mix of hatred, grief, and obsession, yet glimpses of the man he once was occasionally surface, especially when facing those he once considered innocent, like Rin.",
+      "He is fiercely intelligent, tactical, and ruthless, able to exploit weaknesses both physical and psychological in his enemies. Despite his corruption, he retains a sense of honor — albeit one skewed by pain and bitterness. Hiruzen’s presence is unnerving: he commands attention without effort, radiating both danger and the melancholy of a broken soul."
+     ],
+     "relationships": [
+      {
+       "id": "kurosaki",
+       "name": "Kurosaki Hashirama",
+       "text": "His former sensei. He trained under her before betrayal and war twisted him."
+      },
+      {
+       "id": "rin",
+       "name": "Rin Tomura",
+       "text": "Looks at him with a mix of hatred and sorrow; the boy brings out flickers of the man he used to be."
+      }
+     ]
+    },
+    "name": "Prologue of Power – Post‑Training",
+    "short": "Vol. 001 · Pt. 2",
+    "unlock": {
+     "manga": 4
+    }
    }
   ],
   "name": "???",
