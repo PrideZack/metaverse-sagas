@@ -992,6 +992,7 @@
           v.profile.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
         (v.personality && v.personality.length ? '<h3 class="sheet-h">Personality</h3>' + v.personality.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') : '') +
         (v.appearance && v.appearance.length ? '<h3 class="sheet-h">Appearance notes</h3><ul class="notes">' + v.appearance.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>' : '') +
+        (v.backstory && v.backstory.length ? '<h3 class="sheet-h">Backstory</h3>' + v.backstory.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') : '') +
         (v.relationships && v.relationships.length ? '<h3 class="sheet-h">Relationships</h3><dl class="facts">' +
           v.relationships.map(function (r) { return '<dt>' + link(r) + '</dt><dd>' + esc(r.text) + '</dd>'; }).join('') + '</dl>' : '') +
       '</div>';
@@ -1029,6 +1030,7 @@
         ARC[c.id] = item.dataset.arc;
         if (!changed) { closeArcLists(); $('.arc-btn', card).focus(); return; }
         card.innerHTML = sheetHtml(c);
+        card.classList.toggle('is-mystery', !!arcView(c).mystery);   // a later arc can reveal a mystery file
         var h2 = $('h2', card); if (h2) h2.tabIndex = -1;
         if (wirePose) wirePose(c, card);
         if (window.swapArt) window.swapArt(card);
@@ -1057,6 +1059,7 @@
       CHARACTERS.forEach(function (c) {
         var card = document.getElementById(c.id); if (!card) return;
         card.innerHTML = sheetHtml(c);
+        card.classList.toggle('is-mystery', !!arcView(c).mystery);   // a later arc can reveal a mystery file
         var h2 = $('h2', card); if (h2) h2.tabIndex = -1;
         if (wirePose) wirePose(c, card);
         if (window.swapArt) window.swapArt(card);
@@ -1072,7 +1075,7 @@
       if (!ADMIN) return;
       bar.innerHTML = readerView()
         ? '<span>👀 <b>Reader view:</b> you’re seeing the locks everyone else sees.</span> <button type="button" class="admin-bar-btn">Show locked content again</button>'
-        : '<span>🔓 <b>Admin view:</b> you can see locked outfits, arcs and secret files. Everyone else sees them locked.</span> <button type="button" class="admin-bar-btn">See it as readers do</button>';
+        : '<span>🔓 <b>Admin view:</b> you can see locked outfits and arcs. Everyone else sees them locked.</span> <button type="button" class="admin-bar-btn">See it as readers do</button>';
     };
     bar.addEventListener('click', function (e) {
       if (!e.target.closest('.admin-bar-btn')) return;
@@ -1215,8 +1218,7 @@
     var openChar = function (c0) {
       var c = arcView(c0);                                   // v23: the arc chosen beside the name
       clearTimeout(cutTimer); cm.classList.remove('is-cut', 'is-glitch');
-      var sec = c.secret || {}, mystery = !!c.mystery && !isAdmin();
-      if (c.mystery && !mystery) c = Object.assign({}, c, { name: sec.name || c.name, stats: sec.stats || c.stats, profile: sec.profile || c.profile, action: sec.action || c.action, outfits: [{ id: 'default', name: 'Secret file', caption: 'Admin view: readers only get a glimpse of this before the file is cut.', src: sec.action || c.action }] });
+      var sec = c.secret || {}, mystery = !!c.mystery;     // v24.1: the cut plays for everyone, admin included (Vol. 001 · Pt. 1)
       var outfits = mystery ? [{ id: 'reveal', src: sec.action || c.action || c.pose.src }] : outfitsOf(c);
       var stats = mystery ? (sec.stats || []) : (c.stats || []);
       var profile = mystery ? (sec.profile || c.profile) : c.profile;
@@ -1335,11 +1337,12 @@
     });
     wirePose = function (c, card) {
       var pose = $('.pose', card); if (!pose) return;
+      var v = arcView(c);                                  // the arc shown now (a later arc may not be a mystery)
       var btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'pose-btn';
-      btn.setAttribute('aria-label', c.mystery ? 'Open the hooded stranger’s file' : 'Open ' + c.name + '’s action view: animated pose, outfits, stats and profile');
+      btn.setAttribute('aria-label', v.mystery ? 'Open the hooded stranger’s file' : 'Open ' + v.name + '’s action view: animated pose, outfits, stats and profile');
       pose.parentNode.insertBefore(btn, pose); btn.appendChild(pose);
-      var tag = document.createElement('span'); tag.className = 'pose-tag'; tag.textContent = c.mystery ? 'Tap to open the file' : 'Tap for action view'; tag.setAttribute('aria-hidden', 'true');
+      var tag = document.createElement('span'); tag.className = 'pose-tag'; tag.textContent = v.mystery ? 'Tap to open the file' : 'Tap for action view'; tag.setAttribute('aria-hidden', 'true');
       btn.appendChild(tag);
       btn.addEventListener('click', function () { opener = btn; openChar(c); });
     };
