@@ -1585,6 +1585,151 @@ var CHARACTERS = [
  {
   "id": "kurosaki",
   "no": "04",
+  "arcs": [
+   {
+    "id": "pop-pre",
+    "name": "Prologue of Power – Pre‑Training",
+    "short": "Vol. 001 · Pt. 1"
+   },
+   {
+    "id": "pop-post",
+    "data": {
+     "pose": {
+      "alt": "Kurosaki Hashirama at thirty-four, arms crossed and smirking, her long black coat hanging open",
+      "src": "img/pose-kurosaki-post.webp",
+      "width": 600,
+      "height": 1280
+     },
+     "role": "Two years as Rin’s personal sensei, and dressed for it",
+     "quote": "“Again. And this time, try not to die.”",
+     "stats": [
+      {
+       "key": "HP",
+       "note": "Practically unbreakable",
+       "label": "Health Points",
+       "value": 100
+      },
+      {
+       "key": "EP",
+       "note": "Can train all day and still go out for a smoke",
+       "label": "Energy Points",
+       "value": 90
+      },
+      {
+       "key": "DEX",
+       "note": "Flawless coordination; every movement is exact",
+       "label": "Dexterity",
+       "value": 95
+      },
+      {
+       "key": "STR",
+       "note": "Hits harder than ever",
+       "label": "Strength",
+       "value": 90
+      },
+      {
+       "key": "SPD",
+       "note": "Gone before you see her move",
+       "label": "Speed",
+       "value": 89
+      },
+      {
+       "key": "INT",
+       "note": "Tactical genius; reads a fight, and a student, in an instant",
+       "label": "Intelligence",
+       "value": 97
+      }
+     ],
+     "action": "img/action-kurosaki-post.webp",
+     "outfits": [
+      {
+       "id": "default",
+       "name": "Default outfit",
+       "caption": "Age 34: white T-shirt, striped training pants and her new long black coat with the crimson lining, always worn open."
+      }
+     ],
+     "profile": [
+      [
+       "Full name",
+       "Kurosaki Hashirama"
+      ],
+      [
+       "Called",
+       "“Hashi-san”; “Hashi-sensei” (by Rin, after two years of training)"
+      ],
+      [
+       "Age",
+       "34"
+      ],
+      [
+       "Height / weight",
+       "1.8 m / 63.5 kg"
+      ],
+      [
+       "Hair",
+       "Midnight-black, long and sleek, tied in a high ponytail with side-swept bangs"
+      ],
+      [
+       "Eyes",
+       "Crimson red"
+      ],
+      [
+       "Complexion",
+       "Pale, with subtle warmth; faint lines at the corners of her eyes now"
+      ],
+      [
+       "Physique",
+       "Lean, muscular and graceful: a perfect balance of strength and agility"
+      ],
+      [
+       "Outfit",
+       "A plain fitted white T-shirt with the sleeves rolled up, tight charcoal training pants with a thin red stripe down each side (the same design as Rin’s shorts), black low-top training shoes, and a new long black coat with a high collar and a crimson lining, worn open with the sleeves pushed up to her forearms"
+      ],
+      [
+       "Weapons",
+       "None. Her fists and her head are more than enough"
+      ]
+     ],
+     "quoteBy": "Hashi-sensei, every morning for two years",
+     "tagline": "Age 34 · Rin’s sensei",
+     "statsNote": "She still can’t see the stat system. These are the numbers the system would show.",
+     "appearance": [
+      "Her high ponytail still flows like a battle ribbon, with loose strands framing her face.",
+      "She traded the formal shirt, tie and overcoat for clothes she can fight in. The crimson lining of her coat and the red stripes on her pants are her only colour.",
+      "Two years older: her face is a little more mature, with faint lines at the corners of her eyes.",
+      "A cigarette almost always hangs from her lips. She lights a new one when she’s thinking and crushes it when she’s about to fight.",
+      "Her eyes glow faintly under certain lights while she teaches, showing controlled power."
+     ],
+     "personality": [
+      "Kurosaki Hashirama is still a hothead with a short fuse, a loud mouth and a cigarette almost always hanging from her lips. She acts cocky about everything, swears without a second thought, and ran two years of Rin’s training like a battlefield she’d already won.",
+      "The arrogance is backed up. Beneath the attitude is a formidable battle IQ: she reads people in an instant, spots a weakness at a glance and is always three moves ahead, which makes her as dangerous in a fight as she is in an argument. She doesn’t carry weapons of any kind; her fists and her head are more than enough.",
+      "Her sense of humour is as vast as ever. Most of the time it’s bone-dry: she says outrageous things with a completely straight face and lets her student panic. When something truly entertains her, she laughs loudly and without shame, and nothing entertains her more than chaos, a good fight, or a student brave (or stupid) enough to talk back. After two years, Rin is still firmly in that last category, and his ridiculous superhero dream still amuses her no end."
+     ],
+     "relationships": [
+      {
+       "id": "rin",
+       "name": "Rin Tomura",
+       "text": "Her student for two years of bare-handed training. She still finds him openly hilarious."
+      },
+      {
+       "id": "eira",
+       "name": "Eira Kuro",
+       "text": "A sharp student; mutual respect, mutual suspicion."
+      },
+      {
+       "id": "kigiraya",
+       "name": "Kigiraya Sakura",
+       "text": "Rin’s guardian. He trusted her with Rin for two years, and he’s an annoyingly good sparring partner."
+      }
+     ]
+    },
+    "name": "Prologue of Power – Post‑Training",
+    "short": "Vol. 001 · Pt. 2",
+    "unlock": {
+     "manga": 4
+    }
+   }
+  ],
   "name": "Kurosaki Hashirama",
   "pose": {
    "alt": "Kurosaki Hashirama standing with one hand in her pocket",
