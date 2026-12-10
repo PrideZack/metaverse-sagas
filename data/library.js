@@ -2338,6 +2338,22 @@ var UPDATES = [
  {
   "date": "2026-12-10",
   "items": [
+   "<strong>Character arcs 📚:</strong> next to every character’s name on the Characters page there’s now a small label showing which arc their file is from, like <em>(Vol. 001 · Pt. 1)</em>. Tap it to see all of their arcs.",
+   "<strong>Prologue of Power – Post‑Training:</strong> two years later, Rin, Eira, Hashi-san and Kigiraya each get a whole new file: new looks, new profile, new stats and new pictures. These files unlock with Chapter 04.",
+   "<strong>Until then</strong>, everyone opens on their Pre‑Training file (Vol. 001 · Pt. 1), exactly as you know them."
+  ],
+  "links": [
+   {
+    "href": "characters.html",
+    "text": "See the characters"
+   }
+  ],
+  "title": "Version 24: character arcs",
+  "version": "v24"
+ },
+ {
+  "date": "2026-12-10",
+  "items": [
    "<strong>Chapter 03, “Rin’s Training Arc Part I” 📖:</strong> all 62 pages, from the hospital bed to a week of rest at home to the goodbye at the edge of town, plus the bonus omake “The Evening Before, on the Roof”.",
    "<strong>New outfits unlocked 👕:</strong> Rin’s pyjamas, his damaged hoodie and his torn hoodie, Eira’s oversized lab coat and her look without the cardigan, and two new Kigiraya looks: glasses on (pure concentration) and serious, with the glasses off. Open a character’s picture on the Characters page and flip through them with the arrows.",
    "<strong>Rin & Eira are on TikTok 🎬:</strong> watch cool edits on their account. You’ll find it on the About page with the rest of our contact details.",
