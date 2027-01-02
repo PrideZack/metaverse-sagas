@@ -2,38 +2,36 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
-  <title>Light novel, chapter 1 (web text) | The MetaVerse Sagas</title>
-  <meta name="description" content="Chapter 1 of the Tomura Chronicles light novel as easy-to-read web text.">
+  <script src="js/phone-mode.js?v=27rel2"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="claude:search" content="A preview of a manga website redesigned in a refined comic look with pencil accents: graphite character drawings on white paper, ink panels and hand-lettered titles. Visitors browse the Final Cut manga, character profiles and extras.">
+  <meta name="color-scheme" content="light">
+  <title>Light novel, chapter 1 | The MetaVerse Sagas</title>
+  <meta name="description" content="Chapter 1 of the Tomura Chronicles light novel: Somebody Has To Fix It.">
   <meta name="robots" content="index, follow, noai, noimageai">
   <link rel="canonical" href="https://metaverse-sagas.xyz/novel-01.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="The MetaVerse Sagas">
   <meta property="og:url" content="https://metaverse-sagas.xyz/novel-01.html">
-  <meta property="og:title" content="Light novel, chapter 1 (web text) | The MetaVerse Sagas">
-  <meta property="og:description" content="Chapter 1 of the Tomura Chronicles light novel as easy-to-read web text.">
+  <meta property="og:title" content="Light novel, chapter 1 | The MetaVerse Sagas">
+  <meta property="og:description" content="Chapter 1 of the Tomura Chronicles light novel: Somebody Has To Fix It.">
   <meta property="og:image" content="https://metaverse-sagas.xyz/img/banner.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#e8e9e4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1b1b1a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3f1ea">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Shippori+Mincho+B1:wght@500;800&amp;family=Comic+Neue:wght@400;700&amp;family=Dela+Gothic+One&amp;family=Zen+Kaku+Gothic+New:wght@400;700&amp;display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Shippori+Mincho+B1:wght@500;800&amp;family=Comic+Neue:wght@400;700&amp;family=Dela+Gothic+One&amp;family=Zen+Kaku+Gothic+New:wght@400;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Shippori+Mincho+B1:wght@500;800&amp;family=Comic+Neue:wght@400;700&amp;family=Dela+Gothic+One&amp;family=Zen+Kaku+Gothic+New:wght@400;700&amp;display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="css/style.css?v=0944b3bcd6">
-  <link rel="stylesheet" href="css/members.css?v=d5f80ebe9b">
-  <script src="js/prefs.js?v=8203b9cb13"></script>
+  <noscript></noscript>
+  <link rel="stylesheet" href="css/style.css?v=26light2">
+  <link rel="stylesheet" href="css/members.css?v=26light">
+  <link rel="stylesheet" href="css/pencil.css?v=26e">
+  <link rel="stylesheet" href="css/shell.css?v=26rel3">
+  <script src="js/prefs.js?v=26rel1"></script>
   <script src="js/protect.js?v=f0f7102556"></script>
-  <script src="js/pagefx.js?v=edc3352b5a"></script>
+  <script src="js/pagefx.js?v=26pencil7"></script>
 </head>
 <body>
-  <div class="progress" id="progress" aria-hidden="true"></div>
-  <a class="skip" href="#story">Skip to content</a>
+  <a class="skip" href="#reader">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="index.html" aria-label="The MetaVerse Sagas, home">
@@ -41,15 +39,19 @@
         <span class="brand-text">The MetaVerse Sagas<small lang="ja">メタバース・サーガ</small></span>
       </a>
       <nav class="nav" id="site-nav" aria-label="Main">
-        <a href="index.html">Home</a>
-        <a href="read.html">Manga</a>
-        <a href="novel.html" aria-current="page">Light Novel</a>
-        <a href="characters.html">Characters</a>
-        <a href="gogo.html">GO! GO! Book</a>
-        <a href="shenanigans.html">Shenanigans</a>
-        <a href="behind-the-scenes.html">Behind the Scenes</a>
-        <a href="about.html">About</a>
-        <a href="updates.html">What’s new</a>
+        <p class="nav-group" aria-hidden="true">Read</p>
+        <a href="index.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 10v9.5h11V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Home</span></a>
+        <a href="read.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h7v13h-7zM13.5 5.5h7v13h-7z"/><path d="M3.5 12h7M13.5 9.5h7M17 9.5v9"/></svg><span>Manga</span></a>
+        <a href="novel.html" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5c-2-1.4-4.6-2-8-2v13c3.4 0 6 .6 8 2 2-1.4 4.6-2 8-2v-13c-3.4 0-6 .6-8 2z"/><path d="M12 6.5v13"/></svg><span>Light Novel</span></a>
+        <a href="gogo.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5h6M10 3.5v5L5 18a1.8 1.8 0 0 0 1.6 2.5h10.8A1.8 1.8 0 0 0 19 18l-5-9.5v-5"/><path d="M7.5 14.5h9"/></svg><span>GO! GO! Book</span></a>
+        <a href="shenanigans.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 14.2c1 1.5 2.3 2.2 3.8 2.2s2.8-.7 3.8-2.2M9 9.5h.01M15 9.5h.01"/></svg><span>Shenanigans</span></a>
+        <p class="nav-group" aria-hidden="true">Explore</p>
+        <a href="characters.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3.2 2.7-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M15.5 14.2c2.6-.3 4.6 1.3 5 4.3"/></svg><span>Characters</span></a>
+        <a href="behind-the-scenes.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h16v10H4z"/><path d="M4 9.5 6.5 4.5l3.5 1.2-2 3.8M10 5.7l3.6 1.3-1.6 2.5M13.6 7l3.6 1.2-.7 1.3"/></svg><span>Behind the Scenes</span></a>
+        <a href="updates.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span>What’s new</span></a>
+        <p class="nav-group" aria-hidden="true">The site</p>
+        <a href="about.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8h.01"/></svg><span>About</span></a>
+        <a href="privacy.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 5 6.5v5c0 4.4 2.9 7.9 7 9 4.1-1.1 7-4.6 7-9v-5z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg><span>Privacy &amp; rules</span></a>
       </nav>
       <div class="header-tools">
         <button class="icon-btn settings-btn" type="button" aria-haspopup="dialog" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11M18 6h3M3 12h4M11 12h10M3 18h13M20 18h1"/><circle cx="16" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
@@ -57,23 +59,33 @@
       </div>
     </div>
   </header>
-  <main id="main">
-    <div class="ln-reader" id="ln-reader" data-mode="page">
-      <div class="ln-bar">
-        <div class="ln-bar-in wrap">
-          <div class="seg" role="group" aria-label="Reading mode">
-            <button type="button" data-ln-mode="page" aria-pressed="true"><span class="m-lg">Page by page</span><span class="m-sm">Pages</span></button>
-            <button type="button" data-ln-mode="scroll" aria-pressed="false">Scroll</button>
-          </div>
-          <div class="ln-zoom" role="group" aria-label="Text size">
-            <button type="button" id="smaller" aria-label="Smaller text" title="Smaller text"><span class="a-sm">A</span><span aria-hidden="true">−</span></button>
-            <output class="ln-size" id="ln-size" aria-live="polite">100%</output>
-            <button type="button" id="bigger" aria-label="Bigger text" title="Bigger text"><span class="a-lg">A</span><span aria-hidden="true">+</span></button>
-          </div>
-          <button type="button" class="ln-fs-btn" id="ln-fs" aria-pressed="false" title="Full screen (F)">⛶<span class="lbl"> Full screen</span></button>
+  <div class="topbar" role="region" aria-label="Search and shortcuts"><div class="tb-in"><a class="tb-home" href="index.html" aria-label="Home"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 10v9.5h11V10"/><path d="M10 19.5v-5h4v5"/></svg></a><span class="tb-crumb"><b>Light Novel</b></span><form class="tb-search" role="search" autocomplete="off"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><label class="sr-only" for="tb-q">Search the site</label><input id="tb-q" type="search" placeholder="Search chapters, issues, characters…  ( / )"><ul class="tb-results card" hidden></ul></form><a class="tb-new" href="updates.html" aria-label="What’s new"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></a></div></div>
+  <div class="pg" id="pg">
+  <div class="reader-bar ln-rbar">
+    <div class="wrap">
+      <div class="mg-pick"><a class="mg-back" href="novel.html" aria-label="All chapters">‹<span class="lbl"> Chapters</span></a><label><span class="sr-only">Choose a chapter</span><select id="chapter-select"></select></label></div>
+      <div class="reader-tools">
+        <div class="seg" role="group" aria-label="Reading mode">
+          <button type="button" data-ln-mode="page" aria-pressed="false"><span class="m-lg">Page by page</span><span class="m-sm">Pages</span></button>
+          <button type="button" data-ln-mode="scroll" aria-pressed="false">Scroll</button>
+          <button type="button" data-ln-mode="book" aria-pressed="false" class="book-btn" title="Two pages side by side, like an open book">Book</button>
         </div>
-        <p class="ln-sub wrap"><span class="meta" id="read-time"></span><span class="ln-key" aria-label="Colour key"><span class="k-rin">Rin</span><span class="k-eira">Eira</span><span class="k-kigi">O-ji-san</span><span class="k-hashi">Hashi-san</span></span></p>
+        <div class="ln-zoom" role="group" aria-label="Text size">
+          <button type="button" id="smaller" aria-label="Smaller text" title="Smaller text"><span class="a-sm">A</span><span aria-hidden="true">−</span></button>
+          <output class="ln-size" id="ln-size" aria-live="polite">100%</output>
+          <button type="button" id="bigger" aria-label="Bigger text" title="Bigger text"><span class="a-lg">A</span><span aria-hidden="true">+</span></button>
+        </div>
+        <button id="fs-btn" type="button" aria-label="Full screen" hidden>⛶<span class="lbl"> Full screen</span></button>
+        <button id="prev-ch" type="button" aria-label="Previous chapter">‹<span class="lbl"> Prev chapter</span></button>
+        <button id="next-ch" type="button" aria-label="Next chapter"><span class="lbl">Next chapter </span>›</button>
       </div>
+    </div>
+    <div class="read-progress" id="read-progress" aria-hidden="true"><span></span></div>
+  </div>
+
+  <main id="reader" class="ln-read" tabindex="-1" data-mode="page">
+    <div class="ln-book" id="ln-book" hidden></div>
+    <p class="page-count" id="page-count" aria-live="polite"></p>
       <div class="ln-pages" id="story" tabindex="-1">
       <section class="ln-page ln-page--cover" aria-label="Cover">
         <div class="ln-cover">
@@ -85,730 +97,331 @@
         </div>
         <div class="ln-bottom">
           <p class="ln-vol"><span class="ln-no">Volume 1</span><span class="ln-name">Prologue of Power</span></p>
-          <p class="ln-ch"><span class="ln-no">Chapter 01</span><span class="ln-name">Somebody has to</span></p>
+          <p class="ln-ch"><span class="ln-no">Chapter 01</span><span class="ln-name">Somebody Has To Fix It</span></p>
         </div>
         <span class="ln-ja-side" lang="ja" aria-hidden="true">トムラ・クロニクル　第一巻</span>
       </div>
       </section>
       <section class="ln-page" aria-label="Page 2">
         <article class="novel">
-<div class="line"><p class="speaker">FRUSTRATED VOICE</p><p class="speech">“This world is shit…!”</p></div>
-<p>A frustrated 10 or 9 year old <em>(I don’t know, I don’t give a
-damn)</em> mutters this to absolutely no one as he drags his small and
-weak body down the alleyway. He is not crying. He is not giving up. He
-is just very, very annoyed, the way you get annoyed when you find out
-that every fairy tale and storybook you grew up with lied to you, and
-reality looks nothing like the pictures.</p>
-<p>The sky above him is the colour of old dishwater. The vending machine
-on the corner has eaten more coins than it has ever given out drinks.
-Even the pigeons look like they have given up on life <em>(one of them
-is literally just lying on the pavement, staring at nothing)</em>.</p>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Stops, turns, and looks straight at
-you]</span></p><p class="speech">“Oh right. Hi. Let me introduce myself. My name is <strong>Tomura
-Rin</strong>…and you’re probably wondering why the world is so grim.
-Honestly? No idea. It’s just how it is and always has been. Somebody
-broke it before I was born and nobody kept the receipt.”</p></div>
-<p>He kicks a can. The can bounces off the wall, rolls back, and hits
-him in the shin.</p>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Hopping on one foot, completely
-calm]</span></p><p class="speech">“That’s fine. That’s totally fine. The trash is fighting back now.
-Good for the trash. At least something in this city has ambition.”</p></div>
-<p>While <strong>Rin</strong> continues to contemplate his life’s
-decisions, we get more of a glimpse of this world of his <em>(it’s
-literally just miserable)</em>. Broken streetlights. Shops with their
-shutters half down. A poster on the wall that says HOPE, except someone
-has crossed out the H and the E, so now it just says “OP”. Nobody knows
-what that means.</p>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Pointing at the poster]</span></p><p class="speech">“See, that’s the problem. Somebody had the right idea and then some
-idiot came along and ruined it. One day, I’m gonna fix that poster. And
-the streetlights. And the pigeon. Mostly the pigeon.”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“Oh, by the way, I’m an orphan…well, I haven’t met any of my
-parents, so technically no, but I might as well be one. Statistically?
-Yeah. Orphan. Don’t make it weird.”</p></div>
-<p>As <strong>Rin</strong> approaches his somewhat residence, a crooked
-little house squeezed between two bigger buildings like it is trying not
-to be noticed, a voice calls out from inside.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Muttering to absolutely no one]</span></p><p class="speech">“This world is shit…!”</p></div>
+<p>A very small boy in a hoodie three sizes too big drags himself down a grim grey alley, hands jammed in his pocket. He is not crying. He is not giving up. He is just very, very annoyed, the way you get annoyed when you find out every storybook you grew up with lied to you.</p>
+<p>His sneakers scuff the cracked concrete with every step, the kind of scuff that says <em>I am walking, but I want the ground to know I am unhappy about it.</em> A plaster sits on his right knee. There is a smudge of dirt on his cheek that has been there so long it has probably applied for residency.</p>
+<p>The sky is the colour of old dishwater. Not the nice kind of grey you see in posters about rainy cities where people fall in love. The other kind. The kind that looks like somebody forgot to rinse it.</p>
+<p>The vending machine on the corner has eaten more coins than it has ever given out drinks. Its little screen still blinks ENJOY!, which at this point is less a suggestion and more a threat.</p>
+<p>Even the pigeons have given up <em>(one of them is literally just lying flat on the pavement, staring at nothing)</em>. It isn’t dead. It just doesn’t see the point.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Stops, turns, and gives you a lazy half-wave]</span></p><p class="speech">“Oh yeah, right. Yo. The name’s Rin… <strong>Tomura Rin</strong>.”</p></div>
+<p>Yes. You. He’s looking right at you. Get used to it; he does this a lot.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Shrugging, unimpressed]</span></p><p class="speech">“…and you’re probably wondering why the world is so grim. Honestly? I got no idea.”</p></div>
+<p>He walks on past a row of streetlights that haven’t lit up in years. Some of them lean. One of them has a bird’s nest in it, abandoned, because even the birds decided this street was a bad neighbourhood. An empty can lies in the road ahead.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“Somebody broke it before I was born and nobody kept the receipt.”</p></div>
+<p>He lines the can up with the toe of his sneaker, the way a striker lines up the winning goal in the last minute of a cup final. Then he kicks it. <em>KIK.</em></p>
+<p>It flies beautifully. It smashes off the wall <em>(CLANG)</em>. And then, with the kind of aim the city’s football team has never once shown, it bounces straight back and hits him in the shin <em>(DONK)</em>.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Hopping on one foot, face perfectly calm]</span></p><p class="speech">“It’s fine. It’s totally fine. The trash is fighting back now. Good for the trash. At least something in this city has ambition.”</p></div>
+<p>He limps on, because stopping would mean admitting it hurt.</p>
+<p>Broken streetlights. Shops with their shutters half down, like eyes that can’t be bothered to open all the way. A bakery that hasn’t sold bread since before Rin could walk. A laundrette with one working machine and a handwritten sign that just says <em>NO.</em></p>
+<p>And on the wall, a torn poster. Once upon a time it said THERE IS STILL HOPE, in big, cheerful, hopeful letters. Then somebody with a spray can and absolutely nothing better to do turned it into TALSE NOPE <em>(nobody even knows what exactly the message being sent here is)</em>.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Pointing at the poster, exasperated]</span></p><p class="speech">“See, that’s the problem. Somebody had the right idea and then some idiot came along and replaced it with whatever this bullshit is supposed to be.”</p></div>
+<p>He stares at the poster for a long moment. The poster, being a poster, stares back. Then something changes in his face. The grumpy crease between his eyebrows stays, but underneath it, something lights up.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Fist raised, grinning, sparkles behind him]</span></p><p class="speech">“One day, I’m gonna replace that poster. And those streetlights. And the pigeon.”</p></div>
+<p>The pigeon does not react.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“Mostly the pigeon.”</p></div>
+<p>He says it like a promise. Which, to be fair, it is. Rin doesn’t make many promises, because most people stopped listening to him a long time ago, but the ones he does make, he keeps. Even the ridiculous ones. <em>Especially</em> the ridiculous ones.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Hands in pockets, glancing at you]</span></p><p class="speech">“Oh, by the way, I’m an orphan… well, I haven’t met any of my parents, so plausibly either, but I might as well be one.”</p></div>
+<p>He says this the way other kids say <em>I like dogs</em> or <em>my favourite colour is blue.</em> It is just a fact, filed away with all the other facts about this city: the sky is grey, the vending machine is a thief, and Rin’s parents are not around.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Holding up one finger, deadpan]</span></p><p class="speech">“Statistically? Maybe not, assuming natural selection doesn’t get to me first. (I have no clue why I just said that.)”</p></div>
+<p>Neither do we, Rin. Neither do we.</p>
         </article>
         <p class="ln-folio"><span>Tomura Chronicles · Chapter 01</span><span>2</span></p>
       </section>
       <section class="ln-page" aria-label="Page 3">
         <article class="novel">
-<hr class="scene">
 <p class="location">Home</p>
-<p>We are then introduced to his guardian, <strong>Kigiraya
-Sakura</strong>: a tall, scruffy old man in a cardigan that has seen
-better decades, with wispy white hair, a crooked smile, and a pair of
-reading glasses perched on top of his head.</p>
-<p>He is currently looking for those glasses.</p>
-<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Patting every pocket he
-owns]</span></p><p class="speech">“Oh, <strong>Rin-chan</strong>, you’re back. Have you seen my
-glasses?”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“They’re on your head, O-ji-san.”</p></div>
-<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Pats his head, finds them, looks
-deeply betrayed]</span></p><p class="speech">“Who put them there?”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“You did. Also, I told you to call me <strong>Rin-kun</strong>. I’m
-not that little kid anymore.”</p></div>
-<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Strokes his chin wisely]</span></p><p class="speech">“Of course you say that, but you’re barely 6 now-”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“9! I’m turning 9! How do you keep forgetting my age when you
-celebrate every single one of my birthdays?!”</p></div>
-<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Counting on his fingers]</span></p><p class="speech">“Hmm…6…7…ah. The young bamboo grows quickly, but the old man counts
-slowly.”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“That’s not even a real saying.”</p></div>
-<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA</p><p class="speech">“It is now. I just said it. Write it down.”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Pointing dramatically]</span></p><p class="speech">“I’m not writing that down! You made up three fake sayings this
-week! Yesterday you told me ‘a frog in a well does not know the price of
-bread’!”</p></div>
-<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA</p><p class="speech">“And has a frog ever asked you for bread?”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Long pause]</span></p><p class="speech">“…No.”</p></div>
-<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Nods, deeply satisfied]</span></p><p class="speech">“Exactly.”</p></div>
-<p>The two of them glare at each other across the table like rival gang
-leaders. One of them is almost nine. The other is fifty-eight. It is
-genuinely hard to tell which is which.</p>
-<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Suddenly sliding a steaming bowl
-across the table]</span></p><p class="speech">“Uhhhh, here’s some food, and it’s your favourite…”</p></div>
-<p>It is curry. <strong>Rin</strong>’s eyes light up for exactly one
-second before he remembers he is supposed to be mad.</p>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Takes the food]</span></p><p class="speech">“Tch, I’ll let you off the hook this time.”</p></div>
-<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Smiling into his tea]</span></p><p class="speech">“Works every time.”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“I HEARD THAT.”</p></div>
-<p><strong>Rin</strong> shovels curry into his mouth, which is why he
-doesn’t notice the old man watching him a little too carefully, his eyes
-resting for just a moment on the bump half-hidden under
-<strong>Rin</strong>’s messy hair. <strong>Kigiraya</strong> says
-nothing about it. He just quietly gets up, opens the freezer, and comes
-back with more curry.</p>
-<p>As <strong>Rin-kun</strong> and <strong>Kigiraya-sama</strong>
-continue feasting on their daily meals, unbeknownst to either of them,
-they will later encounter an unexpected danger.</p>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[With his mouth full, to the
-reader]</span></p><p class="speech">“Wait, what danger? Hey. Narrator. What danger? …Hello?”</p></div>
+<p>Home is a crooked little house squeezed between two bigger buildings, like it is trying not to be noticed, which in turn only makes it even more noticeable. Its roof sags in the middle. Its front step is held together with tape and optimism. But one window glows warm and yellow in all that grey, and that window is the only warm thing on the whole street.</p>
+<p>Rin stops at the door. For a second (just a second) his shoulders drop and the annoyed look slides off his face, the way your whole body unclenches when you finally get out of the rain.</p>
+<div class="line"><p class="speaker">VOICE <span class="dir">[From inside]</span></p><p class="speech">“Oh, Rin-chan, you’re back.”</p></div>
+<p>The shoulders go straight back up again. <em>Rin-chan.</em> Ugh.</p>
+<p>In the tiny kitchen, a short, round old man in a patched grey cardigan pats down every pocket he owns. His trouser pockets. His cardigan pockets. A pocket that may not, technically, exist. His thick black glasses are sitting right on top of his head.</p>
+<p>This is Kigiraya Sakura: fifty-eight years old, Rin’s guardian, and the only adult in the city who has never once told Rin to stop dreaming. He is also, unfortunately, the single most forgetful human being alive.</p>
+<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Patting his pockets]</span></p><p class="speech">“Have you seen my glasses?”</p></div>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[In the doorway, flat stare]</span></p><p class="speech">“They’re on your head, O-ji-san.”</p></div>
+<p><em>Pat pat pat.</em> Kigiraya’s big hands climb slowly up to the top of his head, and find them. He takes them down and stares at them like they have personally betrayed him, like a dog who just found out the postman has a key.</p>
+<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Deeply betrayed]</span></p><p class="speech">“Who put them there?”</p></div>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Arms crossed]</span></p><p class="speech">“You did. And also, I told you to call me Rin-kun. I’m not that little kid anymore.”</p></div>
+<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Stroking his chin, eyes closed, a sparkle of fake wisdom]</span></p><p class="speech">“Of course you say that, but you’re barely 6 now-”</p></div>
+<p>Somewhere deep inside Rin, a small volcano that has been dormant for exactly one day erupts.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Exploding, right in his face]</span></p><p class="speech">“9! I’m turning 9! How do you keep forgetting my age when you celebrate every single one of my birthdays?!”</p></div>
+<p>It’s true. Every year, without fail, Kigiraya makes a cake. Every year, without fail, the cake is slightly burnt, the candles are slightly wrong, and Kigiraya cries slightly more than a grown man should at a child’s birthday. And every year, by the next morning, he has completely forgotten how many candles there were.</p>
+<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Counting on his fingers]</span></p><p class="speech">“Hmm… 6… 7… ah.”</p></div>
+<p>He runs out of enthusiasm before he runs out of fingers. Then he straightens up, folds his hands into his sleeves, and closes his eyes with the calm of a mountain monk. Somehow, impossibly, there is bamboo behind him.</p>
+<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Striking a sage pose]</span></p><p class="speech">“The young bamboo grows quickly, but the old man counts slowly.”</p></div>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Deadpan]</span></p><p class="speech">“That’s not even a real saying.”</p></div>
+<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Smug, eyes closed]</span></p><p class="speech">“It is now. I just said it. Write it down.”</p></div>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Leaning across the table, pointing]</span></p><p class="speech">“I’m not writing that down! You made up three fake sayings this week! Yesterday you told me ‘A frog in a well does not know the price of bread’!”</p></div>
+<p>Kigiraya does not panic. Kigiraya never panics. He simply picks up his teacup, blows on it, and takes a long, slow, infuriating sip.</p>
+<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Sipping his tea, calm]</span></p><p class="speech">“And has a frog ever asked you for bread?”</p></div>
+<p>Rin opens his mouth to argue. Then he closes it. Then he opens it again. Somewhere behind his eyes, a very small hamster on a very small wheel runs as fast as it can and gets absolutely nowhere.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Frozen mid-thought]</span></p><p class="speech">“…”</p></div>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Defeated]</span></p><p class="speech">“…No.”</p></div>
+<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Satisfied]</span></p><p class="speech">“Exactly.”</p></div>
+<p>They glare at each other across the table, lightning crackling between their eyes, neither of them willing to blink first. <em>(One of them is almost 9. The other is 58. It is genuinely hard to tell which is which.)</em></p>
+<p>Then the old man does what he always does when he is about to lose a staring contest. He cheats.</p>
+<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Sliding a steaming bowl across the table]</span></p><p class="speech">“Uhhhh, here’s some food, and it’s your favourite…”</p></div>
+<p><em>SHHK.</em> The bowl slides to a stop in front of Rin. Steam curls up from it. It smells warm and thick and a little sweet, with that kick of spice that gets right up your nose and makes your stomach growl like a small dog.</p>
+<p>Curry. Rin’s eyes light up with sparkles <em>(for exactly one second)</em>.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Snapping back to a scowl, pulling the bowl toward him]</span></p><p class="speech">“Tch, I’ll let you off the hook this time.”</p></div>
+<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Smiling into his teacup, quietly]</span></p><p class="speech">“Works every time.”</p></div>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Whipping around]</span></p><p class="speech">“I HEARD THAT.”</p></div>
+<p><em>MUNCH, MUNCH.</em> Rin eats the way he does everything else, as if the curry has personally challenged him to a fight and he intends to win. Kigiraya doesn’t eat. He just watches quietly over the rim of his cup, his squinting eyes resting on something half-hidden in Rin’s messy hair: a bump, purple around the edges, the size of a small egg.</p>
+<p>Rin’s spoon comes up a little too fast. His wrist knocks the bump.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“OW!”</p></div>
+<p>He goes right back to eating like nothing happened, which is the whole point. <em>Nothing happened. I’m fine. Look at me, fine.</em></p>
+<p>Kigiraya says nothing. He doesn’t ask <em>how did you get that?</em> He doesn’t ask <em>who did it?</em> He just gets up, slow and creaky, and opens the icebox <em>(cold mist pours out, FWOOSH)</em>. He stands there for a moment with his back to Rin, long enough to be thinking about something.</p>
+<p>Then he comes back with a second bowl of curry, sets it down beside the first, and sits.</p>
+<p>Night falls on the little house. Outside, the last of the grey light drains away and the dark buildings close in around the one warm window. <em>(Unbeknownst to either of them, they will later encounter an unexpected danger.)</em></p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Cheeks full, looking up at the narrator]</span></p><p class="speech">“Wait, what danger? Hey. Narrator. What danger? …Hello?”</p></div>
+<p><em>(The Dumb Protagonist is intentionally ignored by the Narrator in question.)</em></p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Irritated, maybe pissed]</span></p><p class="speech">“You son of a bi-”</p></div>
         </article>
         <p class="ln-folio"><span>Tomura Chronicles · Chapter 01</span><span>3</span></p>
       </section>
       <section class="ln-page" aria-label="Page 4">
         <article class="novel">
-<hr class="scene">
 <p class="location">That night</p>
-<p>When the house goes quiet, <strong>Rin</strong> pulls an old, dusty
-book from the shelf: one of the few things his father left behind. The
-pages are yellow and the corners are chewed <em>(probably by mice,
-possibly by <strong>Rin</strong> when he was a baby)</em>. It is full of
-stories about people with incredible strength, unbreakable courage, and
-powers that could change the world.</p>
-<p>He doesn’t understand half the words. He reads it anyway, by the
-light of a flickering lamp, until his eyes get heavy.</p>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Half asleep]</span></p><p class="speech">“<em>(The world isn’t broken forever…somebody just has to fix it…and
-if nobody else is gonna…)</em>”</p></div>
-<p>The lamp flickers one last time and dies.</p>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[In the dark, perfectly calm]</span></p><p class="speech">“Cool. Cool cool cool. Add ‘lamp’ to the list.”</p></div>
-<hr class="scene">
-<p class="location">The next day</p>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Pulling on his shoes]</span></p><p class="speech">“I’m off to school, O-ji-san.”</p></div>
-<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[From behind his newspaper]</span></p><p class="speech">“Okay <strong>Rin-chan</strong>, stay safe. And remember: a wise man
-looks both ways before crossing the road.”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“Everyone looks both ways before crossing the road.”</p></div>
-<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Nods slowly]</span></p><p class="speech">“Then everyone is wise. Good. My work is done.”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“Oh, by the way, there’s some kind of parent-teacher thing next
-month. My teacher’s really scary. She smokes, she yells, and I think she
-could kill a bear with her hands.”</p></div>
-<p>The newspaper lowers. Very slowly.</p>
-<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Suddenly very interested]</span></p><p class="speech">“She? How old is this teacher? Is she single? Does she like older,
-more experienced men with a wealth of life wisdom?”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Absolutely horrified]</span></p><p class="speech">“O-JI-SAN, NO.”</p></div>
-<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Wiggling his eyebrows]</span></p><p class="speech">“I’m only asking for your education, <strong>Rin-chan</strong>. A
-responsible guardian must meet his child’s teacher. Possibly several
-times. Possibly over dinner.”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Halfway out the door, angrily]</span></p><p class="speech">“I’m never telling you anything ever again!! AND I TOLD YOU TO CALL
-ME RIN-KUN!!”</p></div>
-<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Waving]</span></p><p class="speech">“Bye bye, <strong>Rin-chan</strong>~ Don’t forget your bag~”</p></div>
-<p><strong>Rin</strong> grabs his bag and storms out, which is why he
-doesn’t notice that it is slightly heavier than it was last night.</p>
+<p>That night, every window in the little house is dark. The moon hides behind a thick blanket of cloud, like it too has decided it would rather not look at this city.</p>
+<p>In his room (which is also, if we are being honest, a large cupboard) Rin climbs onto a wobbly stool on his tiptoes. He stretches. He stretches a bit more. His fingers close around the spine of a thick old leather book on the very top shelf, and he pulls it down with both arms and a grunt.</p>
+<p>Its corners are chewed. Its cover is cracked. It smells like dust and old paper and somewhere, very faintly, like someone else’s home. <em>(One of the few things his father left behind. Chewed by mice. Possibly by Rin, as a baby???)</em></p>
+<p>He reads it on his futon by the light of a desk lamp, knees pulled up, the book balanced on top of them. He has read it so many times that it falls open on its own to his favourite pages.</p>
+<p>Stories about people with incredible strength, unbreakable courage, and powers that could change the world. Giant heroes rise up out of the pages like smoke: people who punched holes in storms, held up falling buildings with one hand, and stood in front of the monsters so everyone else could run. <em>(He doesn’t understand half the words. Neither do I. Everything I just said was made up.)</em></p>
+<p>But he understands the pictures. And he understands the feeling: the warm, fizzy feeling in his chest that says <em>maybe it doesn’t have to be like this.</em></p>
+<p>His eyelids get heavy. His head nods. The book tilts.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Half asleep, nodding over the book]</span></p><p class="speech">“(The world isn’t broken forever… somebody just has to fix it… and if nobody else is gonna…)”</p></div>
+<p>The sentence never gets finished. Instead, the desk lamp’s bulb flickers <em>(bzzt… bzzt…)</em>, fizzes like it is thinking about it, and then dies with a small, tired <em>pff.</em></p>
+<p>Darkness. Just two half-lidded eyes, glaring at the ceiling.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Half-lidded eyes in the dark]</span></p><p class="speech">“Cool. Cool cool cool. Add ‘lamp’ to the list.”</p></div>
+<p>The list, for the record, is very long. It includes the poster, the streetlights, the vending machine, the pigeon, the laundrette, the sky, and now the lamp. Rin intends to fix every single thing on it. He just needs to become a superhero first.</p>
         </article>
         <p class="ln-folio"><span>Tomura Chronicles · Chapter 01</span><span>4</span></p>
       </section>
       <section class="ln-page" aria-label="Page 5">
         <article class="novel">
-<hr class="scene">
-<p class="location">Later that day at school</p>
-<p>The school is just as grim as everything else: cracked windows,
-flickering lights, and a smell nobody has ever been able to
-identify.</p>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[To the reader]</span></p><p class="speech">“My theory is that it’s the cafeteria. Nobody has ever proven me
-wrong. Nobody has ever proven me right either, because nobody who eats
-there survives long enough to testify.”</p></div>
-<p><em>(I meet up with my good ol’ nerdy friend, <strong>Kuro
-Eira</strong>, or as I’d like to call her,
-<strong>Nedi-chan</strong>)</em></p>
-<p>She is already at the desk they share, silver twin tails tied with
-little black ribbons, pale blue eyes narrowed at a pile of screws,
-wires, and at least three things that are definitely not allowed on
-school property. A pencil is tucked behind her ear. Her notebook is
-open. She is, as always, calculating something.</p>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“Hey <strong>Nedi-chan</strong>.”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Without looking up]</span></p><p class="speech">“Good morning. You walked in favouring your left side and you
-touched your head three times on the way to the desk. How are your
-cognitive functions doing today?”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Piqued]</span></p><p class="speech">“Oh come on, I hit my head one time…ONE TIME!” <em>[emphasising his
-claim, making him look like a crazy person]</em></p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Writes something in her
-notebook]</span></p><p class="speech">“Logged. ‘Subject is in denial.’”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“Stop logging me!”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir"><strong>sigh</strong></span></p><p class="speech">“Assuming that only proves my point. Now come on, show me…”
-<em>[Points at <strong>Rin</strong>’s head]</em></p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Crushed]</span></p><p class="speech">“Fine.”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA</p><p class="speech">“Damn, that’s a big bump. How the hell did your Oyagawari not treat
-this??? Wait, don’t tell me…? You didn’t tell him, did you?”
-<em>[Facepalming]</em></p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“Yea- OW!!! What was that for?!” <em>[Scratching his precious
-head]</em></p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Flicking his forehead again for good
-measure]</span></p><p class="speech">“You dumbass! You should really take care of yourself more. Now I’m
-always forced to tend to your sorry ass. Do you know the odds of a
-concussion from a bump that size? Because I do. They’re not great.”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Still scratching his precious
-head]</span></p><p class="speech">“Really? Cuz it sure doesn’t seem like you care…”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Faint, not looking at him]</span></p><p class="speech">“Of course I do, you baka… without you, who would I even have left
-to experiment on…”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“What was that?”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Nervously]</span></p><p class="speech">“N-nothing, <strong>ahem</strong> anyways…, here’s a first aid kit,
-help yourself.”</p></div>
+<p class="location">The next day</p>
+<p>Morning comes the way it always does in this city: reluctantly, and a little bit grey. In daylight the little house looks even more crooked, like it spent the night leaning on the building next door and forgot to stand back up.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Tying his sneakers in the entrance]</span></p><p class="speech">“I’m off to school, O-ji-san.”</p></div>
+<p>Kigiraya sits in his armchair behind an enormous newspaper. Only his slippers and the top of his spiky white hair are visible. His glasses, naturally, are on his head.</p>
+<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Behind his newspaper]</span></p><p class="speech">“Okay Rin-chan, stay safe. And remember: a wise man looks both ways before crossing the road.”</p></div>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Looking back, flat]</span></p><p class="speech">“Everyone looks both ways before crossing the road.”</p></div>
+<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Still behind his newspaper]</span></p><p class="speech">“Then everyone is wise. Good. My work is done.”</p></div>
+<p>Rin decides, not for the first time, that arguing with O-ji-san before breakfast is like arguing with fog. Then he remembers something, and without thinking very hard about it (which, it will turn out, is a mistake) he says it out loud.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Tying his shoes]</span></p><p class="speech">“Oh, by the way, there’s some kind of parent-teacher thing next month. My teacher’s really scary. She smokes, she yells, and I think she could kill a bear with her hands.”</p></div>
+<p>Silence.</p>
+<p>The newspaper twitches <em>(rustle… rustle…)</em>.</p>
+<p>Slowly, very slowly, two eyes rise over the top of it, like a crocodile surfacing in a river. The glasses on Kigiraya’s head catch the light and gleam.</p>
+<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Popping up behind Rin, eyes shining]</span></p><p class="speech">“She? How old is this teacher? Is she single? Does she like older, more experienced men with a wealth of life wisdom?”</p></div>
+<p>Nobody saw him move. One second he was in the armchair; the next he is right behind Rin, far too close, eyebrows wiggling like two excited caterpillars.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Horrified, sweating]</span></p><p class="speech">“O-JI-SAN, NO.”</p></div>
+<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Smoothing his hair, hand on his heart]</span></p><p class="speech">“I’m only doing what’s best for your education, Rin-chan. A responsible guardian must meet his child’s teacher. Possibly several times. Possibly over dinner.”</p></div>
+<p>He is already smoothing down his spiky white hair. He is already wondering which cardigan has the fewest holes. Rin can see it in his face, and it is the most horrifying thing he has witnessed all week, and this is a week in which a can attacked him.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Storming out, hood up]</span></p><p class="speech">“I’m never telling you anything ever again!! AND I TOLD YOU TO CALL ME RIN-KUN!!”</p></div>
+<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Waving at the door]</span></p><p class="speech">“Bye bye, Rin-chan~”</p></div>
+<p><em>SLAM.</em> The door shakes in its frame. A little dust falls from the ceiling.</p>
+<p>Rin stomps off down the street with his bag bouncing on his back, grumbling to himself about embarrassing old men and their embarrassing cardigans and their embarrassing made-up sayings. He is so busy being annoyed that he doesn’t notice the bag is slightly heavier than it was last night.</p>
+<p>Behind him, at the window, the old man watches him go. The silly smile is gone. For a moment, behind the wrinkles, there is something quiet and careful in his face.</p>
+<p>Then somebody’s cat walks past, and the smile comes back.</p>
         </article>
         <p class="ln-folio"><span>Tomura Chronicles · Chapter 01</span><span>5</span></p>
       </section>
       <section class="ln-page" aria-label="Page 6">
         <article class="novel">
-<p><strong>Rin</strong> unzips his bag to put the first aid kit away and
-freezes. Sitting on top of his books is an ice pack wrapped in a dish
-towel, and a note written in shaky old-man handwriting:</p>
-<p>FOR THE HEAD YOU THINK I DIDN’T NOTICE. DON’T TELL RIN-CHAN I DID
-THIS. — K.</p>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Staring at the note]</span></p><p class="speech">“…”</p></div>
+<p class="location">Later that day, at school</p>
+<p>Rin’s school is the kind of building that looks tired even on a Monday. Cracked windows, flickering lights, and a smell nobody has ever been able to identify.</p>
+<p>It hits you at the front gate. It gets stronger in the corridor. By the stairs it has a personality. Kids walk past with their noses pinched and their eyes watering, coughing like they have just walked through a cloud of gym socks.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Pinching his nose]</span></p><p class="speech">“My theory is that it’s the cafeteria. Nobody has ever proven me wrong. Nobody has ever proven me right either, because nobody who eats there survives long enough to testify.”</p></div>
+<p>He walks down the long corridor past classroom after classroom of kids who look just as tired as the building. Nobody says hello to him. A couple of them snigger as he passes. He doesn’t look back. He is used to it.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[To the reader]</span></p><p class="speech">“(I meet up with my good ol’ nerdy friend, Kuro Eira. Or as I like to call her, Nedi-chan.)”</p></div>
+<p><em>SHAAK.</em> The classroom door slides open.</p>
+<p>At a desk buried under a small mountain of wires, gears, bolts, springs, half a radio and something that might once have been a toaster sits Kuro Eira. Soft silver twin tails, tied with little black ribbons. A neat white blouse under a cardigan a size too big. Enormous round glasses that take up most of her face. And a pencil, racing across the pages of her notebook so fast it’s a blur.</p>
+<p>She is seven. She is two years younger than everyone else in the class, because she skipped ahead, because she is a genius, and she will tell you so, with statistics.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Waving]</span></p><p class="speech">“Hey Nedi-chan.”</p></div>
+<p>She doesn’t look up. She doesn’t need to.</p>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Writing, without looking up]</span></p><p class="speech">“Good morning. You walked in favouring your left side and you touched your head three times on the way to the desk. How are your cognitive functions doing today?”</p></div>
+<p>Rin freezes mid-wave. He did touch his head. Three times. He didn’t even notice.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Arms up, an anger mark on his head]</span></p><p class="speech">“Oh come on, I hit my head one time… ONE TIME!”</p></div>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Writing calmly]</span></p><p class="speech">“Logged. ‘Subject is in denial.’”</p></div>
+<p>Her pencil makes a small, smug little scratch on the page.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Leaning over her desk, pointing]</span></p><p class="speech">“Stop logging me!”</p></div>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Standing, pointing at his chair]</span></p><p class="speech">“Assuming that only proves my point. Now come on, show me the damage…”</p></div>
+<p>Rin looks at her. She looks at him. Her glasses flash white. Resistance, as several of her notebook pages could prove, is futile.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Sighing, sulking under a dark cloud]</span></p><p class="speech">“Ugh, fine.”</p></div>
+<p>He drops into the chair with the enthusiasm of a cat being put in a bath. Eira steps up behind him, parts his spiky hair with two careful fingers, and leans in close.</p>
+<p>Underneath sits a big bump, swollen and purple, with a little dried scrape across the top.</p>
+<div class="line" data-char="eira"><p class="speaker">EIRA</p><p class="speech">“This is accumulated clotting. How did you not receive necessary treatment from your Oyagawari???”</p></div>
+<p>Rin says nothing. He becomes very, very interested in a crack on the ceiling. Eira’s eyes narrow behind her glasses, and then her hand slowly rises to her face.</p>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Facepalming]</span></p><p class="speech">“Wait… You did not inform him, now did you?”</p></div>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Scratching his cheek, looking away]</span></p><p class="speech">“Yea-”</p></div>
+<p><em>FLICK!</em></p>
+<p>One small finger. One perfectly aimed flick. Right on the bump.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Clutching his head]</span></p><p class="speech">“OW!!! What was that for?!”</p></div>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Lecturing, one finger up]</span></p><p class="speech">“You low IQed homo sapien! Force will not get you far, your current regenerative abilities are but nonexistent. You ought to place more input in keeping your body functioning.”</p></div>
+<p>She pushes her glasses up her nose with one finger, and the lenses catch the flickering classroom light and flash pure white.</p>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Glasses flashing white]</span></p><p class="speech">“Are you aware of the odds of a concussion from a bump that size? Because I do. They’re not pleasant, to say the least.”</p></div>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Sitting on a desk, rubbing his head]</span></p><p class="speech">“Really? Cuz it sure doesn’t seem like you care…”</p></div>
+<p>For a moment, just a moment, Eira’s face does something it almost never does. It goes pink. She turns away fast, twin tails swinging, and mumbles to the window.</p>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Looking away, blushing]</span></p><p class="speech">“(Of course I do, you baka… without you, who would I even have left to experiment on…)”</p></div>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Blank, a question mark over his head]</span></p><p class="speech">“What was that?”</p></div>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Tossing him a first aid kit without looking]</span></p><p class="speech">“N-nothing, ahem, anyways… here’s a first aid kit, help yourself. You know what, let me handle this instead. Sit still.”</p></div>
+<p>She snatches the kit back before it even lands in his lap. Rin reluctantly sits down on a chair, and Eira wraps a small bandage around the bump with quick, neat, practised fingers. She has done this a lot. More than a seven-year-old should have to.</p>
+<div class="line" data-char="eira"><p class="speaker">EIRA</p><p class="speech">“It has always been the same sequence, you get hurt, I tend to your sorry ass, rinse and repeat.”</p></div>
+<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“Yeah…? Well, at least I’m strong enough not to die.”</p></div>
+<div class="line" data-char="eira"><p class="speaker">EIRA</p><p class="speech">“Not reassurri- Wait, what’s that note on your bag?”</p></div>
+<p>A folded note is tucked under the strap of Rin’s bag. He definitely didn’t put it there. He pulls it out and unfolds it. The handwriting is big, wobbly and unmistakable.</p>
+<aside class="note">THERE’S AN ICE PACK IN YOUR BAG. PS: FOR THE HEAD YOU THINK I DIDN’T NOTICE. ALSO, DON’T TELL RIN-CHAN I DID THIS. – K.S.</aside>
+<p><em>ZIP.</em> Rin opens his bag. There, tucked between his books, is an ice pack, carefully wrapped in a clean cloth so it won’t be too cold on his head. Which explains why the bag felt heavier. Which explains why O-ji-san stood so long at the icebox last night.</p>
 <div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Reading over his shoulder]</span></p><p class="speech">“He told you not to tell yourself.”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Quietly pressing the ice pack to his
-head, very calm]</span></p><p class="speech">“Yeah. He’s an idiot.” <em>[Pause]</em> “…A good idiot.”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Writes in her notebook]</span></p><p class="speech">“Logged. ‘Guardian is more observant than expected. Subject is
-touched but pretending not to be.’”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“STOP LOGGING ME!!”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA</p><p class="speech">“Anyway. Let’s get down to business, shall we?”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“What sort of concoction did you make this time?”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Pushes her notebook aside, eyes
-gleaming]</span></p><p class="speech">“Well, this baby should be my greatest creation of all time…!”
-<em>[Pause]</em> “Probably. There’s roughly a sixty-two percent chance
-it works and a thirty-eight percent chance it catches fire.”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Surprised, concerned look]</span></p><p class="speech">“You sure? The last time you said that, ‘it’ almost blew us all
-up…”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Not confident]</span></p><p class="speech">“That was a forty percent chance. This is thirty-eight. Completely
-different.” <em>(I hope so <strong>gulp</strong>)</em></p></div>
-<p><strong>Eira</strong> places the strange device on the desk that they
-both share. It is about the size of a lunchbox, with two stubby legs,
-one blinking light, and a small antenna that wobbles every time someone
-breathes near it.</p>
-<div class="line" data-char="eira"><p class="speaker">EIRA</p><p class="speech">“VOILÀ!!!”</p></div>
-<p>The antenna wobbles. The light blinks. One of the legs falls off.</p>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Dumbfounded]</span></p><p class="speech">“Not to sound dumb, but…the fuck’s this???”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Screwing the leg back on]</span></p><p class="speech">“It’s a mech.”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“I thought machine is spelled with an a?”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA</p><p class="speech">“Not machine, you imbecile, it’s a…uhhhhh…ummmmm…”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Teasingly]</span></p><p class="speech">“You don’t know, do you?”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Annoyed]</span></p><p class="speech">“Hey, it’s not my fault that I lack the vocabulary for my own
-genius.”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“Tsk tsk, excuses excuses…”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA</p><p class="speech">“It has a name, okay?! It’s the <strong>Kuro</strong>-Tron Mark
-Zero!”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“…Mark Zero?”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Proudly]</span></p><p class="speech">“Because it’s the first one.”</p></div>
+<p>Rin doesn’t answer straight away. He holds the ice pack to his head and closes his eyes. The cold sinks in, and the ache goes quiet, and the corners of his mouth turn up all by themselves.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Ice pack on his head, eyes closed, smiling]</span></p><p class="speech">“Yeah. He’s an idiot. …A good idiot.”</p></div>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Writing, glasses glinting]</span></p><p class="speech">“Logged. ‘Guardian is more observant than expected. Subject is touched but pretending not to be.’”</p></div>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Anger mark]</span></p><p class="speech">“STOP LOGGING ME!!”</p></div>
+<hr class="scene">
+<p>Eira claps her hands once, businesslike, and the soft moment is officially over. She sits back down at her desk, drags the mountain of parts between them, and steeples her fingers like a villain in a very low-budget film.</p>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[At their desks, a pile of parts between them]</span></p><p class="speech">“Anyway. Let’s get down to business, shall we?”</p></div>
+<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“Hmmm, what sort of concoction did you make this time?”</p></div>
+<p>He says it with the caution of a boy who has, in the past, lost both eyebrows to one of Eira’s concoctions. They grew back. Mostly.</p>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Fingers steepled, an evil grin]</span></p><p class="speech">“Well, this baby should be my greatest creation of all time…! Probably. There’s roughly a 62% chance it works and a 38% chance it catches fire.”</p></div>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Arms crossed, unconvinced]</span></p><p class="speech">“You sure? The last time you said that, ‘it’ almost blew us all up…”</p></div>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Sweating, smiling]</span></p><p class="speech">“That was a 40% chance. This is 38%. Completely different. (I hope so… gulp.)”</p></div>
+<p>She reaches into the pile with both hands, rummages, finds what she is looking for, and lifts it out with a flourish so dramatic that sparkles seem to burst out of thin air around her.</p>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Presenting it, sparkles everywhere]</span></p><p class="speech">“VOILÀ!!!”</p></div>
+<p>On top of the pile stands a boxy little robot, about the size of a lunchbox, with stubby legs, two claw hands and one big round eye. It is made of tin, bottle caps, at least one spoon, and pure stubbornness.</p>
+<p>Its antenna springs up <em>(boing)</em>. Its eye lights up <em>(blip)</em>. And a loose screw quietly drops off its leg <em>(clack)</em> and rolls away under the desk, never to be seen again.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Ice pack on his head, blank]</span></p><p class="speech">“Not to sound dumb, but… the fuck is this???”</p></div>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Proudly adjusting the robot]</span></p><p class="speech">“It’s an eva- ahem, I mean a mech.”</p></div>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[A question mark over his head]</span></p><p class="speech">“I thought machine is spelled with an a?”</p></div>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Finger up, sweating]</span></p><p class="speech">“Not machine, you imbecile, it’s a… Uhhhhh… ummmmm…”</p></div>
+<p>Her mouth keeps moving. No words come out. For the first time in recorded history, Kuro Eira has run out of vocabulary. Rin savours this moment. He may never get another one.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Smug grin]</span></p><p class="speech">“You don’t know, do you?”</p></div>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Arms crossed]</span></p><p class="speech">“Hey, it’s not my fault that I lack the vocabulary for my own genius.”</p></div>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Pointing and laughing]</span></p><p class="speech">“Tsk tsk, excuses excuses…”</p></div>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Holding the robot over her head, shouting]</span></p><p class="speech">“It has a name, okay?! It’s the Kuro-Tron Mark Zero!”</p></div>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Half-lidded]</span></p><p class="speech">“…Mark Zero?”</p></div>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Hugging the robot]</span></p><p class="speech">“Because it’s the first one.”</p></div>
 <div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“Then shouldn’t it be Mark One?”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Long pause]</span></p><p class="speech">“Mark One is when it works.”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[With complete sincerity]</span></p><p class="speech">“That’s the most depressing thing I’ve ever heard and I live in this
-city.”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA</p><p class="speech">“Screw you… well anyways, time to- hey…”</p></div>
+<p>Eira goes very still. A dark little raincloud seems to gather over her head. Her glasses go black, and she begins, slowly and gloomily, to wind the little key in the robot’s back.</p>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[In gloomy shadow, winding the robot]</span></p><p class="speech">“Mark One is when it works.”</p></div>
+<p>Rin looks at her. Then he looks out of the window, at the grey city stretching away in every direction: the dead streetlights, the shuttered shops, the sky that forgot to rinse itself. He walks over and pats her shoulder, very gently, the way you pat someone at a funeral.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Patting her shoulder, the grey city outside the window]</span></p><p class="speech">“That’s the most depressing thing I’ve ever heard, and I live in this city.”</p></div>
         </article>
         <p class="ln-folio"><span>Tomura Chronicles · Chapter 01</span><span>6</span></p>
       </section>
       <section class="ln-page" aria-label="Page 7">
         <article class="novel">
-<p>Some of their classmates just show up and snatch
-<strong>Eira</strong>’s mech out of her hands <em>(what a bunch of
-dicks)</em>. The leader of the pack grins like he has just won the
-lottery <em>(he hasn’t; nobody in this city has ever won the
-lottery)</em>.</p>
-<div class="line"><p class="speaker">CLASSMATE 1 <span class="dir">[Smugly]</span></p><p class="speech">“Well, looky here, if it isn’t <strong>Zack</strong>…, and his
-otaku”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Without missing a beat]</span></p><p class="speech">“Hey, give her back what’s hers. Also, your breath smells like you
-lost a fight with a sewer.”</p></div>
-<div class="line"><p class="speaker">CLASSMATE 1</p><p class="speech">“Oh, you want this back huh…well too bad bitch!”</p></div>
-<aside class="note">NOTE: "Zack" sounds similar to the Japanese word,
-<strong>Zako</strong> or <strong>Zak-oh</strong> <em>(written as 雑魚 or
-ざこ)</em>. While <em>Baka</em> is the common word for "idiot" or
-"stupid," <strong>Zako</strong> refers to someone as weak, a loser,
-small-fry, or insignificant. It is often used in gaming and anime to
-describe easy-to-defeat enemies or someone acting powerless.</aside>
-<p>He then proceeds to throw her creation on the ground and aggressively
-stomp on it without any hesitation, laughing and mocking the duo in the
-process, while <strong>Rin</strong> and <strong>Eira</strong> look on in
-complete, quiet desperation. The little antenna gives one last sad
-wobble. The light blinks once…twice…and goes dark.</p>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Clutching his fists]</span></p><p class="speech">“TCH…!”</p></div>
-<p><strong>Eira</strong>’s hand closes around his sleeve before he can
-move. She doesn’t look at him. She is looking at the bullies, and her
-pale blue eyes are moving fast, the way they do when she is running
-numbers.</p>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Under her breath]</span></p><p class="speech">“Three of them. All bigger than you. You have the strength stat of a
-wet napkin. Probability of you winning this fight: zero. Probability of
-you getting another bump: one hundred.” <strong>shakes her head</strong>
-“<em>(Don’t. They’re not worth it.)</em>”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“Hmmmmm… <em>(f-fine…)</em>” <em>[releases his fists]</em></p></div>
+<p class="location">Zack and his otaku</p>
+<div class="line" data-char="eira"><p class="speaker">EIRA</p><p class="speech">“Screw you… well anyways, time to- hey…”</p></div>
+<p><em>SNATCH.</em> A big hand swoops down out of nowhere and plucks the Kuro-Tron right off the desk.</p>
+<p>Rin and Eira look up. And up. Standing over them is the bully leader: the biggest kid in the class, with a crooked grin, a missing front tooth and the confidence of someone who has never once been told <em>no</em>. Two more of his gang stand behind him, cracking their knuckles for no reason other than it looks cool.</p>
+<p>He holds the little robot up high, turning it in the light like a prize. <em>(He grins like he’s just won the lottery. He hasn’t. Nobody in this city has ever won the lottery. In fact, there is no lottery that even exists.)</em></p>
+<div class="line"><p class="speaker">LEADER <span class="dir">[Missing a tooth, smug]</span></p><p class="speech">“Well, lookey here, if it isn’t Zack… and his otaku.”</p></div>
+<p>Rin and Eira look at each other in silence. Not a single word passes between them. They don’t need one. They have heard this before. They will, they both know, hear it again.</p>
+<aside class="note">“Zack” sounds similar to the Japanese word Zako (雑魚 or ざこ). While Baka is the common word for “idiot” or “stupid,” Zako calls someone weak, a loser, small fry or insignificant. It is often used in gaming and anime for easy-to-defeat enemies, or someone acting powerless.</aside>
+<p>Rin’s chair scrapes back. He stands up. Standing up doesn’t help much (the leader is still a whole head taller) but Rin stands up anyway, because that is the kind of idiot he is.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Standing up, pointing]</span></p><p class="speech">“Hey, give her back what’s hers. Also, your breath smells like you lost a fight with a sewer.”</p></div>
+<p>A couple of kids at the back snort. The leader’s grin twitches.</p>
+<div class="line"><p class="speaker">LEADER</p><p class="speech">“Oh, you want this back huh… well too bad bitch!”</p></div>
+<p>He lets go.</p>
+<p class="sfx">CRASH!</p>
+<p>The Kuro-Tron hits the floor. Bottle caps scatter. Before anyone can move, the leader lifts his foot and brings it down on the little robot, once, twice <em>(STOMP! STOMP!)</em> while his gang howls with laughter and Eira screams.</p>
+<div class="line"><p class="speaker">GANG</p><p class="speech">“HAHAHA!”</p></div>
+<p>And then, as suddenly as it started, it’s quiet.</p>
+<p>Rin and Eira stand frozen, their eyes hidden in shadow. On the floor, the flattened Kuro-Tron lies on its side. Its bent antenna wobbles once, weakly <em>(…boing)</em>. Its round eye blinks <em>(blip)</em>. It blinks again, dimmer <em>(blip)</em>. And then it goes dark.</p>
+<p>Nobody laughs at that part.</p>
+<p>Rin’s fist clenches at his side. It shakes. His knuckles go white. Every part of him wants to swing, right now, at that crooked gap-toothed grin, consequences be damned.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Fist clenched, shaking]</span></p><p class="speech">“TCH…!”</p></div>
+<p>Eira’s hand grabs his sleeve.</p>
+<p>It isn’t a hard grip. She is seven, and small, and her hand is shaking too. But it holds him there.</p>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Whispering, numbers floating around her head]</span></p><p class="speech">“Three of them. All bigger than you. You have the strength stat of a wet napkin. Probability of you winning this fight: zero. Probability of you getting another bump: one hundred.”</p></div>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Shaking her head]</span></p><p class="speech">“(Don’t. They’re not worth it.)”</p></div>
+<p>Rin looks at the three grinning faces. He looks at his own small fist. He looks at Eira, and at the little hand on his sleeve.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Sitting back down, sulking]</span></p><p class="speech">“Hmmmm… (f-fine…)”</p></div>
+<p>He sits. It is the hardest thing he has done all day.</p>
+<p>The leader snorts, disappointed there won’t be a fight, and saunters off with his gang trailing behind him, still laughing. <em>(After what seems like an eternity, they finally leave.)</em></p>
+<p>The door slides shut behind them. The classroom goes back to its usual noise, like nothing happened. For everyone else, nothing did.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Fists clenched, furious]</span></p><p class="speech">“Dammit, those fucking assholes…! Why does it always have to be the two of us specifically who they target for their bullying bullshit?!”</p></div>
+<p>Eira doesn’t answer straight away. She crouches over the flattened robot and starts picking up the pieces, one by one: a bottle cap, a spring, a bent claw. Her voice, when it comes, is flat and careful.</p>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Crouching over the flattened robot]</span></p><p class="speech">“Well, can you blame them? Their reasoning is kinda vali-”</p></div>
+<p>She looks up and meets Rin’s glare, his eyes dark and narrow under his fringe, and the rest of the word dies in her mouth. She waves both hands at him, fast.</p>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Waving her hands as Rin glares]</span></p><p class="speech">“W-well, I’m not saying that what they’re doing is right! All I’m saying is, look around, Tomura.”</p></div>
+<p>She kneels by the window with the broken robot in her lap. Outside, the grey city stretches away under the grey sky, and somewhere out there, a siren starts up and then gives up halfway, as if it, too, couldn’t be bothered.</p>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Kneeling by the window with the broken robot]</span></p><p class="speech">“In a city where nothing works, people like us, who still try to build things and talk about the future, look ridiculous in perspective.”</p></div>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Flat]</span></p><p class="speech">“Big, bold dreams just give more of them a reason to bully the hell out of us. It’s not personal. It’s just the way things are. Logic.”</p></div>
+<p>She says it like she has said it to herself many, many times. Like it is a spell that is supposed to stop it hurting.</p>
+<p>Rin crouches down beside her. For once, he doesn’t shout.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Crouching, sad]</span></p><p class="speech">“Well, fuck logic… we’re still kids for crying out loud. We’re allowed to dream big, you know…”</p></div>
+<div class="line" data-char="eira"><p class="speaker">EIRA</p><p class="speech">“I know. But there’s always gonna be people that are just absolute Ijimekkos out there regardless of our own actions. So it’s just best to ignore their very existence…”</p></div>
+<p>They kneel together on the classroom floor, surrounded by the little robot’s pieces, in the middle of a room full of kids who aren’t looking at them.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Kneeling by the broken robot]</span></p><p class="speech">“Well, I guess you have a valid point… But how about your mech prototype then…?”</p></div>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Scratching her head, forcing a smile]</span></p><p class="speech">“It’s alright. I expected something like this would happen eventually. I can just make another one, no sweat, ehehe…”</p></div>
+<p>Her laugh is a little too high. Her smile is a little too wide. And her fingers are holding the bent little claw so tightly that her knuckles have gone pale.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Thinking]</span></p><p class="speech">“(She’s lying. She’s really upset about it, but she doesn’t want to show it.)”</p></div>
+<p>Rin might not be a genius. He might have the strength stat of a wet napkin. But he has known Kuro Eira for a long time, and he knows exactly what that smile means.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“Well, I can help you if you want. I may not be as smart as you, but-”</p></div>
+<p>Eira’s glasses flash. Sparkles burst around her like fireworks. Somewhere in the distance, a choir that does not exist holds a single ominous note.</p>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Smiling]</span></p><p class="speech">“You could be my guinea pig…”</p></div>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Sweating]</span></p><p class="speech">“Wha…???”</p></div>
+<p>The notebook is already out. The pencil is already moving. Rin did not even see her take them out.</p>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Scribbling in her notepad, glasses glinting]</span></p><p class="speech">“Yes, it’s perfect… All of my testing and experimentation will not have to be in vain anymore. A live subject. With a pre-existing head injury. The data… the data…”</p></div>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Backing away, hands up]</span></p><p class="speech">“Wait, that’s not-”</p></div>
+<p>He backs away. She follows. He backs away further. His back hits the corner of the classroom. There is nowhere left to go. Eira looms over him (which is impressive, given that she is a head shorter than he is) with a wide, glittering, mad-scientist grin, dark swirls spiralling around her.</p>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Looming, a mad-scientist grin]</span></p><p class="speech">“It’s foolproof. Through lots and lots of trial and error, we can do anything. You might get seriously hurt, of course, or even fatal… but I’ll make sure you won’t die. Probably. Eighty-one percent.”</p></div>
+<p>Thunder rumbles over the city outside the window, long and low and ominous, rattling the cracked glass. <em>(There is no storm today. The universe just has a sense of timing.)</em></p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Trembling, arms crossed]</span></p><p class="speech">“H-hold on… d-don’t you n-need my c-consent or s-something?”</p></div>
+<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Cackling, glasses flashing]</span></p><p class="speech">“Hahahaha… HAHAHAHAHAHA!!!”</p></div>
+<p>Rin turns slowly to look right at you. His face is pale. His eyes are hollow. He has the look of a boy who has made his peace with the end.</p>
+<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[To the reader, in despair]</span></p><p class="speech">“(She’s gone nuts. If I die, tell Kigiraya he can have my curry.)”</p></div>
+<p class="sfx">BAM!!</p>
+<p>The classroom door bursts open so hard that its glass cracks from corner to corner. Every kid in the room jumps a foot in the air. Eira’s laugh stops mid-cackle. <em>(Just as Rin thought he was gonna be kidnapped and put inside a small box or something, the teacher spawned at the perfect moment. As if it was scripted.)</em></p>
+<p>In the doorway, a tall shadow. A long coat. And the thin grey curl of cigarette smoke.</p>
+<hr class="scene">
+<p class="tbc">The second half of Chapter 01 is coming soon</p>
+<p><em>(Who is in the doorway? Does Rin survive Eira’s experiments? Will anyone ever fix the pigeon? Find out in the second half, coming soon.)</em></p>
         </article>
         <p class="ln-folio"><span>Tomura Chronicles · Chapter 01</span><span>7</span></p>
       </section>
-      <section class="ln-page" aria-label="Page 8">
-        <article class="novel">
-<p>After what seemed like an eternity, they finally left…</p>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“Dammit, those fucking assholes…! Why does it always have to be the
-two of us specifically who they target for their bullying
-bullshit?!”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Crouching to pick up the
-pieces]</span></p><p class="speech">“Well, can you blame them? Their reasoning is kinda vali-
-<em>[notices <strong>Rin</strong> looking at her]</em> W-well, I’m not
-saying that what they’re doing is right! All I’m saying is, look around,
-<strong>Tomura</strong>. In a city where nothing works, people like us,
-who still try to build things and talk about the future, look
-ridiculous. Big, bold dreams just give them a reason to bully the hell
-out of us. It’s not personal. It’s just math.”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Calming down]</span></p><p class="speech">“Yeah, I get that, but still…we’re still kids for crying out loud.
-We’re allowed to dream big, you know…”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA</p><p class="speech">“I know. But there’s always gonna be people that are just absolute
-Ijimekkos out there regardless of our own actions. Statistically, it’s
-best to ignore their very existence…”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“Well, I guess you have a valid point…” <em>[Picks up a piece of the
-destroyed mech]</em> “But how about your mech prototype then…?”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Scratches the back of her head]</span></p><p class="speech">“It’s alright. I expected something like this would happen
-eventually. I can just make another one, no sweat, ehehe…”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Concerned look]</span></p><p class="speech">“<em>(She’s lying. She’s really upset about it, but she doesn’t want
-to show it.)</em> Well, I can help you if you want. I may not be as
-smart as you, but-”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Lights up]</span></p><p class="speech">“You could be my guinea pig…”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Confused]</span></p><p class="speech">“Wha…???”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Murmuring, flipping her notebook open to
-a fresh page]</span></p><p class="speech">“Yes, it’s perfect… All of my testing and experimentation will not
-have to be in vain anymore. A live subject. With a pre-existing head
-injury. The data…the data…”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“Wait, that’s not-”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Menacing]</span></p><p class="speech">“It’s foolproof. Through lots and lots of trial and error, we can do
-anything. You might get seriously hurt, of course, or even fatal…but
-I’ll make sure you won’t die. Probably. Eighty-one percent.” <em>[Stares
-at <strong>Rin</strong> with a creepy smile]</em></p></div>
-<p>Her eyes go wide and very, very bright. Somewhere in the distance,
-thunder rumbles <em>(there is no storm today; the universe just has a
-sense of timing)</em>.</p>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Terrified]</span></p><p class="speech">“H-hold on…d-don’t you n-need my c-consent or s-something?”
-<em>[Shivering]</em></p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Insanely]</span></p><p class="speech">“Hahahaha…, HAHAHAHAHAHA!!!”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[To the reader, very calmly]</span></p><p class="speech">“<em>(She’s gone nuts. If I die, tell <strong>Kigiraya</strong> he
-can have my curry.)</em>”</p></div>
-<p>Just as <strong>Rin</strong> thought he was gonna be kidnapped and
-put inside a small box or something, the teacher spawns at the perfect
-moment <em>(as if it was scripted)</em>.</p>
-        </article>
-        <p class="ln-folio"><span>Tomura Chronicles · Chapter 01</span><span>8</span></p>
-      </section>
-      <section class="ln-page" aria-label="Page 9">
-        <article class="novel">
-<p>The classroom door slams open so hard it bounces off the wall. A
-cloud of cigarette smoke rolls in first, like a fog machine at a
-concert. Then comes the woman herself: tall, lean, a long black ponytail
-swinging behind her like a battle flag, crimson eyes that look at the
-class the way a hawk looks at a field of mice.</p>
-<div class="line"><p class="speaker">TEACHER <span class="dir">[The teacher enters]</span></p><p class="speech">“HEY! SHUT THE HELL UP YOU MAGGOTS!”</p></div>
-<p>The class goes silent and gets into order almost instantly.</p>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Disappointed, closing her
-notebook]</span></p><p class="speech">“You got lucky…”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Sweating]</span></p><p class="speech">“<strong>gulps</strong>…”</p></div>
-<p>Somebody at the back, sensing a weakness, throws an eraser at the
-teacher’s head while she is turned away. Without looking, she catches it
-between two fingers, keeps walking, and drops it into the bin.</p>
-<div class="line"><p class="speaker">TEACHER <span class="dir">[Still not turning around, completely
-deadpan]</span></p><p class="speech">“Nice throw. Wrong target. Detention for a month. Also, your
-shoelace is untied.”</p></div>
-<p>The kid at the back looks down. His shoelace is untied. He did not
-know that. Nobody knows how she knew that.</p>
-<div class="line"><p class="speaker">TEACHER <span class="dir">[Drops into her chair and puts her
-feet up on the desk]</span></p><p class="speech">“Alright, dumbasses. Time to gain some useless knowledge that you’ll
-probably never use in your entire godforsaken future…”</p></div>
-<div class="line"><p class="speaker">TEACHER <span class="dir">[Everyone looks at her with
-shock]</span></p><p class="speech">“Oh, don’t you lil’ bastards pretend like you aren’t aware that this
-world of ours…is just pure dog shit…”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“Oh right, let me introduce you to our sensei. That hot-head of a
-smoking woman there is known as <strong>Hashi-san</strong>,
-<em>[whispers]</em> but her name is actually <strong>Kurosaki
-Hashirama</strong>. Don’t tell anyone I said that, though.”</p></div>
-<div class="line" data-char="hashi"><p class="speaker">HASHI-SAN <span class="dir">[Without looking up]</span></p><p class="speech">“<strong>Tomura</strong>. I can hear you.”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Sweating harder]</span></p><p class="speech">“…Yes, sensei.”</p></div>
-<div class="line" data-char="hashi"><p class="speaker">HASHI-SAN <span class="dir">[Deadpan]</span></p><p class="speech">“Also, my full name is on the door. In letters this big. Your
-whisper was pointless.”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[To the reader]</span></p><p class="speech">“<em>(She’s right. I didn’t think about that. I never think about
-anything. It’s part of my charm.)</em>”</p></div>
-<div class="line" data-char="hashi"><p class="speaker">HASHI-SAN</p><p class="speech">“But today, we’re gonna do something different. Y’all are gonna
-stand up and let the rest of the class know what you wanna do when you
-grow up.”</p></div>
-        </article>
-        <p class="ln-folio"><span>Tomura Chronicles · Chapter 01</span><span>9</span></p>
-      </section>
-      <section class="ln-page" aria-label="Page 10">
-        <article class="novel">
-<p>The class is in shock at her words, not knowing a logical way of
-reacting… In this city, “the future” is not something people talk about.
-It is like a rumour, or a unicorn, or a vending machine that gives you
-your change back.</p>
-<div class="line" data-char="hashi"><p class="speaker">HASHI-SAN</p><p class="speech">“No response, huh…fine then. I’ll just pick at random…starting with
-you.” <em>[Points at a random student]</em></p></div>
-<div class="line"><p class="speaker">CLASSMATE 6</p><p class="speech">“O-oh, ummm…I wanna grow up and be rich and successful.”</p></div>
-<div class="line" data-char="hashi"><p class="speaker">HASHI-SAN</p><p class="speech">“Be more specific. Of course everyone wants money, who the fuck
-doesn’t?!”</p></div>
-<div class="line"><p class="speaker">CLASSMATE 6</p><p class="speech">“Uhhhh, I-I wanna be a…”</p></div>
-<div class="line" data-char="hashi"><p class="speaker">HASHI-SAN</p><p class="speech">“Fine, whatever…just sit down then. Anyone else…?”</p></div>
-<div class="line"><p class="speaker">CLASSMATE 4 <span class="dir">[Raises hand lazily]</span></p><p class="speech">“I wanna be a professional sleeper.”</p></div>
-<div class="line" data-char="hashi"><p class="speaker">HASHI-SAN <span class="dir">[Blows out smoke, completely
-straight-faced]</span></p><p class="speech">“Congratulations. Looking at your test scores, you’re already a
-professional. Sit.”</p></div>
-<div class="line"><p class="speaker">CLASSMATE 1</p><p class="speech">“Tch, if none of you cowards will say anything, then I’ll do it…”
-<em>[Stomps on desk]</em> “I wanna be a mob boss.”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“<em>(why does he sound like <strong>Bakugo</strong> while saying
-that?)</em>”</p></div>
-<div class="line" data-char="hashi"><p class="speaker">HASHI-SAN</p><p class="speech">“Bold dreams, kid, but tell me…” <em>[Approaches him with a serious
-tone]</em> “Do you have what it takes?”</p></div>
-<div class="line"><p class="speaker">CLASSMATE 1</p><p class="speech">“O-of course I do. Why else would I say it with utmost
-confidence?”</p></div>
-<div class="line" data-char="hashi"><p class="speaker">HASHI-SAN</p><p class="speech">“I gotta admit, you got guts…balls even. But your scrawny little ass
-wouldn’t last a second in that business, I can tell you that.”</p></div>
-<div class="line"><p class="speaker">CLASSMATE 1 <span class="dir">[Slightly nervous]</span></p><p class="speech">“T-tch, don’t underestimate me now, Babaa.”</p></div>
-<p>The temperature in the room drops by about ten degrees. Somebody at
-the back quietly starts praying. <strong>Rin</strong>, for once in his
-life, says nothing, mostly because he is busy trying to become part of
-his chair.</p>
-<div class="line" data-char="hashi"><p class="speaker">HASHI-SAN <span class="dir">[Smirks, reaching into her
-coat]</span></p><p class="speech">“Fine, good luck with that then. But here’s a quick tip…”</p></div>
-<div class="line"><p class="speaker">CLASSMATE 1</p><p class="speech">“Wha-”</p></div>
-<p class="sfx">BANG!!!</p>
-<p>In an instant, the boy is hit in the leg with no time to react to
-it…</p>
-<div class="line"><p class="speaker">CLASSMATE 1</p><p class="speech">“AAAAAAAAAAAAAAHHHHHHHH!!!”</p></div>
-<div class="line"><p class="speaker">CLASSMATE 5 <span class="dir">[Horrified]</span></p><p class="speech">“Oh my god! She shot him!!”</p></div>
-<p>The boy collapses, clutching his leg and screaming like a dying goat.
-Then he looks down. Stuck to his trouser leg is a bright orange rubber
-dart with a little suction cup on the end.</p>
-<p>The “gun” in <strong>Hashi-san</strong>’s hand is plastic. It has a
-cartoon sticker on the side.</p>
-<div class="line" data-char="hashi"><p class="speaker">HASHI-SAN <span class="dir">[Deadpan, blowing on the
-barrel]</span></p><p class="speech">“Oh chill out. I didn’t hit any vital arteries.” <em>[Walks up to
-the boy]</em> “Note to self…in your dream job, that would have been a
-real one. This is the average day for a mob boss…still think you’ve got
-what it takes…?”</p></div>
-<div class="line"><p class="speaker">CLASSMATE 1 <span class="dir">[Staring at the dart in
-shock]</span></p><p class="speech">“…”</p></div>
-<p>His eyes roll back, and he faints.</p>
-<p>For a moment there is total silence. And then
-<strong>Hashi-san</strong> throws her head back and laughs, a huge,
-loud, completely shameless laugh that rattles the windows.</p>
-<div class="line" data-char="hashi"><p class="speaker">HASHI-SAN <span class="dir">[Still laughing]</span></p><p class="speech">“HAHAHAHA! He fainted! From a toy! Somebody write that down!”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Already writing]</span></p><p class="speech">“Already on it, sensei.”</p></div>
-<div class="line" data-char="hashi"><p class="speaker">HASHI-SAN <span class="dir">[Wiping a tear from her
-eye]</span></p><p class="speech">“That’s what I thought.”</p></div>
-        </article>
-        <p class="ln-folio"><span>Tomura Chronicles · Chapter 01</span><span>10</span></p>
-      </section>
-      <section class="ln-page" aria-label="Page 11">
-        <article class="novel">
-<hr class="scene">
-<p class="location">After he was sent to the clinic, because hospitals are too
-unaffordable for the school’s budget</p>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Not even looking up from her
-notebook]</span></p><p class="speech">“Well, he deserved it-”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“NEDI-CHAN!”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA</p><p class="speech">“What…? You know it’s true. Also, it was a suction cup. He’ll live.
-Probability of permanent damage: zero. Probability of permanent
-embarrassment: one hundred.”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Concerned]</span></p><p class="speech">“Yeah, but still… <em>(Being scared like that is awful. Nobody
-deserves that. Not even him.)</em>”</p></div>
-<div class="line" data-char="hashi"><p class="speaker">HASHI-SAN <span class="dir">[Tosses the toy gun into her
-drawer]</span></p><p class="speech">“Alright, moving on…anyone else…?”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Raises her hand, then stands
-up]</span></p><p class="speech">“I’ll go.”</p></div>
-<p>The whole class turns to look at her. <strong>Eira</strong> tucks her
-pencil behind her ear, holds her notebook to her chest like a shield,
-and takes a deep breath.</p>
-<div class="line" data-char="eira"><p class="speaker">EIRA</p><p class="speech">“I’m gonna be the greatest inventor this world has ever seen. I’ll
-build machines that can fix everything that’s broken in this dump of a
-city…the streetlights, the water, the vending machines that eat
-everyone’s coins…all of it.”</p></div>
-<div class="line"><p class="speaker">CLASSMATE 3 <span class="dir">[Snickering]</span></p><p class="speech">“Like that pile of junk that got stomped this morning?”</p></div>
-<div class="line"><p class="speaker">CLASSMATE 2</p><p class="speech">“Hey otaku, does the next one come with a self-destruct
-button?”</p></div>
-<p>A few people laugh. <strong>Eira</strong>’s ears go bright red, but
-she doesn’t sit down.</p>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Clenching her fists]</span></p><p class="speech">“Laugh all you want. I already calculated it. The odds of me pulling
-this off are about one in four million. That ‘pile of junk’ was the
-<strong>Kuro</strong>-Tron Mark Zero. There’s gonna be a Mark One, and a
-Mark Two, and a Mark One Hundred if that’s what it takes.”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Whispering]</span></p><p class="speech">“<em>(One in four million? That’s the most hopeful pessimist I’ve
-ever met.)</em>”</p></div>
-<p>Without even looking at him, <strong>Eira</strong> kicks him under
-the desk.</p>
-<div class="line" data-char="hashi"><p class="speaker">HASHI-SAN <span class="dir">[Raises an eyebrow and blows out a
-cloud of smoke]</span></p><p class="speech">“<strong>Kuro</strong>, huh… An inventor in a city where nothing
-works. Either you’re a genius or an idiot.”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Pushes a stray strand of silver hair out
-of her face]</span></p><p class="speech">“Genius, sensei.”</p></div>
-<div class="line" data-char="hashi"><p class="speaker">HASHI-SAN <span class="dir">[Smirks]</span></p><p class="speech">“We’ll see. Sit down.”</p></div>
-        </article>
-        <p class="ln-folio"><span>Tomura Chronicles · Chapter 01</span><span>11</span></p>
-      </section>
-      <section class="ln-page" aria-label="Page 12">
-        <article class="novel">
-<p><strong>Eira</strong> sits back down, trying very hard to look cool
-about it. Under the desk, her hands are still shaking.
-<strong>Rin</strong> notices, and flashes her a quiet peace sign. She
-pretends not to see it. She writes something in her notebook anyway.</p>
-<div class="line" data-char="hashi"><p class="speaker">HASHI-SAN <span class="dir">[Looks around the room]</span></p><p class="speech">“Oh, you there…<strong>Tomura</strong>, is it?”</p></div>
-<p><strong>Rin</strong> stands up. His legs are shaking a little
-<em>(okay, a lot)</em>, but he plants his feet anyway.</p>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Stands up]</span></p><p class="speech">“Yeah, sensei…so what I want to be is… A SUPERHERO!!!”</p></div>
-<p>The entire class remains silent for the next 15 seconds, and
-then…</p>
-<div class="line"><p class="speaker">ENTIRE CLASS</p><p class="speech">“Pfft…HAHAHAHAHAHAHA…!!!”</p></div>
-<div class="line"><p class="speaker">CLASSMATE 2 <span class="dir">[Laughing hysterically]</span></p><p class="speech">“What the hell?!”</p></div>
-<div class="line"><p class="speaker">CLASSMATE 3 <span class="dir">[Wheezing]</span></p><p class="speech">“That is the most dumbest shit I’ve heard in my life…”</p></div>
-<div class="line"><p class="speaker">CLASSMATE 4</p><p class="speech">“Yeah, he really should be a comedian, you know, to keep us
-entertained.”</p></div>
-<div class="line"><p class="speaker">CLASSMATE 5</p><p class="speech">“Yeah, the class clown.”</p></div>
-<p>Even the guy who wants to be a professional sleeper wakes up just to
-laugh. <strong>Eira</strong> doesn’t laugh. She just grips the edge of
-the desk.</p>
-<div class="line" data-char="hashi"><p class="speaker">HASHI-SAN <span class="dir">[Deadpan]</span></p><p class="speech">“Ummm, <strong>Tomura</strong>…I’ve heard some shitty dreams, but
-this… Why exactly do you want to be that, though? I’m genuinely
-curious.”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“Well…I wake up every day and see this world we’re living in.
-Everything’s broken. The streetlights, the people, that poster that just
-says ‘OP’…and I don’t know what this feeling is, but it doesn’t make me
-wanna give up. It makes me wanna fix it. All of it. Help people…and
-yeah, I know most people out there are just assholes, but I still wanna
-help them anyway. Somebody has to. So it might as well be me.”</p></div>
-<p>The laughter dies down, one person at a time, until the room is quiet
-again. Not the scared kind of quiet from before. A different kind.</p>
-        </article>
-        <p class="ln-folio"><span>Tomura Chronicles · Chapter 01</span><span>12</span></p>
-      </section>
-      <section class="ln-page" aria-label="Page 13">
-        <article class="novel">
-<p>As <strong>Rin</strong> gives his speech, <strong>Hashi-san</strong>
-is actually astonished at the young lad’s courage to want to be a person
-who helps others. She watches him with her crimson eyes narrowed, the
-way she watched the eraser, the way she watches everything: reading him,
-measuring him. For a second, something like surprise flickers across her
-face. <em>(A hero, if you may say.)</em></p>
-<div class="line" data-char="hashi"><p class="speaker">HASHI-SAN</p><p class="speech">“<em>(Damn. This kid is actually serious.)</em> Well, even if that
-were possible, how exactly do you intend to fight ‘crime’…huh?”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“Uhhhh-”</p></div>
-<div class="line" data-char="hashi"><p class="speaker">HASHI-SAN</p><p class="speech">“Last time I checked, you’re weak as hell. You tripped over your own
-bag this morning. I watched it happen. Twice.”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA</p><p class="speech">“Hey-” <em>[About to stand up]</em></p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Stops her]</span></p><p class="speech">“No, it’s okay…” <em>[Faces the teacher]</em> “To answer your
-question, simple…I’ll just get stronger then.” <em>[Smirks]</em></p></div>
-<div class="line" data-char="hashi"><p class="speaker">HASHI-SAN <span class="dir">[Getting excited]</span></p><p class="speech">“Really, is that so…?”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Confidently]</span></p><p class="speech">“Of course. And unlike that last idiot, I actually mean it…I will
-get stronger. And when I do, I’m gonna fix this whole stupid world,
-starting with that poster.”</p></div>
-<p>For a moment, nobody breathes.</p>
-<p>Then <strong>Hashi-san</strong> throws her head back and laughs, even
-louder than before, so loud the kid at the back drops his pencil. But it
-isn’t the mean kind of laugh. It is the kind of laugh you laugh when
-something has surprised you for the first time in a very long time.</p>
-<div class="line" data-char="hashi"><p class="speaker">HASHI-SAN <span class="dir">[Grinning, cigarette between her
-teeth]</span></p><p class="speech">“HAHAHA! A superhero! In THIS city! You’re either a genius or an
-idiot too, <strong>Tomura</strong>!” <em>[Points at him]</em> “I like
-you. Don’t die before I find out which.”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Flashing a peace sign]</span></p><p class="speech">“No promises, sensei!”</p></div>
-<div class="line" data-char="hashi"><p class="speaker">HASHI-SAN <span class="dir">[Dazzled]</span></p><p class="speech">“This kid…” <em>[Smirks]</em></p></div>
-<p>As the school day continued, the students did some educational shit?
-<em>(I dunno, I’m too lazy to come up with other activities)</em></p>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[To the reader]</span></p><p class="speech">“The narrator’s lying. We did math. It was horrible.
-<strong>Nedi-chan</strong> finished the whole worksheet in four minutes
-and then spent the rest of the lesson calculating my odds of passing.
-She says eleven percent. I say that’s eleven more than zero.”</p></div>
-        </article>
-        <p class="ln-folio"><span>Tomura Chronicles · Chapter 01</span><span>13</span></p>
-      </section>
-      <section class="ln-page" aria-label="Page 14">
-        <article class="novel">
-<hr class="scene">
-<p class="location">Later that same day at the school gate</p>
-<p>The sun is going down, painting the grey city slightly less grey. It
-is the closest this place ever gets to pretty.</p>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Not looking at him]</span></p><p class="speech">“Hey, <strong>Tomura</strong>… What you said in class today.
-Statistically, it was stupid.”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN</p><p class="speech">“Wow. Thanks.”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Even quieter]</span></p><p class="speech">“…But I hope you prove me wrong.”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Surprised]</span></p><p class="speech">“…Huh? <strong>Nedi-chan</strong>, are you being nice to me? Did you
-hit YOUR head?”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Kicks his shin]</span></p><p class="speech">“Forget it, baka! And don’t you dare get another bump before
-tomorrow. I need you intact for testing!”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Waving at <strong>Eira</strong>]</span></p><p class="speech">“So bye <strong>Nedi-chan</strong>, see ya tomorrow now…!”</p></div>
-<div class="line" data-char="eira"><p class="speaker">EIRA <span class="dir">[Waving back]</span></p><p class="speech">“Right back at ya…!”</p></div>
-<p>So the duo part ways in the opposite direction <em>(pretty
-inconvenient, isn’t it?)</em>…</p>
-<p><strong>Rin</strong> walks alone for a while, hands stuffed in his
-pockets, replaying the whole day in his head: the ice pack, the mech,
-the stomping, the suction-cup dart, the laughter…and that huge,
-ridiculous laugh from <strong>Hashi-san</strong>.</p>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Contemplating]</span></p><p class="speech">“Well, today was certainly…interesting…” <em>(Just wait and see. I
-will get stronger somehow…no matter what it takes.)</em> <em>[Shouting
-at the sky]</em> “And if the universe has a problem with that…then it
-can just FUCK OFF!!!”</p></div>
-<p>His voice echoes down the empty street. It feels good. For about two
-seconds.</p>
-<p>For some reason, a group of drunk dudes were wasted and nearby and
-only heard the part where he yelled fuck off, and that made them really
-pissed <em>(of fucking course…)</em></p>
-<div class="line"><p class="speaker">DRUNK DUDE 1 <span class="dir">[Walks towards
-<strong>Rin</strong>]</span></p><p class="speech">“Hey, you gaki...!” <em>[Angrily]</em></p></div>
-<div class="line"><p class="speaker">DRUNK DUDE 2 <span class="dir">[Swaying]</span></p><p class="speech">“Yeah! Who you tellin’ to f-…to f-…what was the word again?”</p></div>
-<div class="line"><p class="speaker">DRUNK DUDE 1</p><p class="speech">“Shut up, I’m handling this!”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Turns around, completely calm]</span></p><p class="speech">“Oh. Hi. Before you do anything, I just want to say, for the record,
-I was talking to the universe, not you. Although, now that I look at
-you, you two are probably a big part of the universe’s problem-”</p></div>
-<div class="line"><p class="speaker">DRUNK DUDE 1</p><p class="speech">“WHAT did you just say?!”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[To the reader]</span></p><p class="speech">“<em>(Ah. That’s the no-filter thing again. That one’s on
-me.)</em>”</p></div>
-<div class="line" data-char="rin"><p class="speaker">RIN <span class="dir">[Turns back around]</span></p><p class="speech">“Huh-”</p></div>
-<p class="sfx">POW!!!</p>
-        </article>
-        <p class="ln-folio"><span>Tomura Chronicles · Chapter 01</span><span>14</span></p>
-      </section>
-      <section class="ln-page" aria-label="Page 15">
-        <article class="novel">
-<hr class="scene">
-<p class="tbc">To be continued in the next chapter</p>
-<h2 class="omake">Omake: Meanwhile, at home</h2>
-<p>Back at the crooked little house, <strong>Kigiraya</strong> sits at
-the table with a birthday calendar, a pencil, a very serious expression,
-and his glasses on top of his head <em>(he has been looking for them for
-twenty minutes)</em>.</p>
-<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Counting on his fingers
-again]</span></p><p class="speech">“6…7…8… Hmm. 9? No, that can’t be right. <strong>Rin-chan</strong>
-was only this tall yesterday.” <em>[Holds his hand at knee
-height]</em></p></div>
-<p>He thinks about it for a long, wise moment. Then he writes “6
-<em>(ish)</em>” on the calendar, nods to himself, and turns the page to
-next month, where he carefully circles a date and writes: PARENT-TEACHER
-MEETING. WEAR NICE CARDIGAN.</p>
-<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Wiggling his eyebrows at the
-calendar]</span></p><p class="speech">“A scary woman who smokes and yells… <strong>Rin-chan</strong> has
-no idea how lucky his old man is.”</p></div>
-<p>Then the clock on the wall ticks past seven. <strong>Rin</strong>
-should have been home by now.</p>
-<p>The old man’s smile fades. He takes the glasses off his head, folds
-them, and sets them down very gently on the table. For just a moment,
-his eyes look much older, and much sharper, than a forgetful old man’s
-eyes should look.</p>
-<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Quietly, to no one]</span></p><p class="speech">“The young bamboo grows quickly…but even bamboo needs someone to
-keep the storm off it.”</p></div>
-<div class="line" data-char="kigiraya"><p class="speaker">KIGIRAYA <span class="dir">[Standing up and reaching for his
-coat]</span></p><p class="speech">“…Now, why do I feel like something is about to go wrong?”</p></div>
-        </article>
-        <p class="ln-folio"><span>Tomura Chronicles · Chapter 01</span><span>15</span></p>
-      </section>
       <section class="ln-page ln-page--gloss" aria-label="Japanese lesson" id="glossary">
         <div class="novel"><section class="glossary"><h2>Japanese lesson</h2><dl>
-<dt>O-ba-san (おばさん) / O-ji-san (おじさん)</dt><dd>Used
-for "aunt" or "uncle," but commonly used to address any middle-aged or
-older adult who is not a direct guardian but is a family acquaintance or
-neighbor.</dd>
-<dt>Oyagawari (親代わり)</dt><dd>Refers to a person who
-acts as a foster parent or stands in as a parental figure (e.g., an
-older sibling, relative, or foster parent).</dd>
-<dt>Ijimekko (いじめっ子)</dt><dd>The most common
-translation for "a bully" (the person) in Japanese. It is used to
-describe someone, usually a child, who habitually hurts or frightens
-others.</dd>
-<dt>The Standard: Name + -kun (くん)</dt>
-<dd>This is the default, polite way for an
-adult to address a young boy or teenage male.</dd>
-<dt>Formal/Stranger: Surname + -san (さん)</dt>
-<dd>If you are an adult and you have just met
-the boy and do not know him well, it is safer and more respectful to use
-his family name + -san.</dd>
-<dt>Affectionate/Small Child: Name + -chan
-(ちゃん)</dt>
-<dd>For young boys (usually toddlers up to
-early elementary school), you can use <em>-chan</em> to express
-endearment.</dd>
-<dt>High Respect/Formal: Last Name + -sama
-(様/さま)</dt>
-<dd>High-ranking superiors, clients, or
-customers.</dd>
-<dt>Name + -sensei (先生)</dt>
-<dd>Used for teachers, doctors and other
-experts. Students call their teacher by surname + -sensei, or just
-"sensei".</dd>
-<dt>Gaki (ガキ)</dt>
-<dd>A rude word for a child, like "brat" or
-"punk".</dd>
-<dt>Babaa (ババア)</dt>
-<dd>A very rude word for an older woman, like
-"old hag".</dd>
-<dt>Omake (おまけ)</dt>
-<dd>Means "bonus" or "extra". In manga and
-light novels, it is a short bonus scene at the end of a
-chapter.</dd>
+<dt>O-ji-san (おじさん)</dt><dd>“Uncle”; any older man who isn’t a direct parent.</dd>
+<dt>Oyagawari (親代わり)</dt><dd>Someone who stands in as a parent.</dd>
+<dt>Zako (雑魚)</dt><dd>“Small fry” or “loser”; the source of Rin’s nickname “Zack.”</dd>
+<dt>Baka (馬鹿)</dt><dd>“Idiot” or “dummy”; one of Eira’s favourite words for Rin.</dd>
+<dt>Ijimekko (いじめっ子)</dt><dd>A bully.</dd>
+<dt>Otaku (オタク)</dt><dd>An obsessive fan or nerd; the bully’s insult for Eira.</dd>
+<dt>Nedi-chan</dt><dd>Rin’s nickname for Eira, from “nerdy” + the affectionate -chan.</dd>
+<dt>-kun / -chan / -san</dt><dd>Casual for boys (“Rin-kun”, what Rin wants to be called) / affectionate for small kids (like “Rin-chan”, which Rin hates) / polite.</dd>
 </dl></section></div>
-        <p class="ln-folio"><span>Tomura Chronicles · Chapter 01</span><span>16</span></p>
-      </section>
-      <section class="ln-page ln-page--cover ln-page--back" aria-label="Back cover">
-        <div class="ln-cover ln-back">
-          <p class="ln-top"><span>The MetaVerse Sagas</span><span lang="ja">メタバース・サーガ</span></p>
-          <div class="ln-mid">
-            <p class="ln-quote">“Somebody has to.<br>So it might as well be me.”</p>
-            <p class="ln-blurb">In a grey city where the streetlights are broken, the vending machines eat your coins and the only poster in the alley says <span class="ln-nope">NOPE</span>, a nine-year-old orphan has decided to become the world’s first superhero. Nobody believes him. That has never stopped him before.</p>
-          </div>
-          <div class="ln-bottom">
-            <p class="ln-vol"><span class="ln-no">Next</span><span class="ln-name">Chapter 02 · Never stay down</span></p>
-            <p class="ln-imprint"><span>Project SAKKA</span><span class="ln-seal" lang="ja" aria-hidden="true">作家</span><span>Pride Mukome</span></p>
-          </div>
-          <span class="ln-ja-side" lang="ja" aria-hidden="true">トムラ・クロニクル　第一巻</span>
-        </div>
+        <p class="ln-folio"><span>Tomura Chronicles · Chapter 01</span><span>8</span></p>
       </section>
       </div>
-      <div class="ln-book" id="ln-book" hidden></div>
-      <div class="ln-nav wrap" id="ln-nav">
-        <button type="button" class="btn" id="ln-prev" aria-label="Previous page">‹ Prev</button>
-        <span class="ln-count" id="ln-count" aria-live="polite"></span>
-        <button type="button" class="btn btn-primary" id="ln-next" aria-label="Next page">Next ›</button>
-      </div>
-    </div>
-
-    <nav class="chapter-nav wrap" aria-label="Chapters">
-      <a class="btn" href="novel.html">All chapters</a>
-      <a class="btn" href="read.html?ch=1">Read this chapter as manga</a>
-      <a class="btn btn-primary" href="novel-02.html">Chapter 02 ›</a>
-    </nav>
   </main>
+  <div class="toast" id="toast" role="status" hidden></div>
   <footer class="site-footer site-footer--credits">
     <div class="wrap">
       <p>© <span data-year>2026</span> <span data-author>Pride Mukome</span> · Project SAKKA. All rights reserved. Please don’t repost these pages without permission.</p>
-      <p>Artwork made with AI image tools. <a href="about.html#how-its-made">How it’s made</a></p>
-      <p class="mv-foot"><a href="account.html">Members</a> · <a href="privacy.html">Privacy</a> · <a href="privacy.html#rules">Community rules</a></p>
+      <p>Artwork made with AI image tools.</p>
+      <p class="mv-foot"><a href="account.html">Members</a></p>
     </div>
   </footer>
+  </div>
   <script src="data/library.js"></script>
   <script src="js/chapters.js?v=26b423a3e6"></script>
   <script src="js/content.js?v=3aa29cd837"></script>
-  <script src="js/flip.js?v=849d231059"></script>
-  <script src="js/site.js?v=dc2bfcc9e2"></script>
-  <script src="js/ui.js?v=9d0eaf6b65"></script>
-  <script src="js/novel.js?v=6ca70b7fa3"></script>
+  <script src="js/flip.js?v=d166cb2a07"></script>
+  <script src="js/zoom.js?v=2af2956c70"></script>
+  <script src="js/site.js?v=26rel1"></script>
+  <script src="js/shell.js?v=26rel1"></script>
+  <script src="js/ui.js?v=26gg1"></script>
+  <script src="js/novel.js?v=27ln4"></script>
   <script src="members-config.js"></script>
   <script src="js/vendor/supabase.js?v=cf704aeb7b" defer></script>
   <script src="js/push.js?v=5e05a23157" defer></script>
-  <script src="js/members.js?v=8e0e9f905e" defer></script>
+  <script src="js/members.js?v=59095d8738" defer></script>
 </body>
 </html>

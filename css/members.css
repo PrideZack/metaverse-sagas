@@ -84,8 +84,8 @@ dialog.mv-dialog::backdrop { background: rgba(0, 0, 0, .55); }
 .mv-at > span { display: grid; place-items: center; padding: 0 .6rem; background: var(--ink); color: var(--paper); font-weight: 700; }
 .mv-msg { margin: 0; min-height: 0; color: #b00020; font-weight: 700; }
 .mv-msg:empty { display: none; }
-:root[data-theme="dark"] .mv-msg { color: #ff8a8a; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mv-msg { color: #ff8a8a; } }
+
+
 .mv-submit { width: 100%; justify-content: center; }
 .mv-fine { margin: 0; font-size: .85rem; color: var(--muted); }
 .mv-alt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }

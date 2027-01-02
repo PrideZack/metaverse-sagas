@@ -154,13 +154,10 @@
     '<form method="dialog">' +
     '<div class="set-head"><h2 id="settings-title">Settings</h2><button class="icon-btn" value="close" aria-label="Close settings">' + ICON.close + '</button></div>' +
     '<h3>Display</h3>' +
-    seg('theme', 'Theme', [['system', 'Match device'], ['light', 'Light'], ['dark', 'Dark']]) +
     (window.COLOUR_ENABLED ? seg('colour', 'Colour', [['colour', 'Colour'], ['bw', 'Black & white']]) : '') +
     '<fieldset class="set-row"><legend>Text size</legend><div class="stepper">' +
     '<button type="button" data-step="-1" aria-label="Smaller text">A−</button><output id="text-size">100%</output>' +
     '<button type="button" data-step="1" aria-label="Bigger text">A+</button></div></fieldset>' +
-    seg('motion', 'Animations', [['system', 'Match device'], ['reduce', 'Reduced'], ['full', 'Full']]) +
-    toggle('textures', 'Screentone backgrounds', 'Turn off for plainer, easier-to-read backgrounds') +
     '<h3>Manga reader</h3>' +
     seg('readerMode', 'Open chapters in', [['page', 'Page by page'], ['scroll', 'Scroll']]) +
     seg('direction', 'Page turn direction', [['ltr', 'Left to right'], ['rtl', 'Right to left']]) +
@@ -172,10 +169,9 @@
   document.body.appendChild(dlg);
 
   function syncForm() {
-    ['theme', 'colour', 'motion', 'readerMode', 'direction'].forEach(function (n) {
+    ['colour', 'readerMode', 'direction'].forEach(function (n) {
       $$('input[name="' + n + '"]', dlg).forEach(function (i) { i.checked = i.value === String(PREFS[n]); });
     });
-    $('input[name="textures"]', dlg).checked = !!PREFS.textures;
     $('input[name="saveProgress"]', dlg).checked = !!PREFS.saveProgress;
     $('#text-size', dlg).textContent = Math.round(PREFS.text * 100) + '%';
   }
@@ -341,15 +337,17 @@
   }
   window.Shelf = function (list, items) {
     if (!list) return;
-    var view = 'list';
-    try { view = localStorage.getItem('shelfView') === 'grid' ? 'grid' : 'list'; } catch (e) {}
+    var view = 'grid';   // v26: covers first (the Final Cut covers are the point); "list" only if this visitor chose it
+    try { view = localStorage.getItem('shelfView') === 'list' ? 'list' : 'grid'; } catch (e) {}
     list.innerHTML = items.map(function (c) {
       var ok = !!c.href;
       var pic = c.lnCover ? '<span class="shelf-ln">' + lnCoverHTML(c.lnCover) + '</span>'
-        : (c.cover && ok ? '<img src="' + esc(c.cover) + '" alt="" loading="lazy" decoding="async">' : '');
-      var cover = '<span class="shelf-cover' + (ok ? '' : ' shelf-empty') + '" aria-hidden="true">' + (ok ? pic : '<span>Coming soon</span>') + '</span>';
+        : (c.cover ? '<img src="' + esc(c.cover) + '" alt="" loading="lazy" decoding="async">' : '');
+      // v26 Final Cut: an item with no pages yet still shows its Final Cut cover, with a "coming soon" tag on it
+      var cover = '<span class="shelf-cover' + (ok ? '' : (pic ? ' shelf-soon' : ' shelf-empty')) + '" aria-hidden="true">' +
+        (ok ? pic : (pic ? pic + '<span class="soon-tag">Final Cut<br>coming soon</span>' : '<span>Coming soon</span>')) + '</span>';
       var inner = cover + '<span class="num">' + esc(c.num) + '</span><span class="title">' + esc(c.title) + '</span>' +
-        '<span class="meta">' + esc(ok ? c.meta : 'Coming soon') + '</span>';
+        '<span class="meta">' + esc(ok ? c.meta : 'Final Cut coming soon') + '</span>';
       return '<li>' + (ok ? '<a href="' + esc(c.href) + '">' + inner + '</a>' : '<div class="soon">' + inner + '</div>') + '</li>';
     }).join('');
     // the List / Grid switch sits in the box's heading
@@ -722,7 +720,7 @@
     }).then(function () {
       for (var n = 1; n <= list.length; n++) {
         var div = document.createElement('div');
-        div.className = 'pdf-page';
+        div.className = 'pdf-page' + (n === 1 ? ' is-cover' : '');   // v26 (30 Dec): the first page is a hard cover
         div.setAttribute('aria-label', 'Page ' + n);
         div.style.aspectRatio = '1 / ' + aspect;
         pagesEl.appendChild(div);
@@ -773,7 +771,7 @@
       document.documentElement.classList.remove('gg-reading'); document.documentElement.classList.add('gg-menu');
       Shelf($('#gogo-list'), GOGO.entries.map(function (b, i) {
         var ok = b.pages && b.pages.length;
-        return { num: i + 1, title: b.title, meta: ok ? b.pages.length + ' pages' : '', href: ok ? 'gogo.html?book=' + (i + 1) : '', cover: ok ? (b.cover || b.pages[0]) : '' };
+        return { num: i + 1, title: b.title, meta: ok ? (b.status || b.pages.length + ' pages') : '', href: ok ? 'gogo.html?book=' + (i + 1) : '', cover: b.cover || (ok ? b.pages[0] : '') };
       }));
     }
   }
@@ -928,6 +926,9 @@
   /* v23: LOCKS. Outfits, arcs and secret files can be locked until a chapter or issue is on the website
      ("unlock": {"manga": 4} / {"shenanigans": 5} / {"future": true}). Only the ADMIN account sees locked content (with a
      "See it as readers do" switch to preview what everyone else sees); every other account sees the lock. */
+  // PREVIEW_ADMIN: only the private claude.ai preview sets MEMBERS.previewAdmin (in its own members-config.js), so the
+  // owner sees every locked portrait there. The real website's members-config.js never has it: there only the admin account does.
+  var previewAdmin = function () { return !!(window.MEMBERS && window.MEMBERS.previewAdmin); };   // read late: members-config.js loads after this file
   var ADMIN = false;
   var readerView = function () { try { return sessionStorage.getItem('mvReaderView') === '1'; } catch (e) { return false; } };
   var isAdmin = function () { return ADMIN && !readerView(); };
@@ -1083,9 +1084,10 @@
       drawBar(); rerenderAll();
     });
     var hookMembers = function () {
+      if (previewAdmin() && !ADMIN) { ADMIN = true; drawBar(); rerenderAll(); }
       if (!window.MVS || !MVS.on) return;
       MVS.on(function (st) {
-        var was = ADMIN; ADMIN = !!(st && st.profile && st.profile.role === 'admin');
+        var was = ADMIN; ADMIN = previewAdmin() || !!(st && st.profile && st.profile.role === 'admin');
         if (was !== ADMIN) { drawBar(); rerenderAll(); }
       });
     };
@@ -1257,7 +1259,7 @@
         img.removeAttribute('data-bw-src');                     // let the colour switch pair the new picture
         img.hidden = !open;
         if (open) {
-          img.onerror = function () { img.hidden = true; lock.hidden = false; stage.classList.add('is-locked'); if (capText) capText.textContent = 'Admin view: this picture isn’t on the website yet.'; };
+          img.onerror = function () { img.hidden = true; lock.hidden = false; stage.classList.add('is-locked'); if (capText) capText.textContent = isAdmin() ? 'Admin view: this picture isn’t on the website yet.' : 'Picture coming soon.'; };
           img.setAttribute('src', o.src || c.action || c.pose.src);
         }
         lock.hidden = open;

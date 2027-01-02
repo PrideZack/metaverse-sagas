@@ -3,7 +3,7 @@
    old pictures saved. The first time they open this version, they pass through reset-cache.html once (which throws the
    old saved copies away) and come straight back, so nothing from the old site gets mixed in. Change BUILD whenever a new version is published. */
 (function () {
-  var BUILD = 'v22.1-2026-12-09';
+  var BUILD = 'v26-2027-01-02';   // v26 Final Cut + phone version release
   try {
     if (!/^https?:$/.test(location.protocol) || localStorage.getItem('mvsBuild') === BUILD) return;
     var returning = localStorage.length > 0;
@@ -70,7 +70,8 @@
   addEventListener('load', function () { sweep(); setTimeout(sweep, 3000); });
 })();
 (function () {
-  var defaults = { theme: 'system', colour: 'colour', text: 1, motion: 'system', textures: true, readerMode: 'page', direction: 'ltr', saveProgress: true };
+  // v26d: one theme only, the light pencil-on-paper look. There is no dark theme and no Theme setting.
+  var defaults = { colour: 'bw', text: 1, motion: 'system', textures: true, readerMode: 'page', direction: 'ltr', saveProgress: true };
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem('mvsPrefs') || '{}') || {}; } catch (e) {}
   var COLOUR_ART = [
@@ -93,17 +94,20 @@
   }
   /* COLOUR SWITCH: colour mode is switched OFF until the colour art is finished.
      To turn it on: set COLOUR_ENABLED to true (the Colour setting then reappears in Settings). */
-  var COLOUR_ENABLED = true;
+  var COLOUR_ENABLED = false;   // v26 Final Cut: the website is black-and-white pencil only
   window.COLOUR_ENABLED = COLOUR_ENABLED;
   var P = {};
   Object.keys(defaults).forEach(function (k) { P[k] = k in saved ? saved[k] : defaults[k]; });
   if (!COLOUR_ENABLED) P.colour = 'bw';
+  /* v26d: the Animations and Pencil shading settings were removed, so older saved choices no longer apply.
+     Animations follow the device (a device set to reduce motion still gets the calm version); pencil shading is always on. */
+  P.motion = 'system'; P.textures = true;
   window.PREFS = P;
   window.PREF_DEFAULTS = defaults;
 
   window.applyPrefs = function () {
     var r = document.documentElement;
-    if (P.theme === 'light' || P.theme === 'dark') r.setAttribute('data-theme', P.theme); else r.removeAttribute('data-theme');
+    r.removeAttribute('data-theme');                      // left over from older versions
     r.setAttribute('data-colour', P.colour === 'bw' ? 'bw' : 'colour');
     r.setAttribute('data-section', SECTION);
     if (RUNNER) r.setAttribute('data-runner', RUNNER); else r.removeAttribute('data-runner');
@@ -111,8 +115,6 @@
     var sysReduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     r.setAttribute('data-motion', P.motion === 'reduce' || (P.motion === 'system' && sysReduce) ? 'reduce' : 'full');
     r.setAttribute('data-textures', P.textures ? 'on' : 'off');
-    var meta = document.querySelector('meta[name="color-scheme"]');
-    if (meta) meta.content = P.theme === 'system' ? 'light dark' : P.theme;
   };
   window.savePrefs = function () {
     try { localStorage.setItem('mvsPrefs', JSON.stringify(P)); } catch (e) {}

@@ -5,7 +5,7 @@
   {
    "number": 1,
    "title": "Somebody Has To Fix It",
-   "status": "Complete · 74 pages",
+   "status": "Final Cut · pages 1–25 so far",
    "cover": "chapters/01/thumb.webp",
    "pages": [
     "chapters/01/001.webp",
@@ -33,223 +33,47 @@
     "chapters/01/023.webp",
     "chapters/01/024.webp",
     "chapters/01/025.webp",
-    "chapters/01/026.webp",
-    "chapters/01/027.webp",
-    "chapters/01/028.webp",
-    "chapters/01/029.webp",
-    "chapters/01/030.webp",
-    "chapters/01/031.webp",
-    "chapters/01/032.webp",
-    "chapters/01/033.webp",
-    "chapters/01/034.webp",
-    "chapters/01/035.webp",
-    "chapters/01/036.webp",
-    "chapters/01/037.webp",
-    "chapters/01/038.webp",
-    "chapters/01/039.webp",
-    "chapters/01/040.webp",
-    "chapters/01/041.webp",
-    "chapters/01/042.webp",
-    "chapters/01/043.webp",
-    "chapters/01/044.webp",
-    "chapters/01/045.webp",
-    "chapters/01/046.webp",
-    "chapters/01/047.webp",
-    "chapters/01/048.webp",
-    "chapters/01/049.webp",
-    "chapters/01/050.webp",
-    "chapters/01/051.webp",
-    "chapters/01/052.webp",
-    "chapters/01/053.webp",
-    "chapters/01/054.webp",
-    "chapters/01/055.webp",
-    "chapters/01/056.webp",
-    "chapters/01/057.webp",
-    "chapters/01/058.webp",
-    "chapters/01/059.webp",
-    "chapters/01/060.webp",
-    "chapters/01/061.webp",
-    "chapters/01/062.webp",
-    "chapters/01/063.webp",
-    "chapters/01/064.webp",
-    "chapters/01/065.webp",
-    "chapters/01/066.webp",
-    "chapters/01/067.webp",
-    "chapters/01/068.webp",
-    "chapters/01/069.webp",
-    "chapters/01/070.webp",
-    "chapters/01/071.webp",
-    "chapters/01/072.webp",
-    "chapters/01/073.webp",
-    "chapters/01/074.webp",
-    "chapters/01/075.webp",
-    "chapters/01/076.webp"
+    "chapters/01/026.webp"
    ]
   },
   {
    "number": 2,
    "title": "Never Stay Down",
-   "status": "Complete · 60 pages",
+   "status": "Final Cut coming soon",
    "cover": "chapters/02/thumb.webp",
-   "pages": [
-    "chapters/02/001.webp",
-    "chapters/02/002.webp",
-    "chapters/02/003.webp",
-    "chapters/02/004.webp",
-    "chapters/02/005.webp",
-    "chapters/02/006.webp",
-    "chapters/02/007.webp",
-    "chapters/02/008.webp",
-    "chapters/02/009.webp",
-    "chapters/02/010.webp",
-    "chapters/02/011.webp",
-    "chapters/02/012.webp",
-    "chapters/02/013.webp",
-    "chapters/02/014.webp",
-    "chapters/02/015.webp",
-    "chapters/02/016.webp",
-    "chapters/02/017.webp",
-    "chapters/02/018.webp",
-    "chapters/02/019.webp",
-    "chapters/02/020.webp",
-    "chapters/02/021.webp",
-    "chapters/02/022.webp",
-    "chapters/02/023.webp",
-    "chapters/02/024.webp",
-    "chapters/02/025.webp",
-    "chapters/02/026.webp",
-    "chapters/02/027.webp",
-    "chapters/02/028.webp",
-    "chapters/02/029.webp",
-    "chapters/02/030.webp",
-    "chapters/02/031.webp",
-    "chapters/02/032.webp",
-    "chapters/02/033.webp",
-    "chapters/02/034.webp",
-    "chapters/02/035.webp",
-    "chapters/02/036.webp",
-    "chapters/02/037.webp",
-    "chapters/02/038.webp",
-    "chapters/02/039.webp",
-    "chapters/02/040.webp",
-    "chapters/02/041.webp",
-    "chapters/02/042.webp",
-    "chapters/02/043.webp",
-    "chapters/02/044.webp",
-    "chapters/02/045.webp",
-    "chapters/02/046.webp",
-    "chapters/02/047.webp",
-    "chapters/02/048.webp",
-    "chapters/02/049.webp",
-    "chapters/02/050.webp",
-    "chapters/02/051.webp",
-    "chapters/02/052.webp",
-    "chapters/02/053.webp",
-    "chapters/02/054.webp",
-    "chapters/02/055.webp",
-    "chapters/02/056.webp",
-    "chapters/02/057.webp",
-    "chapters/02/058.webp",
-    "chapters/02/059.webp",
-    "chapters/02/060.webp",
-    "chapters/02/061.webp",
-    "chapters/02/062.webp"
-   ]
+   "pages": []
   },
   {
    "cover": "chapters/03/thumb.webp",
-   "pages": [
-    "chapters/03/001.webp",
-    "chapters/03/002.webp",
-    "chapters/03/003.webp",
-    "chapters/03/004.webp",
-    "chapters/03/005.webp",
-    "chapters/03/006.webp",
-    "chapters/03/007.webp",
-    "chapters/03/008.webp",
-    "chapters/03/009.webp",
-    "chapters/03/010.webp",
-    "chapters/03/011.webp",
-    "chapters/03/012.webp",
-    "chapters/03/013.webp",
-    "chapters/03/014.webp",
-    "chapters/03/015.webp",
-    "chapters/03/016.webp",
-    "chapters/03/017.webp",
-    "chapters/03/018.webp",
-    "chapters/03/019.webp",
-    "chapters/03/020.webp",
-    "chapters/03/021.webp",
-    "chapters/03/022.webp",
-    "chapters/03/023.webp",
-    "chapters/03/024.webp",
-    "chapters/03/025.webp",
-    "chapters/03/026.webp",
-    "chapters/03/027.webp",
-    "chapters/03/028.webp",
-    "chapters/03/029.webp",
-    "chapters/03/030.webp",
-    "chapters/03/031.webp",
-    "chapters/03/032.webp",
-    "chapters/03/033.webp",
-    "chapters/03/034.webp",
-    "chapters/03/035.webp",
-    "chapters/03/036.webp",
-    "chapters/03/037.webp",
-    "chapters/03/038.webp",
-    "chapters/03/039.webp",
-    "chapters/03/040.webp",
-    "chapters/03/041.webp",
-    "chapters/03/042.webp",
-    "chapters/03/043.webp",
-    "chapters/03/044.webp",
-    "chapters/03/045.webp",
-    "chapters/03/046.webp",
-    "chapters/03/047.webp",
-    "chapters/03/048.webp",
-    "chapters/03/049.webp",
-    "chapters/03/050.webp",
-    "chapters/03/051.webp",
-    "chapters/03/052.webp",
-    "chapters/03/053.webp",
-    "chapters/03/054.webp",
-    "chapters/03/055.webp",
-    "chapters/03/056.webp",
-    "chapters/03/057.webp",
-    "chapters/03/058.webp",
-    "chapters/03/059.webp",
-    "chapters/03/060.webp",
-    "chapters/03/061.webp",
-    "chapters/03/062.webp",
-    "chapters/03/063.webp"
-   ],
+   "pages": [],
    "title": "Rin's Training Arc Part I",
    "number": 3,
-   "status": "Complete · 62 pages"
+   "status": "Final Cut coming soon"
   }
  ],
  "NOVEL": [
   {
    "number": 1,
-   "title": "Somebody has to",
+   "title": "Somebody Has To Fix It",
    "file": "novel-01.html",
-   "words": 5317,
+   "words": 5849,
    "volume": "Volume 1",
-   "volumeName": "Prologue of Power"
+   "volumeName": "Prologue of Power",
+   "part": "first half"
   },
   {
    "number": 2,
-   "title": "Never stay down",
-   "file": "novel-02.html",
-   "words": 3614,
+   "title": "Never Stay Down",
+   "file": "",
+   "words": 0,
    "volume": "Volume 1",
    "volumeName": "Prologue of Power"
   },
   {
    "number": 3,
-   "title": "Rin’s Training Arc Part I",
-   "file": "novel-03.html",
-   "words": 3529,
+   "title": "Rin's Training Arc Part I",
+   "file": "",
+   "words": 0,
    "volume": "Volume 1",
    "volumeName": "Prologue of Power"
   }
@@ -258,7 +82,7 @@
   {
    "number": 1,
    "title": "How Old Is Rin?",
-   "status": "",
+   "status": "Final Cut · 6 pages",
    "pages": [
     "shenanigans/001/001.webp",
     "shenanigans/001/002.webp",
@@ -266,12 +90,13 @@
     "shenanigans/001/004.webp",
     "shenanigans/001/005.webp",
     "shenanigans/001/006.webp"
-   ]
+   ],
+   "cover": "shenanigans/001/thumb.webp"
   },
   {
    "number": 2,
    "title": "Rin vs. Maths",
-   "status": "",
+   "status": "Final Cut · 6 pages",
    "pages": [
     "shenanigans/002/001.webp",
     "shenanigans/002/002.webp",
@@ -279,12 +104,13 @@
     "shenanigans/002/004.webp",
     "shenanigans/002/005.webp",
     "shenanigans/002/006.webp"
-   ]
+   ],
+   "cover": "shenanigans/002/thumb.webp"
   },
   {
    "number": 3,
    "title": "Rin’s Future",
-   "status": "",
+   "status": "Final Cut · 6 pages",
    "pages": [
     "shenanigans/003/001.webp",
     "shenanigans/003/002.webp",
@@ -292,46 +118,29 @@
     "shenanigans/003/004.webp",
     "shenanigans/003/005.webp",
     "shenanigans/003/006.webp"
-   ]
+   ],
+   "cover": "shenanigans/003/thumb.webp"
   },
   {
    "number": 4,
    "title": "Rin vs. Soap",
-   "status": "",
-   "pages": [
-    "shenanigans/004/001.webp",
-    "shenanigans/004/002.webp",
-    "shenanigans/004/003.webp",
-    "shenanigans/004/004.webp",
-    "shenanigans/004/005.webp",
-    "shenanigans/004/006.webp"
-   ]
+   "status": "Final Cut coming soon",
+   "pages": [],
+   "cover": "shenanigans/004/thumb.webp"
   },
   {
    "number": 5,
    "title": "The Layers Of Rin",
-   "status": "",
-   "pages": [
-    "shenanigans/005/001.webp",
-    "shenanigans/005/002.webp",
-    "shenanigans/005/003.webp",
-    "shenanigans/005/004.webp",
-    "shenanigans/005/005.webp",
-    "shenanigans/005/006.webp"
-   ]
+   "status": "Final Cut coming soon",
+   "pages": [],
+   "cover": "shenanigans/005/thumb.webp"
   },
   {
    "number": 6,
    "title": "There Are 2 Rins?",
-   "status": "",
-   "pages": [
-    "shenanigans/006/001.webp",
-    "shenanigans/006/002.webp",
-    "shenanigans/006/003.webp",
-    "shenanigans/006/004.webp",
-    "shenanigans/006/005.webp",
-    "shenanigans/006/006.webp"
-   ]
+   "status": "Final Cut coming soon",
+   "pages": [],
+   "cover": "shenanigans/006/thumb.webp"
   }
  ],
  "GOGO": {
@@ -353,27 +162,15 @@
      "gogo/power-system/011.webp",
      "gogo/power-system/012.webp",
      "gogo/power-system/013.webp"
-    ]
+    ],
+    "cover": "gogo/power-system/thumb.webp",
+    "status": "Final Cut · 13 pages"
    },
    {
     "title": "GO! GO! 2 - Origins",
     "description": "Eira-sensei's history class: where the Stat System came from, the first six Stat Users, and the Sect War that broke the world.",
-    "pages": [
-     "gogo/origins/001.webp",
-     "gogo/origins/002.webp",
-     "gogo/origins/003.webp",
-     "gogo/origins/004.webp",
-     "gogo/origins/005.webp",
-     "gogo/origins/006.webp",
-     "gogo/origins/007.webp",
-     "gogo/origins/008.webp",
-     "gogo/origins/009.webp",
-     "gogo/origins/010.webp",
-     "gogo/origins/011.webp",
-     "gogo/origins/012.webp",
-     "gogo/origins/013.webp",
-     "gogo/origins/014.webp"
-    ]
+    "pages": [],
+    "cover": "gogo/origins/thumb.webp"
    }
   ]
  },
@@ -1150,7 +947,22 @@
     {
      "id": "default",
      "name": "Default outfit",
-     "caption": "His oversized black hoodie, grey shorts and scuffed high-tops, with a plaster on his right knee, as always."
+     "caption": "His oversized black hoodie, grey shorts and scuffed high-tops, with plasters on his right shin and left knee, as always."
+    },
+    {
+     "id": "hooded",
+     "name": "Hooded outfit",
+     "src": "img/outfit-rin-hooded.webp",
+     "caption": "Chapter 01. Hood up, backpack on: hiding the bump on his head all the way to school, until Eira makes him show her the damage."
+    },
+    {
+     "id": "foretold-future",
+     "name": "Foretold Future outfit",
+     "src": "img/outfit-rin-foretold-future.webp",
+     "unlock": {
+      "shenanigans": 3
+     },
+     "caption": "Shenanigans Issue #3. What a flea-market psychic’s crystal ball showed Rin for his lunch money: a grown-up Rin with a scar, a tattered long coat, a scarf, gloves and boots. Eira says it’s a what-if. Rin says it’s SO cool."
     },
     {
      "id": "hospital",
@@ -1160,7 +972,7 @@
      "unlock": {
       "manga": 2
      },
-     "caption": "Chapter 02. A plain hospital gown, his ribs strapped up and a cast on his left leg after the beating."
+     "caption": "Chapter 02. A plain hospital gown, a bandage round his head, a cast on his left leg and a crutch to lean on after the beating."
     },
     {
      "id": "pyjamas",
@@ -1351,7 +1163,7 @@
        {
         "id": "default",
         "name": "Default outfit",
-        "caption": "Age 9: loose silver hair, cream cardigan with stuffed pockets, navy skirt and braces, tool pouch, lace-up boots and her tabbed notebook."
+        "caption": "Age 9: longer, looser hair with a ribbon clip, cream cardigan with stuffed pockets, pleated skirt and braces, tool pouch, lace-up boots and her notebook."
        }
       ],
       "profile": [
@@ -1487,7 +1299,7 @@
     {
      "id": "default",
      "name": "Default outfit",
-     "caption": "White blouse, cream cardigan and navy pinafore, with her round glasses, a pencil behind her ear and her notebook."
+     "caption": "White blouse, cream cardigan and pinafore, with her big round glasses and her notebook hugged to her chest."
     },
     {
      "id": "yeti",
@@ -1656,7 +1468,7 @@
        {
         "id": "default",
         "name": "Default outfit",
-        "caption": "Age 60: the same patched grey cardigan (two patches more), rolled-up trousers, flip-flops, a red charm on his belt and a taped walking stick."
+        "caption": "Age 60: the same patched grey cardigan (two patches more), rolled-up trousers, flip-flops, a charm on his belt and a taped walking stick."
        }
       ],
       "profile": [
@@ -1948,7 +1760,7 @@
        {
         "id": "default",
         "name": "Default outfit",
-        "caption": "Age 34: white T-shirt, striped training pants and her new long black coat with the crimson lining, always worn open."
+        "caption": "Age 34: white T-shirt, striped training pants, training shoes and her new long dark coat, always worn open."
        }
       ],
       "profile": [
@@ -2085,7 +1897,7 @@
     {
      "id": "default",
      "name": "Default outfit",
-     "caption": "White shirt, slim tie, lanyard and slacks under her long grey overcoat, always worn open."
+     "caption": "White shirt, slim tie, lanyard and slacks under her long grey overcoat, always worn open, sleeves pushed back."
     },
     {
      "id": "rolled-sleeves",
@@ -2095,14 +1907,14 @@
      "unlock": {
       "manga": 2
      },
-     "caption": "Ready to spar with Kigiraya: the sleeves of her coat and shirt shoved up to the elbows, cigarette still in."
+     "caption": "Ready to spar with Kigiraya: sleeves shoved up, cigarette in, one hand raised to wave him on."
     },
     {
      "id": "no-coat",
      "src": "img/outfit-kurosaki-no-coat.webp",
      "name": "Without her coat",
      "colour": true,
-     "caption": "Straight from her character sheet: just the white shirt, tie and lanyard, no overcoat."
+     "caption": "Just the white shirt, tie and lanyard: the overcoat comes off and gets slung over her shoulder."
     }
    ],
    "profile": [
@@ -2243,7 +2055,7 @@
        {
         "id": "default",
         "name": "Default outfit",
-        "caption": "The hood is down: his sleeveless fighter’s gi, scarred arms and dark aura."
+        "caption": "The hood is down: his sleeveless, torn fighter’s gi, black belt and scarred arms."
        }
       ],
       "profile": [
@@ -2469,348 +2281,27 @@
  ],
  "UPDATES": [
   {
-   "date": "2026-12-10",
+   "version": "v26",
+   "date": "2027-01-02",
+   "title": "Version 26: The Final Cut",
    "items": [
-    "<strong>Character arcs 📚:</strong> next to every character’s name on the Characters page there’s now a small label showing which arc their file is from, like <em>(Vol. 001 · Pt. 1)</em>. Tap it to see all of their arcs.",
-    "<strong>Prologue of Power – Post‑Training:</strong> two years later, Rin, Eira, Hashi-san and Kigiraya each get a whole new file: new looks, new profile, new stats and new pictures. These files unlock with Chapter 04.",
-    "<strong>Until then</strong>, everyone opens on their Pre‑Training file (Vol. 001 · Pt. 1), exactly as you know them."
-   ],
-   "links": [
-    {
-     "href": "characters.html",
-     "text": "See the characters"
-    }
-   ],
-   "title": "Version 24: character arcs",
-   "version": "v24"
-  },
-  {
-   "date": "2026-12-10",
-   "items": [
-    "<strong>Chapter 03, “Rin’s Training Arc Part I” 📖:</strong> all 62 pages, from the hospital bed to a week of rest at home to the goodbye at the edge of town, plus the bonus omake “The Evening Before, on the Roof”.",
-    "<strong>New outfits unlocked 👕:</strong> Rin’s pyjamas, his damaged hoodie and his torn hoodie, Eira’s oversized lab coat and her look without the cardigan, and two new Kigiraya looks: glasses on (pure concentration) and serious, with the glasses off. Open a character’s picture on the Characters page and flip through them with the arrows.",
-    "<strong>Rin & Eira are on TikTok 🎬:</strong> watch cool edits on their account. You’ll find it on the About page with the rest of our contact details.",
-    "<strong>Translation notes</strong> at the end of the chapter explain the Japanese words, from “Ittekimasu” to “Yakusoku da”."
-   ],
-   "links": [
-    {
-     "href": "read.html?ch=3",
-     "text": "Read Chapter 03"
-    },
-    {
-     "href": "characters.html",
-     "text": "See the new outfits"
-    }
-   ],
-   "title": "Version 23: Manga Chapter 03 is here!",
-   "version": "v23"
-  },
-  {
-   "version": "v22.1",
-   "date": "2026-12-10",
-   "items": [
-    "<strong>Manga Chapter 03, “Rin's Training Arc Part I”:</strong> One week to heal, one stubborn new sensei and one very old red car: Rin leaves town to train for two years. Plus a bonus omake on the roof."
-   ],
-   "links": [
-    {
-     "href": "read.html?ch=3",
-     "text": "Read Chapter 03"
-    }
-   ],
-   "title": "Manga Chapter 03: “Rin's Training Arc Part I”"
-  },
-  {
-   "date": "2026-12-09",
-   "items": [
-    "<strong>Outfits 👕:</strong> open a character’s action view (tap their picture on the Characters page) and use the arrows to flip through their outfits, each with a short note on where it’s from. Rin, Eira, Hashi-san and Kigiraya all have new looks.",
-    "<strong>No spoilers:</strong> outfits from chapters and issues that aren’t out yet stay locked and show when they unlock. Keep reading to fill the wardrobe.",
-    "<strong>Swipe or use the arrow keys</strong> to change outfits, and colour mode works on every outfit too.",
-    "<strong>A new file has appeared</strong> on the Characters page. We don’t know much about him yet… open it at your own risk."
-   ],
-   "links": [
-    {
-     "href": "characters.html",
-     "text": "See the outfits"
-    }
-   ],
-   "title": "Version 22: outfits and a new file",
-   "version": "v22"
-  },
-  {
-   "date": "2026-12-06",
-   "items": [
-    "<strong>Smoother page turns 📖:</strong> grab a page by the middle of its edge and it now turns over flat and lands square on the top of the page, like a real book. No more crooked, spinning pages.",
-    "<strong>Members only 🔐:</strong> The MetaVerse Sagas is now for members. Joining is still free and takes a minute: anyone who isn’t logged in sees the join window first, and members go straight in as usual.",
-    "<strong>Thank you for being here:</strong> your free account is your key to every chapter, issue and book, plus likes, comments and notifications."
+    "<strong>Everything redrawn ✏️:</strong> The MetaVerse Sagas is being remade from scratch in a new hand-drawn pencil style, the Final Cut. Only Final Cut pages are on the website now.",
+    "<strong>Manga Chapter 01, “Somebody Has To Fix It”:</strong> the cover and pages 1 to 25 are up, with more pages added as they are finished. Chapters 02 and 03 show their new covers and are coming soon.",
+    "<strong>Light novel Chapter 01:</strong> the first half is up, rewritten with more detail and in the dialogue-box style. The second half is coming soon.",
+    "<strong>Shenanigans:</strong> Issues #1, #2 and #3 are fully redrawn. Issues #4 to #6 have their new covers and are on their way.",
+    "<strong>GO! GO! Books:</strong> Book 1, “Power System Explained”, is fully redrawn (13 pages). Book 2 has its new cover and is coming soon.",
+    "<strong>On phones 📱:</strong> the website now has its own phone version, with a slide-out menu, reading by swipe or scroll, and a character select screen."
    ],
    "links": [
     {
      "href": "read.html?ch=1",
-     "text": "Turn a page"
-    }
-   ],
-   "title": "Version 21: smoother page turns and members-only reading",
-   "version": "v21"
-  },
-  {
-   "version": "v20",
-   "date": "2026-12-05",
-   "title": "Version 20: pop-up notifications",
-   "items": [
-    "<strong>Pop-ups 🔔:</strong> get a notification on your phone or computer even when the website is closed: replies to your comments, @mentions and new chapters. Switch them on from the bell or in My account (your browser asks for permission first).",
-    "<strong>iPhone and iPad:</strong> add the site to your Home Screen (Share › Add to Home Screen) and open it from there to turn pop-ups on.",
-    "<strong>Faster releases:</strong> new chapters, issues and books now go up straight from the team’s studio, so they reach you sooner."
-   ],
-   "links": [
-    {
-     "href": "account.html#notifications",
-     "text": "Turn on pop-ups"
-    }
-   ]
-  },
-  {
-   "version": "v19",
-   "date": "2026-12-04",
-   "title": "Version 19: notifications",
-   "items": [
-    "<strong>The bell 🔔:</strong> members now get notifications at the top of every page: when someone replies to your comment or @mentions you, when the TMVS team replies to you, when a new chapter or issue comes out, and when the team has news.",
-    "<strong>Straight to the comment:</strong> tap a reply notification and the comments open with that comment highlighted, right on the page it’s about.",
-    "<strong>You choose:</strong> switch each kind of notification on or off in My account. The number on the bell shows in your browser tab too."
-   ],
-   "links": [
-    {
-     "href": "account.html#notifications",
-     "text": "Notification settings"
-    }
-   ]
-  },
-  {
-   "version": "v18.1",
-   "date": "2026-12-03",
-   "title": "Shenanigans Issue #6: There Are 2 Rins?",
-   "items": [
-    "<strong>Shenanigans Issue #6, “There Are 2 Rins?”:</strong> Rin is still stuck with his cast (in a GAG skit!) when the panel border rips open and out steps Flippy: another Rin, one who knows he’s in a manga. Two Rins, one fourth wall, and a contest only one of them can win. Then Flippy snaps his fingers, and for one panel, fiction stops. Six pages, including the cover.",
-    "Where did Rin’s crutches go? Nobody knows. Read it again."
-   ],
-   "links": [
-    {
-     "href": "shenanigans.html?ch=6",
-     "text": "Read Issue #6"
-    }
-   ]
-  },
-  {
-   "version": "v18",
-   "date": "2026-12-02",
-   "title": "Version 18: become an official member",
-   "items": [
-    "<strong>Free membership:</strong> join The MetaVerse Sagas with your email, an email sign-in link, Google or Discord. Members must be 13 or older.",
-    "<strong>Like your favourite pages:</strong> every manga and Shenanigans page now has a heart under it, and so does every chapter, issue, light novel chapter and update.",
-    "<strong>Comments:</strong> tell us what you thought at the end of every chapter, or comment on a single page. Reply to other readers, and hide spoilers ||like this||.",
-    "<strong>Share:</strong> send any page or chapter to a friend on WhatsApp, Facebook, X, Telegram or by email, or copy the link.",
-    "<strong>My account:</strong> your profile, everything you’ve liked and commented on, and your settings. Read the new <a href=\"privacy.html\">privacy and community rules</a> page too."
-   ],
-   "links": [
-    {
-     "href": "account.html",
-     "text": "Join free"
+     "text": "Read Chapter 01"
     },
     {
-     "href": "read.html?ch=1",
-     "text": "Like your favourite page"
+     "href": "shenanigans.html",
+     "text": "Read Shenanigans"
     }
    ]
-  },
-  {
-   "version": "v17",
-   "date": "2026-12-01",
-   "title": "Version 17: manga Chapter 02 and light novel Chapter 03",
-   "items": [
-    "<strong>Manga Chapter 02, “Never Stay Down”:</strong> all 60 pages. Five drunk salarymen (told as a 1960s superhero show, sound effects and all), a teacher who was watching the whole time, a hospital bill nobody pays, a spar nobody was allowed to see, a bottle cap with an antenna, and a piggyback ride home. With an omake at Hashi-san’s apartment, translation notes, and a brand-new front and back cover.",
-    "<strong>Light novel Chapter 03, “Rin’s Training Arc Part I”:</strong> a week stuck in bed, a stranger in black who lands like a superhero, the worst first aid of Eira’s life, and a deal with O-ji-san that sends Rin away for two whole years. Plus an omake on the roof, and a Japanese lesson at the end.",
-    "Light novel Chapter 02 now links to its manga version and straight on to Chapter 03."
-   ],
-   "links": [
-    {
-     "href": "read.html?ch=2",
-     "text": "Read manga Chapter 02"
-    },
-    {
-     "href": "novel-03.html",
-     "text": "Read light novel Chapter 03"
-    }
-   ]
-  },
-  {
-   "version": "v16",
-   "date": "2026-11-19",
-   "title": "Version 16: GO! GO! 2 and light novel Chapter 02",
-   "items": [
-    "<strong>GO! GO! 2 – Origins:</strong> Eira-sensei’s history class. Where the Stat System came from (a very confused Creator was involved), the first six Stat Users, the Human Perfectionist Project, the Laboratory Incident, and the Sect War that broke the world. Fourteen pages, with a cheat sheet at the back, and half of it blacked out (for exclusivity).",
-    "<strong>Light novel Chapter 02, “Never stay down”:</strong> five drunk salarymen, a teacher who was watching the whole time, a hospital bill nobody pays, and a Japanese lesson at the end. Read it page by page or as one long scroll.",
-    "Chapter 01 of the light novel now links straight to Chapter 02."
-   ],
-   "links": [
-    {
-     "href": "gogo.html?book=2",
-     "text": "Open GO! GO! 2"
-    },
-    {
-     "href": "novel-02.html",
-     "text": "Read Chapter 02"
-    }
-   ]
-  },
-  {
-   "version": "v15",
-   "date": "2026-11-19",
-   "title": "Version 15: a new issue, new art, new ways to read",
-   "groups": [
-    {
-     "title": "Major updates",
-     "items": [
-      "<strong>Shenanigans Issue #5, “The Layers Of Rin”:</strong> it’s minus twenty, there’s a blizzard, and Eira is on day 31 of her Yeti hunt. So why is Rin sitting on a park bench in shorts? Meet the A.C.H.O., and keep an eye on Rin’s temperature. Six pages, including the cover.",
-      "<strong>A brand-new home banner:</strong> the title stands huge in 3D across the home page, with Rin trying (and failing) to balance on top of it, Eira taking notes, O-ji-san ready to catch him and Hashi-san leaning on the end, enjoying the show. The cast is shown true to height, so you can finally see how tall Hashi-san is.",
-      "<strong>All-new character art:</strong> every character picture has been redone, bigger, crisper and with no more cut-off hands, shoes or feet. Each of the cast has three poses (home page, character file and action view), picture-day photos for the profile circles, and both black-and-white and full-colour versions. The manga, the light novel, Shenanigans, the GO! GO! Book and Behind the Scenes each have their own cover too.",
-      "<strong>Real page turns and Book view:</strong> in the manga, Shenanigans, the light novel and the GO! GO! Book, pages curl over like real paper. Grab a corner or the outer edge and turn it yourself (let go halfway and it falls back), and covers swing open like a hard cover. On computers, the new Book button shows two pages side by side like an open book.",
-      "<strong>A new way to read the light novel:</strong> the chapter is now a book with its own front and back cover. Every page fits your screen (a two-page spread on computers), and you can read page by page or as one long scroll, in full screen, with eight text sizes. In colour mode, every character’s lines wear their own colour.",
-      "<strong>A chapter menu for the manga:</strong> the manga opens on its cover and a list of chapters (with a Continue button if you’ve started reading), and each chapter opens in its own reader.",
-      "<strong>Page transitions:</strong> every part of the site now has its own way in. Manga panels slam onto the screen, a random member of the cast dashes across on the way to the characters (Rin tumbles, Eira flies her homemade jetpack, O-ji-san power-walks, Hashi-san is just a blur), Rin tries to climb in to Shenanigans and drags the page down with him, Eira’s SHRINKER Mk.1 zaps the page into a dot on the way to the GO! GO! Book, stage curtains close (with the whole cast peeking out) on the way to Behind the Scenes, and the About page gets stamped with the studio’s seal.",
-      "<strong>Behind the Scenes, rebuilt:</strong> browse by type (model sheets, early art, later designs, the first draft, page drafts or the manuscripts) or by group (Rin, Eira, O-ji-san, Hashi-san, the whole cast, the supporting cast, Chapter 01 pages, tests). Only the collection you choose is shown, so the page is much quicker to scroll, and the address remembers it so you can share a link straight to it.",
-      "<strong>Contact and follow us:</strong> the About page now has all our contact details: phone, email, our WhatsApp channel, Instagram, TikTok and YouTube, plus a button to copy or share the website link."
-     ]
-    },
-    {
-     "title": "Minor updates",
-     "items": [
-      "<strong>Bend the page from the middle:</strong> in the manga, Shenanigans, the light novel and the GO! GO! Book you can now grab a page by the middle of its edge (not just a corner) and it bends around the middle of the page, tilting as you move up or down. On computers, pointing at the edge lifts it a little.",
-      "<strong>Smoother on phones and computers:</strong> every animation is smoother, page transitions now work properly on phones (their pictures are fetched in the background, so nothing pops in half way through), the next page starts loading as soon as you touch or hover over a link, pictures further down the page fade in instead of popping in, and the site’s styles and scripts load straight from your browser on repeat visits. If your phone has animations turned down, you can turn them back on for this site in Settings > Animations > Full.",
-      "<strong>Switching between Scroll and Page by page</strong> in the manga and Shenanigans now starts each mode fresh, so the two never get mixed up, and you land on the page you were reading.",
-      "<strong>Tidier pages:</strong> the repeated list of links at the bottom of every page is gone (the menu at the top has them all).",
-      "<strong>This page arrives with a bang:</strong> open What’s new from anywhere on the site and a comic explosion announces the latest additions before the page appears.",
-      "<strong>A better picture viewer</strong> in Behind the Scenes: a film strip of every picture in the collection, zoom (buttons, pinch, double-tap or double-click, Ctrl + mouse wheel) with drag to look around, and Home / End keys to jump to the first or last picture.",
-      "<strong>List or Grid:</strong> the manga, Shenanigans, light novel and GO! GO! Book lists can be shown as a list or as a grid of covers, and your choice is remembered. Shenanigans and the GO! GO! Book open on their own list of issues and books (GO! GO! 2 - Origins is on the way).",
-      "<strong>Rin’s comments:</strong> whenever Rin falls on the way to Shenanigans, somebody has something to say about it, and there are dozens of comments, so you’ll keep getting new ones before any repeat.",
-      "<strong>Character files</strong> show each picture large and centred in its frame, and in colour mode the character page takes on the colour of whoever ran you there.",
-      "<strong>Phone fixes:</strong> pages in the GO! GO! Book and the light novel fit small screens (so you can drag them to turn), tidier reader toolbars on small phones, nothing spills off the side of the page any more, and bigger tap targets for a few small links.",
-      "<strong>Fixes:</strong> links to a particular page (like “Read the new pages”) also work in Scroll mode, Chapter 01 shows its full title “Somebody Has To Fix It”, and broken links land on a proper “page not found” page."
-     ]
-    }
-   ],
-   "links": [
-    {
-     "href": "shenanigans.html?ch=5",
-     "text": "Read Issue #5"
-    },
-    {
-     "href": "characters.html",
-     "text": "Meet the cast"
-    },
-    {
-     "href": "behind-the-scenes.html",
-     "text": "Go behind the scenes"
-    },
-    {
-     "href": "about.html#contact",
-     "text": "Contact us"
-    }
-   ]
-  },
-  {
-   "version": "v14",
-   "date": "2026-11-16",
-   "title": "Shenanigans Issue #4: “Rin vs. Soap”",
-   "items": [
-    "<strong>New issue!</strong> Eira asks Rin one simple question: when did he last take a bath? The excuses begin… and the universe has opinions.",
-    "Six pages, including the cover. Choose Issue #4 from the issue list or use Next issue after Issue #3."
-   ],
-   "link": "shenanigans.html?ch=4",
-   "linkText": "Read Issue #4"
-  },
-  {
-   "version": "v12",
-   "date": "2026-11-16",
-   "title": "Chapter 01 is complete!",
-   "items": [
-    "<strong>“Somebody Has To Fix It” is finished:</strong> all 74 pages of Chapter 01 are now up to read for free, from page 54 to the very last page.",
-    "<strong>New pages:</strong> Hashi-san’s question, Rin’s promise, the walk home with Eira, the drunks outside the bar… and the omake “Meanwhile, at Home” with Kigiraya.",
-    "<strong>Translation Notes and Credits</strong> close the chapter, followed by the back cover.",
-    "<strong>Coming next:</strong> Chapter 02 is already over 80% drafted, and GO! GO! 2: Origins is on the way."
-   ],
-   "link": "read.html?ch=1&p=55",
-   "linkText": "Read the new pages"
-  },
-  {
-   "version": "v11.2",
-   "date": "2026-11-10",
-   "title": "Shenanigans Issue #3: “Rin’s Future”",
-   "items": [
-    "The newly printed third issue of Shenanigans is now available to read online.",
-    "Six pages, including the approved cover. Choose Issue #3 from the issue list or use Next issue after Issue #2."
-   ],
-   "link": "shenanigans.html?ch=3",
-   "linkText": "Read Issue #3"
-  },
-  {
-   "version": "v11.1",
-   "date": "2026-11-09",
-   "title": "New action poses, a working phone menu and faster pages",
-   "items": [
-    "<strong>New action poses</strong> in the character action view: Rin’s fist-pump, Eira holding her notebook, Hashi-san striding out through the smoke and Kigiraya showing off.",
-    "<strong>Phone menu fixed:</strong> the links in the slide-in menu now respond to taps (the dimmed background was sitting on top of them).",
-    "<strong>Switching from Scroll to Page by page</strong> now opens the page that fills most of your screen, in full screen and out of it. Switching back to Scroll takes you to the same page.",
-    "<strong>Pages are ready before you read:</strong> the readers now load at least half of the pages, starting from where you are, before showing them, so pages no longer appear late. The rest keep loading in the background. On a slow connection, a “Start now” button lets you begin straight away."
-   ],
-   "link": "characters.html",
-   "linkText": "See the new poses"
-  },
-  {
-   "version": "v11",
-   "date": "2026-11-09",
-   "title": "A smoother reader, a new phone menu and character action views",
-   "items": [
-    "<strong>Full screen, everywhere:</strong> the manga, Shenanigans, light novel and GO! GO! Book readers now keep their toolbar in full screen, with a <strong>Back</strong> button that closes the reader in one tap. Full screen now works on iPhone too.",
-    "<strong>Page by page in full screen</strong> puts the page in the middle of the screen, sized to fit.",
-    "<strong>On phones, “Hide”</strong> tucks the toolbar away for a clean, distraction-free page. It stays hidden until you leave full screen (tap the small ✕ in the corner).",
-    "<strong>New phone menu:</strong> tap ☰ (or swipe in from the left edge) and the menu slides in from the left, like most apps. The bottom tab bar is gone, so pages have more room.",
-    "<strong>The header tucks away</strong> while you scroll down on a phone and comes back when you scroll up.",
-    "<strong>Character action view:</strong> tap or click a character’s picture on the Characters page to see them animated, with just their stats and profile.",
-    "<strong>This page:</strong> a running list of what’s new on the site.",
-    "Bigger, easier-to-tap buttons and tidier spacing on phones."
-   ],
-   "link": "characters.html",
-   "linkText": "Try the action view"
-  },
-  {
-   "version": "v10",
-   "date": "2026-11-09",
-   "title": "Shenanigans Issue #2: “Rin vs. Maths”",
-   "items": [
-    "A new five-page gag issue: Hashi-san teaches maths, Eira’s brain levels up and Rin tries a very bad stat mod.",
-    "Pick it from the issue list on the Shenanigans page, or tap “Next issue” at the end of Issue #1."
-   ],
-   "link": "shenanigans.html?ch=2",
-   "linkText": "Read Issue #2"
-  },
-  {
-   "version": "v10",
-   "date": "2026-11-08",
-   "title": "Zoom in the readers",
-   "items": [
-    "Pinch with two fingers, double-tap, or use the + / − / Fit buttons to zoom into any page. Drag to look around while zoomed in.",
-    "On a computer: Ctrl + mouse wheel, or the + − 0 keys."
-   ]
-  },
-  {
-   "version": "v9",
-   "date": "2026-11-08",
-   "title": "Light novel chapter 1 and a first look at the manga",
-   "items": [
-    "Chapter 1 of the light novel, as a book you can turn page by page or as easy-to-read web text.",
-    "The first pages of the manga, with page turns that feel like paper."
-   ],
-   "link": "novel-01.html",
-   "linkText": "Read chapter 1"
   }
  ]
 }

@@ -1,0 +1,209 @@
+/* =====================================================================
+   v26 FINAL CUT: REFINED COMIC + PENCIL
+   Loaded after style.css on every page. Crisp ink panels and hard comic shadows on white paper,
+   with pencil accents: the Final Cut drawings, faint paper grain, scribbled underlines,
+   hatched shading and sketched stickers. Paper only for now (the "Darker theme" comes later).
+   Fonts (self-hosted): Shantell Sans (titles, buttons, labels), Comic Neue (reading text), Yomogi (Japanese).
+   ===================================================================== */
+@font-face{font-family:'Shantell Sans';font-weight:400;font-display:swap;src:url(../fonts/shantell-sans-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:'Shantell Sans';font-weight:600;font-display:swap;src:url(../fonts/shantell-sans-latin-600-normal.woff2) format('woff2');}
+@font-face{font-family:'Shantell Sans';font-weight:800;font-display:swap;src:url(../fonts/shantell-sans-latin-800-normal.woff2) format('woff2');}
+@font-face{font-family:'Comic Neue';font-weight:400;font-display:swap;src:url(../fonts/comic-neue-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:'Comic Neue';font-weight:700;font-display:swap;src:url(../fonts/comic-neue-latin-700-normal.woff2) format('woff2');}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-57-400-normal.woff2) format('woff2');unicode-range:U+24d1-24ff,U+2503-2513,U+2515-2516,U+2518-251b,U+251d-2522,U+2524-259f,U+25a2-25ab,U+25b1,U+25b7,U+25c0-25c1,U+25c9-25ca,U+25cc,U+25d0-25d3,U+25e2-25e3;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-58-400-normal.woff2) format('woff2');unicode-range:U+2105,U+2109-210a,U+210f,U+2116,U+2121,U+2126-2127,U+212b,U+212e,U+2135,U+213b,U+2194-2199,U+21b8-21b9,U+21c4-21c6,U+21cb-21cc,U+21d0,U+21e6-21e9,U+21f5,U+2202-2203,U+2205-2206,U+2208-220b,U+220f,U+2211,U+2213,U+2215,U+221a,U+221d,U+2220,U+2223,U+2225-2226,U+2228,U+222a-222e,U+2234-2237,U+223d,U+2243,U+2245,U+2248,U+224c,U+2260,U+2262,U+2264-2265,U+226e-226f,U+2272-2273,U+2276-2277,U+2283-2287,U+228a-228b,U+2295-2299,U+22a0,U+22a5,U+22bf,U+22da-22db,U+22ef,U+2305-2307,U+2318,U+2329-232a,U+23b0-23b1,U+23be-23cc,U+23ce,U+23da-23db,U+2423,U+2469-24d0;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-59-400-normal.woff2) format('woff2');unicode-range:U+a1-a4,U+a6-a7,U+aa,U+ac-ad,U+b5-b6,U+b8-ba,U+bc-c8,U+ca-cc,U+ce-d5,U+d9-db,U+dd-df,U+e6,U+ee,U+f0,U+f5,U+f7,U+f9,U+fb,U+fe-102,U+110-113,U+11a-11b,U+128-12b,U+143-144,U+147-148,U+14c,U+14e-14f,U+152-153,U+168-16d,U+192,U+1a0-1a1,U+1af,U+1cd-1dc,U+1f8-1f9,U+251,U+261,U+2bb,U+2c7,U+2c9,U+2ea-2eb,U+304,U+307,U+30c,U+1e3e-1e3f,U+1ea0-1ebe,U+1ec0-1ec6,U+1ec8-1ef9,U+2011-2012,U+2016,U+2018-201a,U+201e,U+2021,U+2030,U+2033,U+2035,U+2042,U+2047,U+2051,U+2074,U+20a9,U+20ab-20ac,U+20dd-20de,U+2100;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-79-400-normal.woff2) format('woff2');unicode-range:U+25b3,U+30f5,U+4eae,U+4f46,U+4f51,U+5203,U+52ff,U+55a7,U+564c,U+565b,U+57f9,U+5805,U+5b64,U+5e06,U+5f70,U+5f90,U+60e8,U+6182,U+62f3,U+62fe,U+63aa,U+64a4,U+65d7,U+673a,U+6851,U+68cb,U+68df,U+6d1e,U+6e58,U+6e9d,U+77b3,U+7832,U+7c3f,U+7db4,U+7f70,U+80aa,U+80c6,U+8105,U+819d,U+8276,U+8679,U+8986,U+8c9d,U+8fc5,U+916c,U+9665,U+9699,U+96c0,U+9a19,U+ff8b;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-81-400-normal.woff2) format('woff2');unicode-range:U+2010,U+2502,U+25b6,U+4f3a,U+514b,U+5265,U+52c3,U+5339,U+53ec,U+54c0,U+55b0,U+5854,U+5b8f,U+5cb3,U+5e84,U+60da,U+6247,U+6249,U+628a,U+62cd,U+65ac,U+6838,U+690e,U+6cf0,U+6f02,U+6f2c,U+6f70,U+708a,U+7434,U+75be,U+77ef,U+7c60,U+7c98,U+7d1b,U+7e2b,U+80a5,U+81e3,U+820c,U+8210,U+8475,U+862d,U+8650,U+8997,U+906d,U+91c8,U+9700,U+9727,U+9df9,U+ff3a,U+ff9a;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-82-400-normal.woff2) format('woff2');unicode-range:U+2103,U+5049,U+52b1,U+5320,U+5553,U+572d,U+58c7,U+5b5d,U+5bc2,U+5de3,U+5e61,U+5f80,U+61a9,U+67d0,U+67f4,U+6c88,U+6ca1,U+6ce5,U+6d78,U+6e9c,U+6f54,U+731b,U+73b2,U+74a7,U+74f6,U+75e9,U+7b20,U+7c8b,U+7f72,U+809d,U+8108,U+82b3,U+82bd,U+84b8,U+84c4,U+88c2,U+8ae6,U+8ef8,U+902e,U+9065,U+9326,U+935b,U+938c,U+9676,U+9694,U+96f7,U+9ed9,U+ff48,U+ff4c,U+ff81;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-85-400-normal.woff2) format('woff2');unicode-range:U+25c7,U+3007,U+504f,U+507d,U+51a0,U+52a3,U+5410,U+5510,U+559a,U+5782,U+582a,U+5c0a,U+5c3f,U+5c48,U+5f6b,U+6176,U+622f,U+6279,U+62bd,U+62dd,U+65ed,U+67b6,U+6817,U+6850,U+6d6a,U+6deb,U+6ea2,U+6edd,U+6f5c,U+72e9,U+73a9,U+7573,U+76bf,U+7950,U+7956,U+7f8a,U+7ffc,U+80a2,U+80c3,U+83ca,U+8a02,U+8a13,U+8df5,U+9375,U+983b,U+99b4,U+ff4e,U+ff71,U+ff89,U+ff97;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-86-400-normal.woff2) format('woff2');unicode-range:U+24,U+2022,U+2212,U+221f,U+2665,U+4ecf,U+5100,U+51cd,U+52d8,U+5378,U+53f6,U+574a,U+5982,U+5996,U+5c1a,U+5e1d,U+5f84,U+609f,U+61a7,U+61f8,U+6398,U+63ee,U+6676,U+6691,U+6eb6,U+7126,U+71e5,U+7687,U+7965,U+7d17,U+80a1,U+8107,U+8266,U+85a6,U+8987,U+8ca2,U+8cab,U+8e0a,U+9042,U+95c7,U+9810,U+9867,U+98fc,U+ff52-ff54,U+ff61,U+ff77,U+ff98-ff99;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-92-400-normal.woff2) format('woff2');unicode-range:U+2460,U+4e5f,U+4e7e,U+4ed9,U+501f,U+502b,U+5968,U+5974,U+5ac1,U+5b99,U+5ba3,U+5be7,U+5be9,U+5c64,U+5cb8,U+5ec3,U+5f1f,U+616e,U+6297,U+62e0,U+62ec,U+6368,U+642d,U+65e6,U+6717,U+676f,U+6b04,U+732e,U+7652,U+76ca,U+76d7,U+7802,U+7e70,U+7f6a,U+8133,U+81e8,U+866b,U+878d,U+88f8,U+8a5e,U+8cdb,U+8d08,U+907a,U+90e1,U+96f2,U+9f8d,U+ff35,U+ff37,U+ff40,U+ff9d;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-94-400-normal.woff2) format('woff2');unicode-range:U+2015,U+2190,U+4e43,U+5019,U+5247,U+52e7,U+5438,U+54b2,U+55ab,U+57f7,U+5bd2,U+5e8a,U+5ef6,U+6016,U+60b2,U+6162,U+6319,U+6551,U+6607,U+66b4,U+675f,U+67d4,U+6b20,U+6b53,U+6ce3,U+719f,U+75b2,U+770b,U+7720,U+77ac,U+79d2,U+7af9,U+7d05,U+7dca,U+8056,U+80f8,U+81f3,U+8352,U+885d,U+8a70,U+8aa4,U+8cbc,U+900f,U+9084,U+91e3,U+9451,U+96c4,U+99c6,U+9ad4,U+ff70;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-95-400-normal.woff2) format('woff2');unicode-range:U+2193,U+25b2,U+4e4b,U+516d,U+51c4,U+529f,U+52c9,U+5360,U+5442,U+5857,U+5915,U+59eb,U+5a9b,U+5c3b,U+6012,U+61b6,U+62b1,U+6311,U+6577,U+65e2,U+65ec,U+6613,U+6790,U+6cb9,U+7372,U+76ae,U+7d5e,U+7fcc,U+88ab,U+88d5,U+8caf,U+8ddd,U+8ecd,U+8f38,U+8f9e,U+8feb,U+9063,U+90f5,U+93e1,U+968a,U+968f,U+98fe,U+9ec4,U+ff1d,U+ff27,U+ff2a,U+ff36,U+ff3b,U+ff3d,U+ffe5;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-97-400-normal.woff2) format('woff2');unicode-range:U+7e,U+b4,U+25c6,U+2661,U+4e92,U+4eee,U+4ffa,U+5144,U+5237,U+5287,U+52b4,U+58c1,U+5bff,U+5c04,U+5c06,U+5e95,U+5f31,U+5f93,U+63c3,U+640d,U+6557,U+6614,U+662f,U+67d3,U+690d,U+6bba,U+6e6f,U+72af,U+732b,U+7518,U+7ae0,U+7ae5,U+7af6,U+822a,U+89e6,U+8a3a,U+8a98,U+8cb8,U+8de1,U+8e8d,U+95d8,U+961c,U+96a3,U+96ea,U+9bae,U+ff20,U+ff22,U+ff29,U+ff2b-ff2c;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-98-400-normal.woff2) format('woff2');unicode-range:U+25cb,U+4e71,U+4f59,U+50d5,U+520a,U+5217,U+5230,U+523a-523b,U+541b,U+5439,U+5747,U+59c9,U+5bdf,U+5c31,U+5de8,U+5e7c,U+5f69,U+6050,U+60d1,U+63cf,U+663c,U+67c4,U+6885,U+6c38,U+6d6e,U+6db2,U+6df7,U+6e2c,U+6f5f,U+7532,U+76e3-76e4,U+7701,U+793c,U+79f0,U+7a93,U+7d00,U+7de0,U+7e54,U+8328,U+8840,U+969c,U+96e8,U+9811,U+9aea,U+9b5a,U+ff24,U+ff2e,U+ff57;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-99-400-normal.woff2) format('woff2');unicode-range:U+2191,U+505c,U+52e4,U+5305,U+535a,U+56e0,U+59bb,U+5acc,U+5b09,U+5b87,U+5c90,U+5df1,U+5e2d,U+5e33,U+5f3e,U+6298,U+6383,U+653b,U+6697,U+6804,U+6a39,U+6cca,U+6e90,U+6f2b,U+702c,U+7206,U+7236,U+7559,U+7565,U+7591,U+75c7,U+75db,U+7b4b,U+7bb1,U+7d99,U+7fbd,U+8131,U+885b,U+8b1d,U+8ff7,U+9003,U+9045,U+96a0,U+9732,U+990a,U+99d0,U+9e97,U+9f62,U+ff25,U+ff2d;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-101-400-normal.woff2) format('woff2');unicode-range:U+25bc,U+3012,U+4ef2,U+4f0a,U+516b,U+5373,U+539a,U+53b3,U+559c,U+56f0,U+5727,U+5742,U+5965,U+59ff,U+5bc6,U+5dfb,U+5e45,U+5ead,U+5fb3,U+6211,U+6253,U+639b,U+63a8,U+6545,U+6575,U+6628,U+672d,U+68a8,U+6bdb,U+6d25,U+707d,U+767e,U+7834,U+7b46,U+7bc9,U+8074,U+82e6,U+8349,U+8a2a,U+8d70,U+8da3,U+8fce,U+91cc,U+967d,U+97ff,U+9996,U+ff1c,U+ff2f,U+ff32,U+ff34;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-102-400-normal.woff2) format('woff2');unicode-range:U+3d,U+5e,U+25cf,U+4e0e,U+4e5d,U+4e73,U+4e94,U+4f3c,U+5009,U+5145,U+51ac,U+5238,U+524a,U+53f3,U+547c,U+5802,U+5922,U+5a66,U+5c0e,U+5de6,U+5fd8,U+5feb,U+6797,U+685c,U+6b7b,U+6c5f-6c60,U+6cc9,U+6ce2,U+6d17,U+6e21,U+7167,U+7642,U+76db,U+8001,U+821e,U+8857,U+89d2,U+8b1b,U+8b70,U+8cb4,U+8cde,U+8f03,U+8f2a,U+968e,U+9b54,U+9e7f,U+9ebb,U+ff05,U+ff33;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-103-400-normal.woff2) format('woff2');unicode-range:U+500d,U+5074,U+50cd,U+5175,U+52e2,U+5352,U+5354,U+53f2,U+5409,U+56fa,U+5a18,U+5b88,U+5bdd,U+5ca9,U+5f92,U+5fa9,U+60a9,U+623f,U+6483,U+653f,U+666f,U+66ae,U+66f2,U+6a21,U+6b66,U+6bcd,U+6d5c,U+796d,U+7a4d,U+7aef,U+7b56,U+7b97,U+7c4d,U+7e04,U+7fa9,U+8377,U+83dc,U+83ef,U+8535,U+8863,U+88cf,U+88dc,U+8907,U+8acb,U+90ce,U+91dd,U+ff0b,U+ff0d,U+ff19,U+ff65;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-106-400-normal.woff2) format('woff2');unicode-range:U+30f6,U+50ac,U+5178,U+51e6,U+5224,U+52dd,U+5883,U+5897,U+590f,U+5a5a,U+5bb3,U+5c65,U+5e03,U+5e2b,U+5e30,U+5eb7,U+6271,U+63f4,U+64ae,U+6574,U+672b,U+679a,U+6a29-6a2a,U+6ca2,U+6cc1,U+6d0b,U+713c,U+74b0,U+7981,U+7a0b,U+7bc0,U+7d1a,U+7d61,U+7fd2,U+822c,U+8996,U+89aa,U+8cac,U+8cbb,U+8d77,U+8def,U+9020,U+9152,U+9244,U+9662,U+967a,U+96e3,U+9759,U+ff16;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-107-400-normal.woff2) format('woff2');unicode-range:U+23,U+3c,U+2192,U+4e45,U+4efb,U+4f50,U+4f8b,U+4fc2,U+5024,U+5150,U+5272,U+5370,U+53bb,U+542b,U+56db,U+56e3,U+57ce,U+5bc4,U+5bcc,U+5f71,U+60aa,U+6238,U+6280,U+629c,U+6539,U+66ff,U+670d,U+677e-677f,U+6839,U+69cb,U+6b4c,U+6bb5,U+6e96,U+6f14,U+72ec,U+7389,U+7814,U+79cb,U+79d1,U+79fb,U+7a0e,U+7d0d,U+85e4,U+8d64,U+9632,U+96e2,U+9805,U+99ac,U+ff1e;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-108-400-normal.woff2) format('woff2');unicode-range:U+2605-2606,U+301c,U+4e57,U+4fee,U+5065,U+52df,U+533b,U+5357,U+57df,U+58eb,U+58f0,U+591c,U+592a-592b,U+5948,U+5b85,U+5d0e,U+5ea7,U+5ff5,U+6025,U+63a1,U+63a5,U+63db,U+643a,U+65bd,U+671d,U+68ee,U+6982,U+6b73,U+6bd4,U+6d88,U+7570,U+7b11,U+7d76,U+8077,U+8217,U+8c37,U+8c61,U+8cc7,U+8d85,U+901f,U+962a,U+9802,U+9806,U+9854,U+98f2,U+9928,U+99c5,U+9ed2;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-110-400-normal.woff2) format('woff2');unicode-range:U+40,U+4e86,U+4e95,U+4f01,U+4f1d,U+4fbf,U+5099,U+5171,U+5177,U+53cb,U+53ce,U+53f0,U+5668,U+5712,U+5ba4,U+5ca1,U+5f85,U+60f3,U+653e,U+65ad,U+65e9,U+6620,U+6750,U+6761,U+6b62,U+6b74,U+6e08,U+6e80,U+7248,U+7531,U+7533,U+753a,U+77f3,U+798f,U+7f6e,U+8449,U+88fd,U+89b3,U+8a55,U+8ac7,U+8b77,U+8db3,U+8efd,U+8fd4,U+9031-9032,U+9580,U+9589,U+96d1,U+985e;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-111-400-normal.woff2) format('woff2');unicode-range:U+2b,U+d7,U+300e-300f,U+4e07,U+4e8c,U+512a,U+5149,U+518d,U+5236,U+52b9,U+52d9,U+5468,U+578b,U+57fa,U+5b8c,U+5ba2,U+5c02,U+5de5,U+5f37,U+5f62,U+623b,U+63d0,U+652f,U+672a,U+6848,U+6d41,U+7136,U+7537,U+754c,U+76f4,U+79c1,U+7ba1,U+7d44,U+7d4c,U+7dcf,U+7dda,U+7de8,U+82b1,U+897f,U+8ca9,U+8cfc,U+904e,U+9664,U+982d,U+9858,U+98a8,U+9a13,U+ff13,U+ff5c;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-112-400-normal.woff2) format('woff2');unicode-range:U+4e16,U+4e3b,U+4ea4,U+4ee4,U+4f4d,U+4f4f,U+4f55,U+4f9b,U+5317,U+5358,U+53c2,U+53e4,U+548c,U+571f,U+59cb,U+5cf6,U+5e38,U+63a2,U+63b2,U+6559,U+662d,U+679c,U+6c7a,U+72b6,U+7523,U+767d,U+770c,U+7a2e,U+7a3f,U+7a7a,U+7b2c,U+7b49,U+7d20,U+7d42,U+8003,U+8272,U+8a08,U+8aac,U+8cb7,U+8eab,U+8ee2,U+9054-9055,U+90fd,U+914d,U+91cd,U+969b,U+97f3,U+984c,U+ff06;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-113-400-normal.woff2) format('woff2');unicode-range:U+26,U+5f,U+2026,U+203b,U+4e09,U+4eac,U+4ed5,U+4fa1,U+5143,U+5199,U+5207,U+539f,U+53e3,U+53f7,U+5411,U+5473,U+5546,U+55b6,U+5929,U+597d,U+5bb9,U+5c11,U+5c4b,U+5ddd,U+5f97,U+5fc5,U+6295,U+6301,U+6307,U+671b,U+76f8,U+78ba,U+795e,U+7d30,U+7d39,U+7d9a,U+89e3,U+8a00,U+8a73,U+8a8d,U+8a9e,U+8aad,U+8abf,U+8cea,U+8eca,U+8ffd,U+904b,U+9650,U+ff11-ff12;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-114-400-normal.woff2) format('woff2');unicode-range:U+3e,U+3005,U+4e0d,U+4e88,U+4ecb,U+4ee3,U+4ef6,U+4fdd,U+4fe1,U+500b,U+50cf,U+5186,U+5316,U+53d7,U+540c,U+544a,U+54e1,U+5728,U+58f2,U+5973,U+5b89,U+5c71,U+5e02,U+5e97,U+5f15,U+5fc3,U+5fdc,U+601d,U+611b,U+611f,U+671f,U+6728,U+6765,U+683c,U+6b21,U+6ce8,U+6d3b,U+6d77,U+7530,U+7740,U+7acb,U+7d50,U+826f,U+8f09,U+8fbc,U+9001,U+9053,U+91ce,U+9762,U+98df;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-115-400-normal.woff2) format('woff2');unicode-range:U+7c,U+3080,U+4ee5,U+5148,U+516c,U+521d,U+5225,U+529b,U+52a0,U+53ef,U+56de,U+56fd,U+5909,U+591a,U+5b66,U+5b9f,U+5bb6,U+5bfe,U+5e73,U+5e83,U+5ea6,U+5f53,U+6027,U+610f,U+6210,U+6240,U+660e,U+66f4,U+66f8,U+6709,U+6771,U+697d,U+69d8,U+6a5f,U+6c34,U+6cbb,U+73fe,U+756a,U+7684,U+771f,U+793a,U+7f8e,U+898f,U+8a2d,U+8a71,U+8fd1,U+9078,U+9577,U+96fb,U+ff5e;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-116-400-normal.woff2) format('woff2');unicode-range:U+a9,U+3010-3011,U+30e2,U+4e0b,U+4eca,U+4ed6,U+4ed8,U+4f53,U+4f5c,U+4f7f,U+53d6,U+540d,U+54c1,U+5730,U+5916,U+5b50,U+5c0f,U+5f8c,U+624b,U+6570,U+6587,U+6599,U+691c,U+696d,U+6cd5,U+7269,U+7279,U+7406,U+767a-767b,U+77e5,U+7d04,U+7d22,U+8005,U+80fd,U+81ea,U+8868,U+8981,U+89a7,U+901a,U+9023,U+90e8,U+91d1,U+9332,U+958b,U+96c6,U+9ad8,U+ff1a,U+ff1f;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-117-400-normal.woff2) format('woff2');unicode-range:U+4e,U+a0,U+3000,U+300c-300d,U+4e00,U+4e0a,U+4e2d,U+4e8b,U+4eba,U+4f1a,U+5165,U+5168,U+5185,U+51fa,U+5206,U+5229,U+524d,U+52d5,U+5408,U+554f,U+5831,U+5834,U+5927,U+5b9a,U+5e74,U+5f0f,U+60c5,U+65b0,U+65b9,U+6642,U+6700,U+672c,U+682a,U+6b63,U+6c17,U+7121,U+751f,U+7528,U+753b,U+76ee,U+793e,U+884c,U+898b,U+8a18,U+9593,U+95a2,U+ff01,U+ff08-ff09;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-118-400-normal.woff2) format('woff2');unicode-range:U+21-22,U+27-2a,U+2c-3b,U+3f,U+41-4d,U+4f-5d,U+61-7b,U+7d,U+ab,U+ae,U+b2-b3,U+b7,U+bb,U+c9,U+cd,U+d6,U+d8,U+dc,U+e0-e5,U+e7-ed,U+ef,U+f1-f4,U+f6,U+f8,U+fa,U+fc-fd,U+103,U+14d,U+1b0,U+300-301,U+1ebf,U+1ec7,U+2013-2014,U+201c-201d,U+2039-203a,U+203c,U+2048-2049,U+2113,U+2122,U+65e5,U+6708,U+70b9;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-119-400-normal.woff2) format('woff2');unicode-range:U+20,U+2027,U+3001-3002,U+3041-307f,U+3081-308f,U+3091-3093,U+3099-309a,U+309d-309e,U+30a1-30e1,U+30e3-30ed,U+30ef-30f0,U+30f2-30f4,U+30fb-30fe,U+ff0c,U+ff0e;}
+@font-face{font-family:'Yomogi';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/yomogi-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+
+:root {
+  --paper: #fbfaf7; --surface: #ffffff; --ink: #1d1d1b; --muted: #55534f;
+  --tone: #9c9a95; --tone-soft: #e3e2de; --accent: #3d3c39; --gold: #e6e5e1; --on-accent: #ffffff;
+  --line: #1d1d1b; --smudge: rgba(29, 29, 27, .18);
+  --title: "Shantell Sans", "Yomogi", "Comic Neue", sans-serif;   /* hand-lettered comic titles */
+  --display: var(--title); --sfx: var(--title); --serif-title: var(--title);
+  --body: "Comic Neue", "Yomogi", "Segoe UI", sans-serif;          /* clean reading text */
+  --read: var(--body); --jp: "Yomogi", "Shantell Sans", sans-serif;
+  --paper-img: url(../img/ui/paper.webp);
+  --sk-box: none;                                   /* panels: crisp ink, no sketch */
+  --sk-img: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22 viewBox=%220 0 120 120%22%3E%3Cpolyline points=%223.7,7.0 12.4,7.2 21.0,7.2 29.7,7.0 38.3,6.5 47.0,6.1 55.7,5.9 64.3,6.0 73.0,6.4 81.6,6.9 90.3,7.2 99.0,7.4 107.6,7.3 116.3,7.0%22 fill=%22none%22 stroke=%22%232b2a28%22 stroke-width=%222.1%22 stroke-opacity=%220.95%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpolyline points=%226.7,5.6 14.9,5.7 23.1,5.5 31.3,5.1 39.5,4.6 47.7,4.3 55.9,4.2 64.1,4.5 72.3,5.0 80.5,5.6 88.7,6.0 96.9,6.1 105.1,5.9 113.3,5.6%22 fill=%22none%22 stroke=%22%232b2a28%22 stroke-width=%221.1%22 stroke-opacity=%220.45%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpolyline points=%222.2,113.0 11.1,112.7 20.0,112.6 28.9,112.9 37.8,113.5 46.7,114.0 55.5,114.0 64.4,113.5 73.3,112.7 82.2,112.2 91.1,112.3 100.0,112.7 108.9,113.0 117.8,113.0%22 fill=%22none%22 stroke=%22%232b2a28%22 stroke-width=%222.1%22 stroke-opacity=%220.95%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpolyline points=%225.2,112.2 13.6,112.2 22.1,112.4 30.5,112.9 38.9,113.3 47.3,113.4 55.8,113.2 64.2,112.7 72.6,112.1 81.1,111.6 89.5,111.4 97.9,111.5 106.4,111.8 114.8,112.2%22 fill=%22none%22 stroke=%22%232b2a28%22 stroke-width=%221.1%22 stroke-opacity=%220.45%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpolyline points=%227.0,3.9 6.9,12.5 6.7,21.2 6.3,29.8 6.1,38.5 6.1,47.1 6.3,55.7 6.7,64.4 7.1,73.0 7.5,81.7 7.6,90.3 7.5,98.9 7.3,107.6 7.0,116.2%22 fill=%22none%22 stroke=%22%232b2a28%22 stroke-width=%222.1%22 stroke-opacity=%220.95%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpolyline points=%227.6,6.9 7.4,15.1 7.1,23.3 6.8,31.4 6.5,39.6 6.3,47.8 6.2,56.0 6.4,64.1 6.6,72.3 7.0,80.5 7.3,88.7 7.6,96.9 7.7,105.0 7.6,113.2%22 fill=%22none%22 stroke=%22%232b2a28%22 stroke-width=%221.1%22 stroke-opacity=%220.45%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpolyline points=%22113.0,2.6 112.8,11.4 112.5,20.1 112.3,28.8 112.2,37.6 112.2,46.3 112.4,55.0 112.7,63.8 113.0,72.5 113.2,81.2 113.4,89.9 113.4,98.7 113.2,107.4 113.0,116.1%22 fill=%22none%22 stroke=%22%232b2a28%22 stroke-width=%222.1%22 stroke-opacity=%220.95%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpolyline points=%22114.2,5.6 114.0,13.9 114.1,22.2 114.3,30.5 114.7,38.7 115.2,47.0 115.5,55.3 115.6,63.5 115.4,71.8 115.1,80.1 114.7,88.3 114.3,96.6 114.1,104.9 114.2,113.1%22 fill=%22none%22 stroke=%22%232b2a28%22 stroke-width=%221.1%22 stroke-opacity=%220.45%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+  --sk-accent: var(--sk-img) 14 / 12px / 5px round;  /* stickers and labels: a sketched pencil box */
+  --hatch: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2214%22 height=%2214%22 viewBox=%220 0 14 14%22%3E%3Cpath d=%22M-2 16 L16 -2 M-2 2 L2 -2 M12 16 L16 12%22 stroke=%22%232b2a28%22 stroke-opacity=%220.5%22 stroke-width=%221.1%22 stroke-linecap=%22round%22/%3E%3C/svg%3E");
+  --hatch-soft: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M-2 18 L18 -2 M-2 2 L2 -2 M14 18 L18 14%22 stroke=%22%231d1d1b%22 stroke-opacity=%220.13%22 stroke-width=%221.1%22 stroke-linecap=%22round%22/%3E%3C/svg%3E");
+  --hatch-dense: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%228%22 height=%228%22 viewBox=%220 0 8 8%22%3E%3Cpath d=%22M-2 10 L10 -2 M-2 2 L2 -2 M6 10 L10 6%22 stroke=%22%232b2a28%22 stroke-opacity=%220.55%22 stroke-width=%221.1%22 stroke-linecap=%22round%22/%3E%3C/svg%3E");
+  --scribble: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%2214%22 viewBox=%220 0 200 14%22 preserveAspectRatio=%22none%22%3E%3Cpolyline points=%222.0,6.8 7.0,6.5 12.1,7.8 17.1,6.9 22.1,7.0 27.1,6.1 32.2,5.0 37.2,4.5 42.2,4.8 47.2,4.4 52.3,4.8 57.3,6.4 62.3,6.9 67.3,7.8 72.4,7.3 77.4,7.0 82.4,6.8 87.4,5.6 92.5,4.8 97.5,4.1 102.5,3.9 107.5,5.6 112.6,5.4 117.6,7.2 122.6,7.2 127.6,8.1 132.7,7.2 137.7,7.2 142.7,5.8 147.7,4.6 152.8,4.8 157.8,4.7 162.8,5.1 167.8,5.6 172.9,6.2 177.9,7.4 182.9,7.1 187.9,7.7 193.0,7.0 198.0,5.8%22 fill=%22none%22 stroke=%22%232b2a28%22 stroke-width=%222.2%22 stroke-linecap=%22round%22/%3E%3Cpolyline points=%2212.0,9.5 17.4,8.3 22.8,8.0 28.2,7.8 33.6,6.8 39.0,7.0 44.4,6.9 49.8,7.6 55.2,8.2 60.5,8.6 65.9,9.2 71.3,8.8 76.7,9.5 82.1,9.5 87.5,8.5 92.9,8.0 98.3,7.3 103.7,7.5 109.1,6.5 114.5,6.7 119.9,6.6 125.3,7.7 130.7,8.6 136.1,9.5 141.5,9.8 146.8,9.1 152.2,9.6 157.6,8.1 163.0,8.2 168.4,6.9 173.8,6.7 179.2,6.2 184.6,7.3 190.0,7.7%22 fill=%22none%22 stroke=%22%232b2a28%22 stroke-opacity=%22.55%22 stroke-width=%221.3%22 stroke-linecap=%22round%22/%3E%3C/svg%3E");
+}
+
+/* ---------- paper and text ---------- */
+html, body { background: var(--paper) var(--paper-img); }
+body { color: var(--ink); font-family: var(--body); }
+h1, h2, h3, h4, .page-title, .sub-head, .sheet-h { font-family: var(--title); font-weight: 800; }
+h3, h4 { font-weight: 600; }
+[lang="ja"], small[lang="ja"] { font-family: var(--jp); }
+.nav a, .btn, button, .icon-btn, .kicker, .file-no, .pose-tag, .stat-key, label, legend { font-family: var(--title); }
+.nav a { font-weight: 600; }
+.nav a[aria-current="page"] { text-decoration: none; background: var(--scribble) no-repeat 0 100% / 100% .45rem; padding-bottom: .25rem; }
+
+/* screentone dots become light pencil hatching */
+.tone, .tone-bg { background-image: var(--hatch-soft) !important; background-size: 16px 16px !important; }
+
+/* pencil scribble under section titles */
+.sheet-h::after { border-top: 0 !important; height: .55rem; background: var(--scribble) no-repeat 0 50% / 100% 100%; }
+.sub-head { position: relative; padding-bottom: .35rem; }
+.sub-head::after { content: ""; position: absolute; left: 0; bottom: -.1rem; width: min(9rem, 70%); height: .55rem; background: var(--scribble) no-repeat 0 0 / 100% 100%; }
+
+/* stickers and labels: a scrap of paper with a sketched pencil box */
+.kicker, .file-no, .pose-tag {
+  background: var(--surface) !important; color: var(--ink) !important; border: 2px solid var(--line); border-image: var(--sk-accent);
+  font-weight: 600; letter-spacing: .04em; box-shadow: 2px 3px 0 var(--smudge); }
+.pose-tag { transform: rotate(-2deg); }
+
+/* round faces: a clean ink ring with a faint pencil ring around it */
+.face { border: 2.5px solid var(--line) !important; outline: 1px solid rgba(29, 29, 27, .45); outline-offset: 2px; background: var(--surface); }
+.face--mystery { background: var(--surface) var(--hatch-dense) !important; color: var(--ink) !important; }
+
+/* stats: ink outline, hatched graphite fill */
+.stat-bar { background: var(--surface) !important; }
+.stat-bar span { background: var(--ink) var(--hatch-dense) !important; }
+
+/* action view: hatching instead of dots; the cut-out pictures never need blending */
+.cm-stage { background-color: var(--surface) !important; background-image: var(--hatch) !important; background-size: 16px 16px !important; }
+.cm-pose { mix-blend-mode: normal !important; }
+
+/* footer: a scribbled pencil rule */
+.site-footer { border-top: 0 !important; position: relative; }
+.site-footer::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 12px; background: var(--scribble) repeat-x 0 0 / 520px 12px; }
+.nav { gap: .2rem .8rem; flex-wrap: nowrap; }
+.nav a { font-size: .88rem; white-space: nowrap; }
+
+/* home key visual: faint pencil rays on white paper instead of a grey screentone burst */
+.kv-stickers { --kv-ray1: #efeee9; --kv-ray2: #f9f8f5; --kv-glow: #ffffff; --kv-dot: #d6d5d0; }
+.kv-bg::after { opacity: .14 !important; }
+/* members gate: paper with soft pencil hatching instead of screentone dots */
+html.mv-gated body { background-color: var(--paper) !important; background-image: var(--hatch-soft), var(--paper-img) !important; background-size: 16px 16px, auto !important; }
+.tone-fade { background-image: var(--hatch-soft) !important; background-size: 16px 16px !important; }
+/* the scribble marks the current page only in the desktop menu; the phone drawer keeps its own highlight */
+@media (max-width: 1180px) { .nav a[aria-current="page"] { background: revert-layer; background: var(--ink); color: var(--paper); padding-bottom: revert; } }
+
+/* ---- v26c: the page-transition effects drawn in pencil (dust, smoke, gusts, stars, the Updates blast) */
+.sh-pencil { filter: none; }
+.sh-star { fill: var(--paper, #fbfaf7) !important; stroke: #2b2a28; stroke-width: 2.4; stroke-linejoin: round; }
+.up-boom { --b1: url(#pfx-xhatch); --b2: #fbfaf7; --b3: url(#pfx-hatch-d); --ink: #2b2a28; --say: #fbfaf7; }
+:root:not([data-colour="colour"]) .up-b3 { stroke: #2b2a28; }
+html.up-enter body::after { background: #fbfaf7 var(--hatch-dense); }
+:root:not([data-colour="colour"]) .home-burst, :root:not([data-colour="colour"]).home-enter body::before {
+  background: radial-gradient(circle at 50% 50%, #fbfaf7 0 12%, transparent 34%),
+    repeating-conic-gradient(from 0deg at 50% 50%, transparent 0deg 9deg, #fbfaf7 9deg 18deg),
+    var(--hatch-dense), #fbfaf7; }
+
+/* =====================================================================
+   v26: PAGE BANNERS (TikTok profile-header look), one per page and per story arc.
+   Content lives in data/banners.json (arc > page). A missing scene shows the rough "coming soon" sketch.
+   ===================================================================== */
+.pb { position: relative; margin-bottom: 1.5rem; }
+.pb-scene { position: relative; height: clamp(200px, 30vw, 400px); overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%); mask-image: linear-gradient(to bottom, #000 45%, transparent 100%); }
+.pb-scene img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.pb-arc { position: absolute; top: .9rem; left: max(1.25rem, calc((100% - 1120px) / 2)); z-index: 2;
+  font-family: var(--display); font-size: .95rem; letter-spacing: .05em; padding: .15rem .7rem;
+  background: var(--surface); color: var(--ink); border: 2px solid var(--line); border-image: var(--sk-accent); box-shadow: 2px 3px 0 var(--smudge); transform: rotate(-1.5deg); }
+.pb-arc b { font-weight: 400; color: var(--muted); }
+.pb-row { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 1.25rem; margin-top: calc(-1 * clamp(70px, 9vw, 130px)); }
+.pb-text { min-width: 0; padding-bottom: .25rem; }
+.pb-title { margin: 0; font-family: var(--title); font-weight: 800; font-size: clamp(2.5rem, 6.4vw, 4.6rem); line-height: .95; letter-spacing: .01em;
+  text-shadow: 0 0 14px var(--paper), 0 0 4px var(--paper); }
+.pb-handle { margin: .45rem 0 0; font-size: 1.15rem; color: var(--muted); }
+.pb-handle b { font-weight: 400; color: var(--ink); }
+.pb-stats { display: flex; gap: clamp(1.25rem, 4vw, 3rem); list-style: none; margin: .9rem 0 0; padding: 0; }
+.pb-stats li { display: flex; flex-direction: column; line-height: 1.05; }
+.pb-stats b { font-family: var(--title); font-size: clamp(1.7rem, 3.2vw, 2.3rem); font-weight: 800; }
+.pb-stats span { color: var(--muted); font-size: 1.05rem; }
+.pb-avatar { flex: none; width: clamp(104px, 15vw, 190px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; position: relative;
+  background: var(--surface); border: 3px solid var(--line); outline: 1px solid rgba(29, 29, 27, .45); outline-offset: 3px; box-shadow: 5px 5px 0 var(--ink); }
+.pb-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.pb + .char-jump { margin-top: 0; }
+/* the rough "coming soon" sketch is graphite lines on clear paper: in charcoal mode draw it in white pencil */
+@media (max-width: 640px) {
+  .pb-scene { height: 46vw; }
+  .pb-row { align-items: flex-start; margin-top: -3.5rem; flex-direction: column-reverse; gap: .4rem; }
+  .pb-avatar { width: 96px; align-self: flex-end; margin-top: -2.75rem; }
+  .pb-stats { gap: 1.5rem; }
+}
+
+
+/* the page's own intro under a banner: its words and buttons on the left, the series cover (a pinned card) on the right */
+.pb-intro { padding-block: .75rem 2.25rem !important; }
+.pb-intro.with-cover .wrap { grid-template-columns: minmax(0, 1fr) clamp(150px, 17vw, 210px) !important; align-items: start !important; gap: 1rem 2.5rem !important; }
+.pb-intro .lede { margin-top: 0; font-size: 1.12rem; max-width: 60ch; }
+.pb-intro .intro-cover { margin-top: -1rem; }
+.pb-text { text-align: left; }
+@media (max-width: 640px) {
+  .pb-intro.with-cover .wrap { grid-template-columns: minmax(0, 1fr) 30% !important; }
+  .pb-intro .intro-cover { order: 0 !important; margin-top: 0; }
+  .pb-intro .intro-cover .series-cover { width: 100% !important; margin: 0 !important; }
+}
+
+/* ---------- title-card banners (v26 final formula): the page name is drawn, with the characters playing on it ---------- */
+.pb--card { position: relative; padding: 3.25rem 0 .75rem; }
+.pb--card .pb-arc { top: .9rem; }
+.pb-cardwrap { display: flex; justify-content: center; }
+.pb-card { display: block; width: auto; max-width: min(100%, 980px); max-height: clamp(220px, 30vw, 380px); height: auto; filter: drop-shadow(0 2px 0 rgba(29, 29, 27, .06)); }
+.pb--card .pb-row { margin-top: .4rem; align-items: center; padding-top: .9rem; position: relative; }
+.pb--card .pb-row::before { content: ""; position: absolute; left: 1.25rem; right: 1.25rem; top: 0; height: 10px; background: var(--scribble) repeat-x 0 0 / 420px 10px; opacity: .8; }
+.pb--card .pb-handle { margin-top: 0; }
+.pb--card .pb-avatar { width: clamp(84px, 10vw, 120px); box-shadow: 4px 4px 0 var(--ink); }
+@media (max-width: 640px) {
+  .pb--card { padding-top: 2.9rem; }
+  .pb--card .pb-row { flex-direction: row; align-items: flex-start; margin-top: .25rem; }
+  .pb--card .pb-avatar { width: 72px; margin-top: 0; align-self: flex-start; }
+}
+
+/* v26b: TikTok-style header, our own take - no avatar circle. A wide, soft copy of the title card fills the band behind it
+   and fades out towards the upper edge; the crisp title card sits on top, the profile text right under it. */
+.pb--card .pb-avatar { display: none; }
+.pb-stage { position: relative; }
+.pb-backdrop { position: absolute; left: 0; right: 0; top: -3.25rem; bottom: -.5rem; background-size: cover; background-position: center 45%;
+  opacity: .14; filter: blur(1.5px) grayscale(1); pointer-events: none;
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 18%, #000 38%, rgba(0,0,0,.35) 68%, transparent 100%);
+  mask-image: linear-gradient(to top, transparent 0%, #000 18%, #000 38%, rgba(0,0,0,.35) 68%, transparent 100%); }
+.pb--card .pb-cardwrap { position: relative; z-index: 1; }
+.pb--card .pb-arc { z-index: 2; }
+.pb--card .pb-row::before { left: 0; right: 0; }
+
+/* v26c (Gensakusha): a mix of both - on computers the title card's lower part turns see-through and the profile text
+   sits over it (no soft backdrop); on phones the readable version with the soft backdrop stays. */
+@media (min-width: 701px) {
+  .pb-backdrop { display: none; }
+  .pb-card { -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 60%, rgba(0,0,0,.6) 84%, rgba(0,0,0,.4) 100%);
+             mask-image: linear-gradient(to bottom, #000 0, #000 60%, rgba(0,0,0,.6) 84%, rgba(0,0,0,.4) 100%); }
+  .pb--card .pb-row { margin-top: -.6rem; padding-top: 0; }
+  .pb--card .pb-row::before { display: none; }
+  .pb--card .pb-text { text-shadow: 0 0 4px #fbfaf7, 0 0 10px #fbfaf7, 0 0 18px #fbfaf7; }
+  .pb--card .pb-cardwrap { justify-content: center; }   /* the title card always stays in the middle (Gensakusha) */
+}

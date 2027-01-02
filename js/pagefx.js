@@ -83,6 +83,39 @@
     return picked;
   }
   function n2(v) { return Math.round(v * 10) / 10; }
+  // ---- v26 pencil kit: every puff, smoke, gust and flame is drawn like the rest of the site - graphite outlines
+  //      (two slightly different passes, like a quick pencil sketch) and hatching instead of digital gradients
+  var PAPER = '#fbfaf7', GRAPH = '#2b2a28';
+  function pencilDefs() {
+    if (document.getElementById('pfx-defs')) return;
+    var line = function (id, gap, w, op, ang) {
+      return '<pattern id="' + id + '" patternUnits="userSpaceOnUse" width="' + gap + '" height="' + gap + '" patternTransform="rotate(' + ang + ')">' +
+        '<line x1="0" y1="0" x2="0" y2="' + gap + '" stroke="' + GRAPH + '" stroke-width="' + w + '" stroke-opacity="' + op + '"/></pattern>';
+    };
+    var d = document.createElement('div'); d.id = 'pfx-defs'; d.setAttribute('aria-hidden', 'true');
+    d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+    d.innerHTML = '<svg width="0" height="0" focusable="false"><defs>' + line('pfx-hatch-l', 8, 1.1, .34, 40) + line('pfx-hatch', 6, 1.3, .55, 40) +
+      line('pfx-hatch-d', 4.5, 1.4, .62, 40) +
+      '<pattern id="pfx-xhatch" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(40)"><rect width="7" height="7" fill="' + PAPER + '"/>' +
+      '<line x1="0" y1="0" x2="0" y2="7" stroke="' + GRAPH + '" stroke-width="1.3" stroke-opacity=".5"/><line x1="0" y1="0" x2="7" y2="0" stroke="' + GRAPH + '" stroke-width="1.1" stroke-opacity=".35"/></pattern>' +
+      '</defs></svg>';
+    (document.body || document.documentElement).appendChild(d);
+  }
+  // a pencil-drawn cloud puff: paper inside, a hatched shadow along the bottom, a sketchy double outline
+  //   tone: 'l' light (dust, smoke), 'm' normal, 'd' dark
+  var sk = 11;
+  function ppuff(cx, cy, r, lw, tone, op) {
+    sk = (sk * 7 + 13) % 101;
+    var j = (sk / 101 - .5), a1 = 2.9 + j * .2, a2 = .25 - j * .2;
+    var A = [cx + Math.cos(a1) * r, cy + Math.sin(a1) * r], B = [cx + Math.cos(a2) * r, cy + Math.sin(a2) * r];
+    var hatch = tone === 'l' ? 'pfx-hatch-l' : tone === 'd' ? 'pfx-hatch-d' : 'pfx-hatch';
+    var w = Math.max(1.4, lw * (tone === 'l' ? .5 : .7));
+    return '<circle cx="' + n2(cx) + '" cy="' + n2(cy) + '" r="' + n2(r) + '" fill="' + PAPER + '"' + (op != null ? ' fill-opacity="' + op + '"' : '') + '/>' +
+      '<path d="M' + n2(A[0]) + ' ' + n2(A[1]) + 'A' + n2(r) + ' ' + n2(r) + ' 0 0 0 ' + n2(B[0]) + ' ' + n2(B[1]) + 'Q' + n2(cx + r * .1) + ' ' + n2(cy + r * (.02 + j * .12)) + ' ' + n2(A[0]) + ' ' + n2(A[1]) + 'Z" fill="url(#' + hatch + ')"/>' +
+      '<circle cx="' + n2(cx) + '" cy="' + n2(cy) + '" r="' + n2(r) + '" fill="none" stroke="' + GRAPH + '" stroke-width="' + n2(w) + '" stroke-opacity="' + (tone === 'l' ? .55 : .72) + '" stroke-linecap="round" stroke-dasharray="' + n2(r * 4.6) + ' ' + n2(r * .22) + '"/>' +
+      '<ellipse cx="' + n2(cx + j * r * .06) + '" cy="' + n2(cy - j * r * .05) + '" rx="' + n2(r * (1.02 + j * .03)) + '" ry="' + n2(r * (.97 - j * .03)) + '" transform="rotate(' + n2(j * 40) + ' ' + n2(cx) + ' ' + n2(cy) + ')" fill="none" stroke="' + GRAPH + '" stroke-width="' + n2(w * .6) + '" stroke-opacity=".5" stroke-dasharray="' + n2(r * 2.2) + ' ' + n2(r * .7) + '"/>';
+  }
+
   var seed = 7; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
   function stop(o, c, a) { return '<stop offset="' + o + '" stop-color="' + c + '"' + (a == null ? '' : ' stop-opacity="' + a + '"') + '/>'; }
   // colour gradients used by the clouds, the smoke, the flame and the wind
@@ -107,8 +140,9 @@
   // one puff: cartoony (outlined, with a highlight), soft grey dust, or see-through smoke
   function puff(D, st, cx, cy, r, lw, extra) {
     var c = '<circle cx="' + n2(cx) + '" cy="' + n2(cy) + '" r="';
-    if (D.kind === 'smoke') return '<g class="pf"' + extra + '>' + c + n2(r) + '" fill="url(#chg-smoke)"/></g>';
+    if (D.kind === 'smoke') return '<g class="pf"' + extra + '>' + ppuff(cx, cy, r, lw, 'l', .92) + '</g>';
     if (D.look === 'soft') return '<g class="pf"' + extra + '>' + billow(cx, cy, r, st, lw) + '</g>';
+    return '<g class="pf"' + extra + '>' + ppuff(cx, cy, r, lw, 'm') + '</g>';
     return '<g class="pf"' + extra + '>' + c + n2(r) + '" fill="' + st.line + '"/>' + c + n2(r - lw) + '" fill="' + st.fill + '"/>' +
       '<path d="M' + n2(cx - r * .62) + ' ' + n2(cy - r * .05) + 'A' + n2(r * .66) + ' ' + n2(r * .66) + ' 0 0 1 ' + n2(cx - r * .08) + ' ' + n2(cy - r * .62) +
       '" fill="none" stroke="' + st.hi + '" stroke-width="' + n2(lw * 1.5) + '" stroke-linecap="round"/></g>';
@@ -118,9 +152,9 @@
     var out = '', a0 = rnd() * 6.28;
     for (var i = 0; i < 4; i++) {
       var a = a0 + i * 1.57 + (rnd() - .5) * .6, d = r * (.62 + rnd() * .15), rs = r * (.42 + rnd() * .14);
-      out += '<circle cx="' + n2(cx + Math.cos(a) * d) + '" cy="' + n2(cy + Math.sin(a) * d) + '" r="' + n2(rs) + '" fill="url(#chg-soft)" stroke="' + st.line + '" stroke-opacity=".18" stroke-width="' + n2(lw * .6) + '"/>';
+      out += ppuff(cx + Math.cos(a) * d, cy + Math.sin(a) * d, rs, lw, 'l');
     }
-    return out + '<circle cx="' + n2(cx) + '" cy="' + n2(cy) + '" r="' + n2(r * .82) + '" fill="url(#chg-soft)" stroke="' + st.line + '" stroke-opacity=".14" stroke-width="' + n2(lw * .6) + '"/>';
+    return out + ppuff(cx, cy, r * .82, lw, 'l');
   }
   function curl(cx, cy, r, colour, sw, op, flip) {
     var f = flip ? -1 : 1, sweep = flip ? 1 : 0;
@@ -137,7 +171,8 @@
     // when the runner comes back through, everything is pushed away from them: up from the ground, or
     // up and down away from the middle for Eira
     function away(py) { return ground ? -1 : (py < cy ? -1 : 1); }
-    if (D.kind !== 'cloud') out += '<rect class="ch-base" style="--bd:' + (T * (D.kind === 'wind' ? 1.5 : 1.05)).toFixed(3) + 's" x="0" y="0" width="' + W + '" height="' + H + '" fill="' + (D.kind === 'wind' ? 'url(#chg-wb)' : st.base) + '"/>';
+    if (D.kind !== 'cloud') out += '<g class="ch-base" style="--bd:' + (T * (D.kind === 'wind' ? 1.5 : 1.05)).toFixed(3) + 's"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="' + PAPER + '"/>' +
+      '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="url(#' + (D.kind === 'wind' ? 'pfx-xhatch' : 'pfx-hatch-l') + ')"/></g>';
     if (D.kind === 'wind') {
       var rows = 9, bh = H / (rows - 2);
       for (var i = 0; i < rows; i++) {
@@ -150,8 +185,8 @@
         var dl = kind === 'in' ? T * .95 * Math.pow(Math.min(1, mid), .8) : .02 + mid * .16;
         var wy = away(rowMid) * (bh * 1.2 + v * .5);
         var curls = '';
-        for (var k = 0; k < 2; k++) curls += curl(W * (.2 + .5 * k + rnd() * .2), y + bh * .55, bh * .2, st.pale, Math.max(2, bh * .045), .55, false);
-        out += '<g class="wr" style="--d:' + dl.toFixed(3) + 's;--wy:' + n2(wy) + 'px"><path d="' + d + '" fill="url(#' + (i % 2 ? 'chg-wr2' : 'chg-wr') + ')"/>' + curls + '</g>';
+        for (var k = 0; k < 2; k++) curls += curl(W * (.2 + .5 * k + rnd() * .2), y + bh * .55, bh * .2, GRAPH, Math.max(2, bh * .03), .7, false);
+        out += '<g class="wr" style="--d:' + dl.toFixed(3) + 's;--wy:' + n2(wy) + 'px"><path d="' + d + '" fill="' + PAPER + '"/><path d="' + d + '" fill="url(#' + (i % 2 ? 'pfx-hatch-d' : 'pfx-hatch') + ')" stroke="' + GRAPH + '" stroke-width="' + n2(Math.max(2, bh * .025)) + '" stroke-opacity=".85" stroke-linejoin="round"/>' + curls + '</g>';
       }
     } else {
       var s = Math.max(W, H) / 4.6, r0 = s * .8, lw = Math.max(3, s * .035);
@@ -176,15 +211,15 @@
       for (var i = 0; i < 6; i++) {
         var y = cy + (i - 2.5) * bh * .3, a = bh * (.1 + i % 2 * .08), L = h * (1.1 + i * .15), d = 'M' + n2(len) + ' ' + n2(y);
         for (var x = len; x > 0; x -= L / 2) d += 'Q' + n2(x - L / 4) + ' ' + n2(y + ((Math.round(x / (L / 2)) % 2) ? a : -a)) + ' ' + n2(x - L / 2) + ' ' + n2(y);
-        out += '<path d="' + d + '" fill="none" stroke="url(#chg-wl)" stroke-opacity="' + (i % 2 ? .7 : 1) + '" stroke-width="' + n2(bh * (.17 - Math.abs(i - 2.5) * .03)) + '" stroke-linecap="round"/>';
+        out += '<path d="' + d + '" fill="none" stroke="' + GRAPH + '" stroke-opacity="' + (i % 2 ? .45 : .8) + '" stroke-width="' + n2(bh * (.17 - Math.abs(i - 2.5) * .03)) + '" stroke-linecap="round"/>';
       }
-      for (var c = 1; c < 6; c++) out += curl(len - c * h * .9, cy + (c % 2 ? -1 : 1) * bh * .3, bh * (.18 + c * .02), c < 3 ? st.bright : st.mid, Math.max(2, bh * .06), (1 - c * .14).toFixed(2), true);
+      for (var c = 1; c < 6; c++) out += curl(len - c * h * .9, cy + (c % 2 ? -1 : 1) * bh * .3, bh * (.18 + c * .02), GRAPH, Math.max(2, bh * .06), (1 - c * .14).toFixed(2), true);
     } else if (D.kind === 'smoke') {
       // the flame is drawn on its own; the smoke starts where the flame fades out, getting bigger and fainter
       var fl = D.w * .55, x = len - fl, k = 0;
       while (x > -h) {
         var dist = (len - fl - x) / len, r = bh * (.3 + dist * 1.1), yj = (k % 2 ? -1 : 1) * r * .25;
-        out += '<circle cx="' + n2(x) + '" cy="' + n2(cy + yj) + '" r="' + n2(Math.min(r, H2 / 2 - 2)) + '" fill="url(#chg-smoke-t)" opacity="' + n2(Math.max(.4, 1 - dist * .7)) + '"/>';
+        out += '<g opacity="' + n2(Math.max(.35, 1 - dist * .75)) + '">' + ppuff(x, cy + yj, Math.min(r, H2 / 2 - 2), h * .02, 'l') + '</g>';
         x -= Math.max(h * .16, r * .75); k++;
       }
     } else {
@@ -193,6 +228,7 @@
       while (xx > -h) {
         var ds = (len - xx) / len, rr = Math.min(bh * (.32 + ds * .9), H2 / 2 - 2), yy = cy + (kk % 2 ? -1 : 1) * rr * .28;
         if (D.look === 'soft') fills += billow(xx, yy, rr * .9, st, lw);
+        else if (true) fills += ppuff(xx, yy, rr, lw, 'm');
         else {
           lines += '<circle cx="' + n2(xx) + '" cy="' + n2(yy) + '" r="' + n2(rr) + '" fill="' + st.line + '"/>';
           fills += '<circle cx="' + n2(xx) + '" cy="' + n2(yy) + '" r="' + n2(rr - lw) + '" fill="' + st.fill + '"/>';
@@ -208,10 +244,12 @@
     // Eira's jetpack flame: red at the bottles, orange, yellow, then a faint blue tip
     var fw = D.w * .62, fh = fw * .3, left = D.ox * D.w - fw + D.w * .03, top = D.oy * h - fh / 2;
     return '<svg class="ch-flame" viewBox="0 0 200 64" preserveAspectRatio="none" style="left:' + n2(left) + 'px;top:' + n2(top) + 'px;width:' + n2(fw) + 'px;height:' + n2(fh) + 'px">' +
-      '<path d="M200 12C150 2 80 10 0 32C80 54 150 62 200 52Z" fill="url(#chg-fl)"/>' +
-      '<path d="M200 22C168 16 124 20 64 32C124 44 168 48 200 42Z" fill="url(#chg-fc)"/></svg>';
+      '<path d="M200 12C150 2 80 10 0 32C80 54 150 62 200 52Z" fill="' + PAPER + '"/>' +
+      '<path d="M200 12C150 2 80 10 0 32C80 54 150 62 200 52Z" fill="url(#pfx-hatch-d)" stroke="' + GRAPH + '" stroke-width="2.2" vector-effect="non-scaling-stroke"/>' +
+      '<path d="M200 22C168 16 124 20 64 32C124 44 168 48 200 42Z" fill="' + PAPER + '" stroke="' + GRAPH + '" stroke-width="1.4" stroke-opacity=".7" vector-effect="non-scaling-stroke"/></svg>';
   }
   function dash(who, kind) {
+    pencilDefs();
     var D = DASH[who], st = colourOn() ? D.c : D.bw, W = innerWidth, H = innerHeight;
     var h = Math.round(Math.max(D.size[0], Math.min(D.size[2], H * D.size[1])));
     D.w = h * D.ar;
@@ -230,8 +268,19 @@
     return o;
   }
   // ---- Eira's shrink ray (GO! GO! Book)
+  // v26d: the page's background picture goes with the page when it falls (Shenanigans) or spirals away (GO! GO!):
+  // a copy of the screenful of background is laid inside the page, and the background behind it is cleared
+  function carryBg(b) {
+    if (!b || b === document.body || !document.body.classList.contains('has-page-bg')) return;
+    var pr = b.getBoundingClientRect(), bs = getComputedStyle(document.body);
+    var l = document.createElement('div'); l.className = 'pg-carry-bg'; l.setAttribute('aria-hidden', 'true');
+    l.style.cssText = 'left:' + Math.round(-pr.left) + 'px;top:' + Math.round(-pr.top) + 'px;width:' + innerWidth + 'px;height:' + innerHeight + 'px;' +
+      'background-image:' + bs.backgroundImage + ';background-color:' + bs.backgroundColor;
+    b.insertBefore(l, b.firstChild);
+    root.classList.add('bg-carried');
+  }
   function zapSrc() {
-    var p = colourOn() ? 'img/colour/blaster-eira.webp' : 'img/blaster-eira.webp';
+    var p = colourOn() ? 'img/colour/blaster-eira.webp' : 'img/blaster-eira.webp?v=fc1';
     return (window.__ASSET && window.__ASSET[p]) || p;
   }
   function zap(href) {
@@ -268,9 +317,11 @@
       '<text class="gg-zap-txt" x="' + Math.round(cx) + '" y="' + Math.round(cy + s * .06) + '" style="transform-origin:' + Math.round(cx) + 'px ' + Math.round(cy) + 'px;font-size:' + Math.round(s * .2) + 'px">ZAP!</text></svg>';
     root.appendChild(o);                                    // outside <body>, so it doesn't shrink with the page
     // the page spirals down into a dot where the beam hit
-    var b = document.body;
-    b.style.transformOrigin = Math.round(cx) + 'px ' + Math.round(scrollY + cy) + 'px';
+    var b = document.getElementById('pg') || document.body;
+    var pr0 = b.getBoundingClientRect();                  // the page starts right of the menu and under the search bar
+    b.style.transformOrigin = Math.round(cx - pr0.left) + 'px ' + Math.round(cy - pr0.top) + 'px';
     setTimeout(function () {
+      carryBg(b);
       root.classList.add('gg-zapping');                    // the backdrop behind the shrinking page
       if (b.animate) b.animate([{ transform: 'none' }, { transform: 'rotate(-200deg) scale(.55)', offset: .45 }, { transform: 'rotate(-560deg) scale(.015)' }],
         { duration: 560, easing: 'cubic-bezier(.5,0,.8,.3)', fill: 'forwards' });
@@ -296,10 +347,11 @@
       '<img class="sh-fall" src="' + climbSrc('fall') + '" alt="">';
     root.appendChild(o);                                    // outside <body>, so it doesn't slide down with the page
     // he still has hold of the edge of the page when he falls, so it comes down with him
-    var b = document.body;
+    var b = document.getElementById('pg') || document.body;
     setTimeout(function () {
+      carryBg(b);
       root.classList.add('sh-drag');
-      b.style.transformOrigin = '50% ' + Math.round(scrollY) + 'px';
+      b.style.transformOrigin = '50% ' + Math.round(-b.getBoundingClientRect().top) + 'px';
       if (b.animate) b.animate([{ transform: 'none' }, { transform: 'translateY(4vh) rotate(-1.5deg)', offset: .18 }, { transform: 'translateY(118vh) rotate(5deg)' }],
         { duration: 480, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'forwards' });
     }, 1560);
@@ -385,14 +437,14 @@
     return [pick.who, pick.name, pick.line];
   }
   function landing() {
+    pencilDefs();
     var say = pickSay(), W = innerWidth, H = innerHeight;
     // the dust cloud: puffs along the bottom edge, highest in the middle
     var puffs = '', n = Math.max(7, Math.round(W / 110));
     for (var i = 0; i <= n; i++) {
       var f = i / n, x = f * W, mid = 1 - Math.abs(f - .5) * 2, r = (H * .1 + H * .13 * mid) * (.85 + ((i * 37) % 10) / 30);
       var y = H + r * .25 - H * .06 * mid;
-      puffs += '<g class="sh-puff" style="--d:' + (.04 + Math.abs(f - .5) * .32).toFixed(2) + 's"><circle cx="' + Math.round(x) + '" cy="' + Math.round(y) + '" r="' + Math.round(r) + '"/>' +
-        '<path d="M' + Math.round(x - r * .6) + ' ' + Math.round(y - r * .1) + 'A' + Math.round(r * .62) + ' ' + Math.round(r * .62) + ' 0 0 1 ' + Math.round(x - r * .1) + ' ' + Math.round(y - r * .62) + '"/></g>';
+      puffs += '<g class="sh-puff sh-pencil" style="--d:' + (.04 + Math.abs(f - .5) * .32).toFixed(2) + 's">' + ppuff(x, y, r, Math.max(3, r * .04), 'm') + '</g>';
     }
     var stars = '';
     [[-.32, -.5, 1], [.3, -.58, .8], [-.15, -.72, .7], [.18, -.38, .9], [.42, -.3, .6]].forEach(function (s, j) {
@@ -440,6 +492,26 @@
     });
     return o;
   }
+  // ---- the Privacy page: a hospital privacy curtain swishes across on its rail; Kigiraya pops up over it to peek
+  // (img/pv-kigiraya.webp, Final Cut), Eira leans in and yanks it shut (img/pv-eira.webp). Arriving, it's pulled back.
+  var PV = { kigi: ['img/pv-kigiraya.webp', 'img/peek-kigiraya.webp'], eira: ['img/pv-eira.webp', 'img/peek-eira.webp'] };
+  function pvImg(cls, pair) {
+    var im = new Image(); im.alt = ''; im.decoding = 'async'; im.className = cls;
+    im.onerror = function () { if (im.dataset.alt) return; im.dataset.alt = '1'; im.classList.add('is-standin'); im.src = artSrc(pair[1]); };
+    im.src = artSrc(pair[0]);
+    return im;
+  }
+  function privCurtain(kind) {
+    var o = document.createElement('div'); o.setAttribute('aria-hidden', 'true');
+    o.className = 'pv-curtain pv-curtain--' + kind;
+    o.innerHTML = '<i class="pv-wall"></i><span class="pv-cloth"><i class="pv-rings"></i><i class="pv-mesh"></i>' +
+      '<span class="pv-plate"><b lang="ja">プライバシー</b><span>Privacy</span></span></span><i class="pv-rail"></i>';
+    if (kind === 'close') {
+      o.insertBefore(pvImg('pv-kigi', PV.kigi), o.querySelector('.pv-cloth'));
+      o.appendChild(pvImg('pv-eira', PV.eira));
+    }
+    return o;
+  }
   // the studio's seal: 作家之印 ("the author's seal"), read top to bottom, right column first
   function seal(kind) {
     var o = document.createElement('div'); o.setAttribute('aria-hidden', 'true');
@@ -466,6 +538,7 @@
     return pts.join(' ');
   }
   function boom(kind, x, y) {
+    pencilDefs();
     var o = document.createElement('div'); o.setAttribute('aria-hidden', 'true');
     o.className = 'up-boom up-boom--' + kind;
     try { document.fonts && document.fonts.load('1em Bangers'); } catch (e) {}
@@ -487,6 +560,7 @@
     if (path === 'gogo.html') return [zapSrc()];
     if (path === 'behind-the-scenes.html') return PEEK.map(function (h) { return artSrc(h.src); });
     if (path === 'shenanigans.html') return ['peek', 'stretch', 'fall', 'shoe'].map(climbSrc);
+    if (path === 'privacy.html') return [artSrc(PV.kigi[0]), artSrc(PV.eira[0])];
     return [];
   }
   var warmed = {}, fetched = {};
@@ -573,6 +647,14 @@
       };
       if (document.body) part(); else document.addEventListener('DOMContentLoaded', part);
     }
+    if (take('pvCurtain') === '1') {
+      root.classList.add('pv-enter');                     // the closed curtain covers the page until it exists
+      var pull = function () {
+        var o = privCurtain('open'); document.body.appendChild(o); root.classList.remove('pv-enter');
+        setTimeout(function () { o.remove(); }, 1350);
+      };
+      if (document.body) pull(); else document.addEventListener('DOMContentLoaded', pull);
+    }
     if (take('abSeal') === '1') {
       root.classList.add('ab-enter');                     // plain paper until the page exists
       var lift = function () {
@@ -598,8 +680,8 @@
   addEventListener('pageshow', function (e) {
     if (!e.persisted) return;
     going = false;
-    root.classList.remove('ln-enter', 'home-enter', 'mg-enter', 'ch-enter', 'gg-enter', 'gg-pop', 'gg-zapping', 'sh-drag', 'bts-enter', 'ab-enter', 'ab-thud', 'up-enter'); document.body.style.transform = ''; document.body.getAnimations && document.body.getAnimations().forEach(function (x) { x.cancel(); });
-    Array.prototype.forEach.call(document.querySelectorAll('.ln-turn, .home-burst, .mg-slam, .ch-dash, .gg-zap, .sh-climb, .sh-land, .bs-curtain, .ab-seal, .up-boom'), function (o) { o.remove(); });
+    root.classList.remove('ln-enter', 'home-enter', 'mg-enter', 'ch-enter', 'gg-enter', 'gg-pop', 'gg-zapping', 'sh-drag', 'bts-enter', 'ab-enter', 'ab-thud', 'up-enter', 'pv-enter', 'bg-carried'); document.querySelectorAll('.pg-carry-bg').forEach(function (x) { x.remove(); }); [document.body, document.getElementById('pg')].forEach(function (el) { if (!el) return; el.style.transform = ''; el.getAnimations && el.getAnimations().forEach(function (x) { x.cancel(); }); });
+    Array.prototype.forEach.call(document.querySelectorAll('.ln-turn, .home-burst, .mg-slam, .ch-dash, .gg-zap, .sh-climb, .sh-land, .bs-curtain, .ab-seal, .up-boom, .pv-curtain'), function (o) { o.remove(); });
   });
   // ---- leaving
   var going = false;
@@ -618,7 +700,8 @@
     var toBts = path === 'behind-the-scenes.html' && here !== 'behind-the-scenes.html';
     var toAbout = path === 'about.html' && here !== 'about.html';
     var toUpd = path === 'updates.html' && here !== 'updates.html';
-    if (!toHome && !toNovel && !toManga && !toChars && !toGogo && !toShen && !toBts && !toAbout && !toUpd) return;
+    var toPriv = path === 'privacy.html' && here !== 'privacy.html';
+    if (!toHome && !toNovel && !toManga && !toChars && !toGogo && !toShen && !toBts && !toAbout && !toUpd && !toPriv) return;
     if (toHome && here === 'index.html') return;
     if (toNovel && path === here) return;
     // the manga: from any other page, or from the chapter menu into a chapter (and back)
@@ -645,6 +728,12 @@
       root.appendChild(seal('in'));
       setTimeout(function () { root.classList.add('ab-thud'); }, 360);
       setTimeout(function () { location.href = href; }, 980);
+      return;
+    }
+    if (toPriv) {
+      try { sessionStorage.setItem('pvCurtain', '1'); } catch (x) {}
+      document.body.appendChild(privCurtain('close'));
+      setTimeout(function () { location.href = href; }, 1560);
       return;
     }
     if (toUpd) {

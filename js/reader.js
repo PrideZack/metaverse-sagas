@@ -49,7 +49,7 @@
   end.innerHTML = after
     ? tbc + '<a class="btn btn-primary" href="' + BASE + '?ch=' + after.number + '">Read ' + LABEL.toLowerCase() + ' ' + after.number + '</a>'
     : tbc + '<p>You’re all caught up. The next ' + LABEL.toLowerCase() + ' is on its way.</p><div class="actions" style="justify-content:center">' +
-      (BASE === 'read.html' ? '<a class="btn btn-primary" href="novel.html">Read the light novel</a>' : '<a class="btn btn-primary" href="read.html">Read the manga</a>') +
+      (BASE === 'read.html' ? '<a class="btn btn-primary" href="shenanigans.html">Read Shenanigans</a>' : '<a class="btn btn-primary" href="read.html">Read the manga</a>') +
       '<a class="btn" href="index.html">Back to home</a></div>';
 
   var total = chapter.pages.length;
@@ -83,7 +83,11 @@
       im.src = src; im.alt = alt(n); im.loading = 'eager'; im.decoding = 'async'; im.draggable = false;
       im.style.aspectRatio = '687 / 1024';
       im.addEventListener('load', function () { im.style.aspectRatio = ''; }, { once: true });
-      scrollView.appendChild(im);
+      var wrap = document.createElement('div'); wrap.className = 'pg-wrap';   // v26: the printed page number sits on the page
+      wrap.appendChild(im);
+      if (n > 0) { var no = pageNo(n); no.classList.add(outerLeft(n) ? 'is-left' : 'is-right'); wrap.appendChild(no); }
+      else { wrap.classList.add('is-cover'); if (RTL) wrap.classList.add('spine-right'); }   // v26 (30 Dec): hard cover
+      scrollView.appendChild(wrap);
     });
   }
   function scrollProgress() {
@@ -93,6 +97,58 @@
     setBar(done);
   }
   addEventListener('scroll', scrollProgress, { passive: true });
+
+  // v26 (29 Dec): a printed page number in the outer bottom corner of every page (the cover has none: page 1 is
+  // the first page after it, like the printed manga), and in book view a soft fold shadow where the two pages meet.
+  // Odd pages sit on the left of a spread and even pages on the right (mirrored for right-to-left reading).
+  function outerLeft(i) { return (i % 2 === 1) !== RTL; }
+  function pageNo(i) { var s = document.createElement('span'); s.className = 'pg-no'; s.setAttribute('aria-hidden', 'true'); s.textContent = '\u2014 ' + i + ' \u2014'; return s; }
+  var deco = null;
+  function decorate() {
+    var st = $('stage'); if (!st) return;
+    if (!deco) {
+      deco = { fold: document.createElement('div'), a: pageNo(0), b: pageNo(0), hc: document.createElement('div') };
+      deco.fold.className = 'book-fold'; deco.fold.setAttribute('aria-hidden', 'true');
+      deco.hc.className = 'hc-overlay'; deco.hc.setAttribute('aria-hidden', 'true');   // v26 (30 Dec): the hard cover's spine and hinge groove
+      [deco.fold, deco.a, deco.b, deco.hc].forEach(function (e) { e.classList.add('pg-deco'); e.hidden = true; st.appendChild(e); });
+    }
+    deco.fold.hidden = deco.a.hidden = deco.b.hidden = deco.hc.hidden = true;
+    img.classList.toggle('is-cover', !atEnd && mode !== 'scroll' && page === 0);
+    if (atEnd || mode === 'scroll' || pageView.hidden || img.hidden) return;
+    var sr = st.getBoundingClientRect();
+    function box(el) { var r = el.getBoundingClientRect(); return { l: r.left - sr.left, t: r.top - sr.top, w: r.width, h: r.height }; }
+    if (page === 0 && img.naturalWidth) {                  // the cover (page 0) is a hard cover: spine on the binding side
+      var cb = box(img);
+      deco.hc.style.left = cb.l + 'px'; deco.hc.style.top = cb.t + 'px'; deco.hc.style.width = cb.w + 'px'; deco.hc.style.height = cb.h + 'px';
+      deco.hc.classList.toggle('spine-right', RTL);
+      deco.hc.hidden = false;
+    }
+    function place(lab, el, i) {
+      if (!el || el.hidden || el.style.visibility === 'hidden' || i < 1 || !el.naturalWidth) return;
+      var r = box(el), left = isBook() ? el === leftImg() : outerLeft(i);
+      lab.textContent = '\u2014 ' + i + ' \u2014';
+      lab.classList.toggle('is-left', left); lab.classList.toggle('is-right', !left);
+      lab.style.top = (r.t + r.h) + 'px';
+      lab.style.left = left ? r.l + 'px' : 'auto';
+      lab.style.right = left ? 'auto' : (sr.width - r.l - r.w) + 'px';
+      lab.hidden = false;
+    }
+    function leftImg() { return RTL ? img : img2; }
+    if (isBook()) {
+      var pr = pair(spreadStart(page));
+      place(deco.a, img2, pr[0]); place(deco.b, img, pr[1]);
+      if (pr[0] >= 0 && pr[1] >= 0 && img2 && img.naturalWidth && img2.naturalWidth) {
+        var L = box(leftImg()), R = box(RTL ? img2 : img);
+        var x = (L.l + L.w + R.l) / 2, w = Math.min(L.w, R.w) * 0.16;
+        deco.fold.style.left = (x - w) + 'px'; deco.fold.style.width = (2 * w) + 'px';
+        deco.fold.style.top = Math.max(L.t, R.t) + 'px'; deco.fold.style.height = Math.min(L.h, R.h) + 'px';
+        deco.fold.hidden = false;
+      }
+    } else place(deco.a, img, page);
+  }
+  function redecorate() { requestAnimationFrame(decorate); }
+  addEventListener('resize', redecorate);
+  if (window.ResizeObserver) new ResizeObserver(redecorate).observe(document.getElementById('stage'));
 
   // Page mode
   var startParam = parseInt(params.get('p'), 10);
@@ -139,7 +195,7 @@
       if (isBook()) {
         page = spreadStart(page);
         var pr = pair(page);
-        if (!img2) { img2 = document.createElement('img'); img2.className = 'page-img2'; img2.draggable = false; img.parentNode.insertBefore(img2, img); }
+        if (!img2) { img2 = document.createElement('img'); img2.className = 'page-img2'; img2.draggable = false; img.parentNode.insertBefore(img2, img); img2.addEventListener('load', redecorate); }
         img2.hidden = false;
         slot(img2, pr[0], pr[1]); slot(img, pr[1], pr[0]);
         last = pr[1] >= 0 ? pr[1] : pr[0];
@@ -163,6 +219,7 @@
       announce(isBook() ? pair(page).filter(function (i) { return i >= 0; }) : [page]);
     }
     if (curl) requestAnimationFrame(curl.refresh);
+    redecorate();
   }
   function step(d) {
     if (curl) curl.finish();                              // a page still turning lands first
@@ -233,7 +290,7 @@
     if (r.top < top - 1 || r.bottom > innerHeight - 4) window.scrollTo({ top: Math.max(0, scrollY + r.top - top) });
   }
   addEventListener('resize', fitStage);
-  img.addEventListener('load', function () { if (curl) curl.refresh(); });
+  img.addEventListener('load', function () { if (curl) curl.refresh(); redecorate(); });
   var curl = window.PageCurl ? PageCurl($('stage'), {
     page: function () { return img.hidden ? null : img; },
     spread: isBook,
@@ -245,6 +302,7 @@
       return (d > 0 && page === 0) || (d < 0 && page === 1);
     },
     faces: function (d) {
+      if (deco) deco.hc.hidden = true;                    // the cover's spine overlay steps aside while a page turns
       var n = target(d);
       if (!isBook()) return d > 0 ? { front: img, back: null, under: pageImg(n), hide: [img] }
                                   : { front: pageImg(n), back: null, under: img, hide: [img] };
@@ -281,7 +339,7 @@
   function openReader() {
     if (opened) return; opened = true;
     gate.remove(); document.documentElement.classList.remove('pages-loading');
-    fitStage();
+    fitStage(); redecorate();
     if (curl) requestAnimationFrame(curl.refresh);
     if (zoom) zoom.refresh();
     if (mode === 'scroll' && page > 0) requestAnimationFrame(function () { scrollToPage(page); }); // v15 fix: ?p= in scroll mode

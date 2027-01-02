@@ -21,10 +21,10 @@ var SITE = {
   // LATEST UPDATE banner on the home page.
   // Change these when you post something new. Set text to "" to hide the banner.
   latest: {
-    date: "2026-12-10",                      // year-month-day
-    text: "Manga Chapter 03, “Rin’s Training Arc Part I”, is here: all 62 pages, from the hospital bed to the very old red car, plus a bonus omake on the roof. New outfits are unlocked on the Characters page too!",
-    link: "read.html?ch=3",                    // where the button goes ("" for no button)
-    linkText: "Read Chapter 03"
+    date: "2027-01-02",                      // year-month-day
+    text: "The Final Cut is here: everything redrawn in pencil. Manga Chapter 01 (pages 1–25), the light novel's first half, GO! GO! Book 1 and Shenanigans #1–3 are up now, and the website has a new phone version.",
+    link: "read.html?ch=1",                    // where the button goes ("" for no button)
+    linkText: "Read the Final Cut"
   }
 };
 
@@ -102,7 +102,7 @@ document.querySelectorAll('[data-email]').forEach(function (el) {
   if (navigator.share) {
     shareBtn.hidden = false;
     shareBtn.addEventListener('click', function () {
-      navigator.share({ title: 'The MetaVerse Sagas', text: 'Read The MetaVerse Sagas (Tomura Chronicles) free: the manga, the light novel and more.', url: c.website }).catch(function () {});
+      navigator.share({ title: 'The MetaVerse Sagas', text: 'Read The MetaVerse Sagas (Tomura Chronicles) free: the Final Cut manga and more.', url: c.website }).catch(function () {});
     });
   }
 })();
@@ -113,7 +113,8 @@ document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent 
 (function () {
   var header = document.querySelector('.site-header');
   if (!header) return;
-  function setBar() { document.documentElement.style.setProperty('--bar-h', header.offsetHeight + 'px'); }
+  // v26d: on computers the header is the full-height left menu, so nothing sits above the page: the bar height is ~0 there (1px: other scripts treat 0 as "not set")
+  function setBar() { document.documentElement.style.setProperty('--bar-h', (matchMedia('(min-width: 1181px)').matches ? 1 : header.offsetHeight) + 'px'); }
   setBar();
   window.addEventListener('resize', setBar);
 })();

@@ -1,33 +1,54 @@
-/* Light novel reader (v15.2)
-   PAGE BY PAGE: every page (front cover, story, Japanese lesson, back cover) is the same size, fitted to the
-   screen like a book page. The chapter's hand-made page breaks (the <section class="ln-page"> blocks in the
-   HTML) always start a new page; if a section is longer than one screen page at the chosen text size,
-   it simply continues on the next page.
-   SCROLL: the hand-made sections, one after another.
-   Text size (8 steps), full screen, keys (← → F), swipe, tap the page edges. Progress is remembered. */
+/* Light novel reader (v26, 30 Dec): presented the same way as the manga reader.
+   - The same toolbar as the manga: ‹ Chapters, the chapter list, Page by page / Scroll / Book, text size,
+     Full screen, Prev chapter / Next chapter, and the progress line under it.
+   - Every page is portrait 3:4 (the same shape as a manga page) and fits on screen, with "Page x of y" below.
+   - Page by page: one page. Book (computers): two pages side by side with the fold between them.
+     Scroll: the chapter's hand-made sections, one after another.
+   - A small "— 12 —" in the outer bottom corner of every page; the covers have none.
+   - The front and back covers are hard covers (css: .ln-frame--cover / .ln-frame--back).
+   - The side menu stays; only Full screen hides it (same full screen as the manga, js/ui.js ReaderFS).
+   The chapter's text (the <section class="ln-page"> blocks in #story) is not changed by this script. */
 (function () {
-  var reader = document.getElementById('ln-reader'); if (!reader) return;
-  var src = document.getElementById('story');            // the hand-made sections (also the scroll view)
-  var book = document.getElementById('ln-book');          // generated pages for page-by-page
+  var reader = document.getElementById('reader'); if (!reader) return;
+  var src = document.getElementById('story');
+  var book = document.getElementById('ln-book');
+  var count = document.getElementById('page-count');
+  var readerBar = document.querySelector('.reader-bar');
+  var barFill = document.querySelector('#read-progress span');
+  var fsBtn = document.getElementById('fs-btn');
+  var select = document.getElementById('chapter-select'), prevCh = document.getElementById('prev-ch'), nextCh = document.getElementById('next-ch');
+  var modeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-ln-mode]'));
+  var toast = document.getElementById('toast');
   var sections = Array.prototype.slice.call(src.querySelectorAll('.ln-page'));
-  var bar = document.getElementById('progress');
-  var lnBar = reader.querySelector('.ln-bar');
-  var nav = document.getElementById('ln-nav');
-  var count = document.getElementById('ln-count');
-  var prevB = document.getElementById('ln-prev'), nextB = document.getElementById('ln-next');
-  var fsBtn = document.getElementById('ln-fs');
-  var modeBtns = Array.prototype.slice.call(reader.querySelectorAll('[data-ln-mode]'));
   var root = document.documentElement;
+
   var file = location.pathname.split('/').pop() || 'novel-01.html';
-  var info = (window.NOVEL || []).find(function (c) { return c.file && file.indexOf(c.file.replace(/\.html$/, '')) === 0; });
+  var LIST = window.NOVEL || [];
+  var info = LIST.find(function (c) { return c.file && file.indexOf(c.file.replace(/\.html$/, '')) === 0; });
   if (info) file = info.file;
-  var words = info ? info.words : src.textContent.split(/\s+/).length;
-  var CH = (info ? 'Chapter ' + String(info.number).padStart(2, '0') : 'Chapter');
-  function reduced() { return root.getAttribute('data-motion') === 'reduce'; }
+  var words = info && info.words ? info.words : src.textContent.split(/\s+/).length;
+  function minutes(w) { return Math.max(1, Math.round(w / 230)) + ' min read'; }
   function rem() { return parseFloat(getComputedStyle(root).fontSize) || 16; }
 
-  /* ---------- 1. the content as numbered blocks ---------- */
-  var B = 0, parts = [];   // parts: { kind: 'cover'|'back'|'text', node | blocks[], cls }
+  /* ---------- 1. chapter controls (same as the manga) ---------- */
+  var ready = LIST.filter(function (c) { return !!c.file; });
+  LIST.forEach(function (c) {
+    var o = document.createElement('option');
+    o.value = c.file || ''; o.disabled = !c.file;
+    o.textContent = 'Chapter ' + c.number + ': ' + c.title + (c.file ? '' : ' (coming soon)');
+    o.selected = c === info;
+    select.appendChild(o);
+  });
+  var ci = ready.indexOf(info);
+  prevCh.disabled = ci <= 0;
+  nextCh.disabled = ci < 0 || ci >= ready.length - 1;
+  prevCh.onclick = function () { if (ci > 0) location.href = ready[ci - 1].file; };
+  nextCh.onclick = function () { if (ci >= 0 && ci < ready.length - 1) location.href = ready[ci + 1].file; };
+  select.onchange = function () { if (select.value) location.href = select.value; };
+  if (info) document.title = 'Light novel, chapter ' + info.number + ': ' + info.title + ' | The MetaVerse Sagas';
+
+  /* ---------- 2. the content as numbered blocks ---------- */
+  var B = 0, parts = [];
   sections.forEach(function (s) {
     if (s.classList.contains('ln-page--cover')) {
       parts.push({ kind: s.classList.contains('ln-page--back') ? 'back' : 'cover', node: s.querySelector('.ln-cover'), id: B });
@@ -37,8 +58,7 @@
     var blocks = [], gloss = s.querySelector('.glossary');
     if (gloss) {
       var h2 = gloss.querySelector('h2'); if (h2) blocks.push(h2);
-      var dts = gloss.querySelectorAll('dt');
-      Array.prototype.forEach.call(dts, function (dt) {
+      Array.prototype.forEach.call(gloss.querySelectorAll('dt'), function (dt) {
         var dl = document.createElement('dl'); dl.className = 'gl-item';
         dl.appendChild(dt.cloneNode(true));
         var dd = dt.nextElementSibling; if (dd && dd.tagName === 'DD') dl.appendChild(dd.cloneNode(true));
@@ -51,31 +71,36 @@
     parts.push({ kind: 'text', blocks: blocks, gloss: !!gloss });
   });
 
-  /* ---------- 2. text size: 8 steps ---------- */
-  var sizes = [0.875, 0.9375, 1, 1.0625, 1.125, 1.25, 1.375, 1.5], si = 4;
-  try { var s0 = parseInt(localStorage.getItem('novelSize2'), 10); if (!isNaN(s0) && s0 >= 0 && s0 < sizes.length) si = s0; } catch (e) {}
+  /* ---------- 3. text size: 8 steps ---------- */
+  var sizes = [0.875, 0.9375, 1, 1.0625, 1.125, 1.25, 1.375, 1.5], si = 2;
+  try { var s0 = parseInt(localStorage.getItem('novelSize3'), 10); if (!isNaN(s0) && s0 >= 0 && s0 < sizes.length) si = s0; } catch (e) {}
   var smallB = document.getElementById('smaller'), bigB = document.getElementById('bigger'), sizeOut = document.getElementById('ln-size');
   function applySize() {
     reader.style.setProperty('--fs', sizes[si] + 'rem');
     smallB.disabled = si === 0; bigB.disabled = si === sizes.length - 1;
-    sizeOut.textContent = Math.round(sizes[si] / 1.125 * 100) + '%';
-    try { localStorage.setItem('novelSize2', si); } catch (e) {}
+    sizeOut.textContent = Math.round(sizes[si] * 100) + '%';
+    try { localStorage.setItem('novelSize3', si); } catch (e) {}
   }
   smallB.onclick = function () { if (si > 0) { si--; applySize(); relayout(); } };
   bigB.onclick = function () { if (si < sizes.length - 1) { si++; applySize(); relayout(); } };
   applySize();
 
-  /* ---------- 3. page layout (page by page) ---------- */
+  /* ---------- 4. page layout ---------- */
   var pages = [], cur = 0, curBlock = 0, mode = 'page', spread = false;
+  function wide() { return innerWidth >= 1000; }
+  function shellFs() { var s = document.querySelector('.reader-shell'); return !!(s && s.classList.contains('fs-active')); }
+  function stuckTop() {
+    var t = readerBar ? (parseFloat(getComputedStyle(readerBar).top) || 0) + readerBar.offsetHeight : 0;
+    return t + (parseFloat(getComputedStyle(book).paddingTop) || 0);
+  }
   function frameSize() {
-    var fs = reader.classList.contains('fs-active');
-    var hdr = fs ? 0 : (parseInt(getComputedStyle(root).getPropertyValue('--bar-h'), 10) || 64);
-    var avH = (fs ? reader.clientHeight : innerHeight) - hdr - lnBar.offsetHeight - nav.offsetHeight - (fs ? 16 : 30);
-    var avW = Math.min(book.parentNode.clientWidth, innerWidth) - (innerWidth < 600 ? 12 : 40);
-    var H = Math.max(300, Math.round(avH));          // small phones: the page still fits on screen (so it can be dragged to turn)
-    spread = innerWidth >= 1000 && avW >= 2 * 30 * rem();       // wide screens: an open book, two pages side by side
-    var per = spread ? (avW - 12) / 2 : avW;
-    var W = Math.round(Math.min(per, 46 * rem(), Math.max(H * 0.9, 34 * rem())));
+    var cnt = (count.offsetHeight || 24) + 18;
+    var avH = shellFs() ? reader.clientHeight - cnt - (parseFloat(getComputedStyle(book).paddingTop) || 0) - 10 : innerHeight - stuckTop() - cnt - 12;
+    var avW = reader.clientWidth - (innerWidth < 600 ? 12 : 40);
+    spread = mode === 'book' && wide();
+    var per = spread ? Math.floor(avW / 2) : avW;
+    var H = Math.max(320, Math.floor(avH)), W = Math.round(H * 3 / 4);       // portrait 3:4, like a manga page
+    if (W > per) { W = per; H = Math.round(W * 4 / 3); }
     return { w: W, h: H };
   }
   function newFrame(kind) {
@@ -91,14 +116,12 @@
     var inner = gloss ? document.createElement('section') : t;
     if (gloss) { inner.className = 'glossary'; t.appendChild(inner); }
     f.appendChild(t);
-    var folio = document.createElement('p'); folio.className = 'ln-folio';
-    folio.innerHTML = '<span>Tomura Chronicles · ' + CH + '</span><span class="n"></span>';
-    f.appendChild(folio);
+    var no = document.createElement('span'); no.className = 'pg-no ln-pgno'; no.setAttribute('aria-hidden', 'true');
+    f.appendChild(no);
     f._t = t; f._in = inner;
     return f;
   }
   function over(f) { return f._t.scrollHeight > f._t.clientHeight + 1; }
-  /* split paragraph el (already in frame f, overflowing) at a word: el keeps what fits, returns the rest */
   function cutWords(el, k, keepHead) {
     var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), n, seen = 0, list = [];
     while ((n = tw.nextNode())) list.push(n);
@@ -131,6 +154,7 @@
     var tail = orig.cloneNode(true); cutWords(tail, best, false); tail.classList.add('ln-cont'); tail.classList.remove('ln-join');
     return tail;
   }
+  var fold = null;
   function layout() {
     var z = frameSize();
     book.style.setProperty('--pw', z.w + 'px'); book.style.setProperty('--ph', z.h + 'px');
@@ -149,14 +173,12 @@
         f.hidden = false; pages.push(f); f.hidden = true; prevText = null; return;
       }
       var f2 = null;
-      // a new scene starts a fresh page, unless the last page is still mostly empty: then it carries on there
       if (prevText && !p.gloss && fill(prevText) < 0.6) { f2 = prevText; f2.hidden = false; f2._join = true; }
       p.blocks.forEach(function (b) {
         var joining = f2 && f2._join; if (joining) f2._join = false;
         if (!f2) { f2 = textFrame(p.gloss); f2.hidden = false; f2.setAttribute('data-first', b.getAttribute('data-b')); pages.push(f2); }
         var c = b.cloneNode(true); if (joining && c.tagName !== 'HR') c.classList.add('ln-join');
         f2._in.appendChild(c);
-        // a long paragraph that doesn't fit: fill the rest of this page and carry on overleaf
         while (over(f2) && f2._in.children.length > 1 && c.tagName === 'P') {
           var sp = splitFit(f2, c);
           if (!sp) break;
@@ -166,26 +188,27 @@
         }
         if (over(f2) && f2._in.children.length > 1) {
           f2._in.removeChild(c); c.classList.remove('ln-join');
-          var orphan = f2._in.lastElementChild;               // never leave a scene break alone at the foot of a page
+          var orphan = f2._in.lastElementChild;
           if (orphan && orphan.tagName === 'HR' && f2._in.children.length > 1) f2._in.removeChild(orphan); else orphan = null;
           f2.hidden = true;
           f2 = textFrame(p.gloss); f2.hidden = false; f2.setAttribute('data-first', orphan ? orphan.getAttribute('data-b') : b.getAttribute('data-b')); pages.push(f2);
           if (orphan) f2._in.appendChild(orphan);
           f2._in.appendChild(c);
         }
-        if (over(f2)) f2._t.classList.add('ln-tall');   // a single block taller than the page: let it scroll
+        if (over(f2)) f2._t.classList.add('ln-tall');
       });
       if (f2) f2.hidden = true;
       prevText = p.gloss ? null : f2;
     });
     pages.forEach(function (f, i) {
       f.setAttribute('aria-label', 'Page ' + (i + 1) + ' of ' + pages.length);
-      var n = f.querySelector('.ln-folio .n'); if (n) n.textContent = i + 1;
+      var n = f.querySelector('.ln-pgno');
+      if (n) { n.textContent = '\u2014 ' + i + ' \u2014'; n.classList.add(i % 2 === 1 ? 'is-left' : 'is-right'); }   // outer bottom corner
       f.hidden = true;
     });
+    fold = document.createElement('div'); fold.className = 'book-fold ln-fold'; fold.setAttribute('aria-hidden', 'true'); fold.hidden = true;
+    book.appendChild(fold);
     book.classList.remove('measuring'); book.hidden = was;
-    var rt = document.getElementById('read-time');
-    if (rt) rt.textContent = words.toLocaleString() + ' words · ' + minutes(words) + ' · ' + pages.length + ' pages';
   }
   function pageOfBlock(b) {
     var k = 0;
@@ -195,28 +218,36 @@
   var rlT;
   function relayout() {
     if (curl) curl.finish();
-    if (mode !== 'page') return;
-    layout(); show(pageOfBlock(curBlock), 0, true);
+    if (mode === 'scroll') return;
+    layout(); show(pageOfBlock(curBlock), true);
   }
-  addEventListener('resize', function () { clearTimeout(rlT); rlT = setTimeout(relayout, 150); });
+  addEventListener('resize', function () {
+    clearTimeout(rlT);
+    rlT = setTimeout(function () {
+      if (mode === 'book' && !wide()) { setMode('page', true); return; }
+      if (mode === 'page' && wide()) { var w = null; try { w = localStorage.getItem('novelMode'); } catch (e) {} if (w === 'book') { setMode('book', true); return; } }
+      relayout();
+    }, 150);
+  });
 
-  /* ---------- 4. progress ---------- */
+  /* ---------- 5. progress ---------- */
   function save() {
     try { localStorage.setItem('novelProgress', JSON.stringify({ file: file, block: curBlock, page: cur, frac: curBlock / Math.max(1, B - 1), t: Date.now() })); } catch (e) {}
   }
+  function setBar(f) { if (barFill) barFill.style.width = (Math.min(Math.max(f, 0), 1) * 100) + '%'; }
   var saved = null;
   try { saved = JSON.parse(localStorage.getItem('novelProgress') || 'null'); } catch (e) {}
 
-  /* ---------- 5. page by page ---------- */
-  function show(i, dir, keepBlock) {
+  /* ---------- 6. page by page / book ---------- */
+  var blank = document.createElement('section'); blank.className = 'ln-frame ln-blank'; blank.hidden = true; blank.setAttribute('aria-hidden', 'true');
+  function show(i, keepBlock) {
     if (!pages.length) return;
     i = Math.max(0, Math.min(pages.length - 1, i));
     if (spread && i > 0 && i % 2 === 0) i--;               // spreads: [cover] [1|2] [3|4] ...
     cur = i;
     var vis = [cur]; if (spread && cur > 0 && cur + 1 < pages.length) vis.push(cur + 1);
     book.classList.toggle('spread', spread);
-    pages.forEach(function (f, k) { f.hidden = vis.indexOf(k) < 0; f.style.visibility = ''; f.classList.remove('turn-next', 'turn-prev', 'pg-left', 'pg-right'); });
-    // in an open book the cover sits on the right, like a closed book, and a last page on its own sits on the left
+    pages.forEach(function (f, k) { f.hidden = vis.indexOf(k) < 0; f.style.visibility = ''; f.classList.remove('pg-left', 'pg-right'); });
     blank.hidden = !(spread && vis.length === 1);
     if (!blank.hidden) {
       if (cur === 0) { book.insertBefore(blank, pages[0]); blank.className = 'ln-frame ln-blank pg-left'; pages[0].classList.add('pg-right'); }
@@ -226,31 +257,42 @@
     if (curl) requestAnimationFrame(curl.refresh);
     if (!keepBlock) curBlock = parseInt(pages[cur].getAttribute('data-first'), 10) || 0;
     var last = vis[vis.length - 1];
-    count.textContent = (vis.length === 2 ? 'Pages ' + (cur + 1) + '–' + (last + 1) : 'Page ' + (cur + 1)) + ' of ' + pages.length;
-    prevB.disabled = cur === 0; nextB.disabled = last === pages.length - 1;
-    var narrow = innerWidth < 600;
-    nextB.textContent = last === pages.length - 1 ? 'The end' : (cur === 0 ? (narrow ? 'Open ›' : 'Open the book ›') : 'Next ›');
-    if (bar) bar.style.width = (cur / Math.max(1, pages.length - 1) * 100) + '%';
+    count.innerHTML = (vis.length === 2 ? 'Pages ' + (cur + 1) + '\u2013' + (last + 1) : 'Page ' + (cur + 1)) + ' of ' + pages.length +
+      (cur === 0 ? '<small>' + words.toLocaleString() + ' words \u00b7 ' + minutes(words) + '. Tap or click the right side, drag the page by its corner, use the arrow keys, or swipe.</small>' : '');
+    setBar((last + 1) / pages.length);
     history.replaceState(null, '', '#p' + (cur + 1));
     save();
+    requestAnimationFrame(placeFold);
   }
-  // page turns (js/flip.js): the page curls like paper; grab it by its corner or outer edge and drag
-  var blank = document.createElement('section'); blank.className = 'ln-frame ln-blank'; blank.hidden = true; blank.setAttribute('aria-hidden', 'true');
+  // the fold between the two pages of an open book (same as the manga's book view)
+  function placeFold() {
+    if (!fold) return;
+    var two = spread && mode === 'book' && pages[cur] && cur > 0 && pages[cur + 1] && !pages[cur + 1].hidden;
+    fold.hidden = !two;
+    if (!two) return;
+    var a = pages[cur], br = book.getBoundingClientRect(), ar = a.getBoundingClientRect();
+    var w = Math.round(2 * 0.16 * ar.width);
+    fold.style.left = (ar.right - br.left - w / 2) + 'px';
+    fold.style.top = (ar.top - br.top) + 'px';
+    fold.style.width = w + 'px';
+    fold.style.height = ar.height + 'px';
+  }
   function target(d) {
     var n = spread ? (d > 0 ? (cur === 0 ? 1 : cur + 2) : (cur <= 1 ? 0 : cur - 2)) : cur + d;
     return n < 0 || n >= pages.length ? null : n;
   }
-  function pair(c) { return c === 0 ? [-1, 0] : [c, c + 1 < pages.length ? c + 1 : -1]; }   // [left page, right page]
+  function pair(c) { return c === 0 ? [-1, 0] : [c, c + 1 < pages.length ? c + 1 : -1]; }
   function el(k) { return k >= 0 ? pages[k] : blank; }
   function side(k, cls) { if (k >= 0) { pages[k].classList.remove('pg-left', 'pg-right'); pages[k].classList.add(cls); } return k >= 0 ? pages[k] : null; }
-  setTimeout(function () { book.classList.add('ln-seen'); }, 1400);   // after the cover's first entrance
+  setTimeout(function () { book.classList.add('ln-seen'); }, 1400);
   var curl = window.PageCurl ? PageCurl(book, {
     page: function () { return spread ? el(pair(cur)[1]) : pages[cur]; },
     spread: function () { return spread; },
-    enabled: function () { return mode === 'page'; },
+    enabled: function () { return mode === 'page' || mode === 'book'; },
     can: function (d) { return target(d) !== null; },
-    hard: function (d) { return (d > 0 && cur === 0) || (d < 0 && target(d) === 0); },
+    hard: function (d) { var n = target(d); return (d > 0 && cur === 0) || (d < 0 && n === 0) || (n !== null && n === pages.length - 1 && pages[n].classList.contains('ln-frame--back')); },
     faces: function (d) {
+      if (fold) fold.hidden = true;
       var n = target(d);
       if (!spread) return d > 0 ? { front: pages[cur], back: null, under: pages[n], hide: [pages[cur]] }
                                 : { front: pages[n], back: null, under: pages[cur], hide: [pages[cur]] };
@@ -258,109 +300,117 @@
       if (d > 0) return { front: el(c[1]), back: side(np[0], 'pg-left'), under: side(np[1], 'pg-right'), hide: [el(c[1])] };
       return { front: side(np[1], 'pg-right'), back: el(c[0]), under: c[1] >= 0 ? pages[c[1]] : null, leftUnder: side(np[0], 'pg-left'), hide: [el(c[0]), el(c[1])] };
     },
-    commit: function (d) { var n = target(d); if (n !== null) show(n, 0); }
+    commit: function (d) { var n = target(d); if (n !== null) show(n); }
   }) : null;
+  function bringIntoView() {
+    if (shellFs() || !pages[cur]) return;
+    var r = book.getBoundingClientRect(), top = stuckTop() - (parseFloat(getComputedStyle(book).paddingTop) || 0);
+    if (r.top < top - 1 || r.top > top + 40) scrollTo({ top: Math.max(0, scrollY + r.top - top) });
+  }
   function go(d) {
-    if (mode !== 'page') return;
-    if (curl) curl.finish();                               // a page still turning lands first
+    if (mode === 'scroll') return;
+    if (curl) curl.finish();
     var n = target(d);
     if (n === null) return;
-    // bring the book fully into view first (pages only turn with the animation when they are fully on screen)
-    if (!reader.classList.contains('fs-active') && !(curl && curl.inFrame())) {
-      var top = reader.getBoundingClientRect().top + scrollY - (parseInt(getComputedStyle(root).getPropertyValue('--bar-h'), 10) || 64);
-      if (Math.abs(scrollY - top) > 4) scrollTo({ top: top });
-    }
-    if (!(curl && curl.turn(d))) show(n, 0);
+    bringIntoView();
+    if (!(curl && curl.turn(d))) show(n);
   }
-  prevB.onclick = function () { go(-1); };
-  nextB.onclick = function () { go(1); };
-  book.addEventListener('click', function (e) {            // tap the edges of a page to turn it; tap the cover to open
-    if (mode !== 'page') return;
+  book.addEventListener('click', function (e) {
+    if (mode === 'scroll') return;
     var f = e.target.closest('.ln-frame'); if (!f) return;
     if (f.classList.contains('ln-frame--cover')) { go(1); return; }
     var r = f.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
     if (getSelection && String(getSelection()).length) return;
-    if (x > 0.72) go(1); else if (x < 0.28) go(-1);
+    if (spread) { if (f.classList.contains('pg-right') && x > 0.5) go(1); else if (f.classList.contains('pg-left') && x < 0.5) go(-1); return; }
+    if (x > 0.5) go(1); else go(-1);
   });
   var sx = null, sy = 0;
   book.addEventListener('touchstart', function (e) { if (e.touches.length !== 1) { sx = null; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
   book.addEventListener('touchend', function (e) {
     if (sx === null) return; var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
-    if (curl && curl.recent()) return;                     // the page was dragged, not swiped
+    if (curl && curl.recent()) return;
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) go(dx < 0 ? 1 : -1);
   }, { passive: true });
   document.addEventListener('keydown', function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey || /input|textarea|select/i.test(e.target.tagName) || document.querySelector('dialog[open]')) return;
-    if (e.key === 'f' || e.key === 'F') { e.preventDefault(); if (full) full.toggle(); return; }
-    if (mode !== 'page') return;
+    if ((e.key === 'f' || e.key === 'F') && full) { e.preventDefault(); full.toggle(); return; }
+    if (mode === 'scroll') return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) { e.preventDefault(); go(1); }
     if (e.key === 'ArrowLeft' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) { e.preventDefault(); go(-1); }
+    if (e.key === 'Home') { e.preventDefault(); show(0); }
+    if (e.key === 'End') { e.preventDefault(); show(pages.length - 1); }
   });
 
-  /* ---------- 6. scroll ---------- */
-  function scroller() { return reader.classList.contains('fs-active') ? src : null; }
+  /* ---------- 7. scroll ---------- */
   function scrollProgress() {
     if (mode !== 'scroll') return;
-    var r = src.getBoundingClientRect(), box = scroller();
+    var box = shellFs() ? reader : null;
+    var r = src.getBoundingClientRect();
     var vh = box ? box.clientHeight : innerHeight, top = box ? box.getBoundingClientRect().top : 0;
-    var done = box ? box.scrollTop / Math.max(1, box.scrollHeight - box.clientHeight) : Math.min(Math.max(-r.top / (r.height - innerHeight), 0), 1);
-    if (bar) bar.style.width = (done * 100) + '%';
+    var done = box ? box.scrollTop / Math.max(1, box.scrollHeight - box.clientHeight) : Math.min(Math.max(-r.top / Math.max(1, r.height - innerHeight), 0), 1);
+    setBar(done);
     var all = src.querySelectorAll('[data-b]'), b = 0;
     for (var i = 0; i < all.length; i++) { if (all[i].getBoundingClientRect().top - top < vh * 0.3) b = parseInt(all[i].getAttribute('data-b'), 10); else break; }
     if (b !== curBlock) { curBlock = b; save(); }
   }
   addEventListener('scroll', scrollProgress, { passive: true });
-  src.addEventListener('scroll', scrollProgress, { passive: true });
+  reader.addEventListener('scroll', scrollProgress, { passive: true });
   function scrollToBlock(b) {
-    var el = src.querySelector('[data-b="' + b + '"]'); if (!el || b === 0) return;
-    var box = scroller();
-    if (box) box.scrollTop += el.getBoundingClientRect().top - box.getBoundingClientRect().top - 16;
-    else scrollTo(0, el.getBoundingClientRect().top + scrollY - (parseInt(getComputedStyle(root).getPropertyValue('--bar-h'), 10) || 64) - lnBar.offsetHeight - 16);
+    var t = src.querySelector('[data-b="' + b + '"]'); if (!t || b === 0) return;
+    if (shellFs()) reader.scrollTop += t.getBoundingClientRect().top - reader.getBoundingClientRect().top - 16;
+    else scrollTo(0, t.getBoundingClientRect().top + scrollY - stuckTop() - 16);
   }
 
-  /* ---------- 7. modes ---------- */
-  function setMode(m) {
+  /* ---------- 8. modes (Page by page / Scroll / Book), remembered on this device ---------- */
+  function setMode(m, noSave) {
     if (curl) curl.finish();
+    if (m === 'book' && !wide()) m = 'page';
+    var from = mode;
     mode = m; reader.setAttribute('data-mode', m);
     modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lnMode === m)); });
-    try { localStorage.setItem('novelMode', m); } catch (e) {}
+    if (!noSave && !document.documentElement.classList.contains('phone')) { try { localStorage.setItem('novelMode', m); } catch (e) {} }
     if (m === 'scroll') {
-      book.hidden = true; src.hidden = false;
+      book.hidden = true; count.hidden = true; src.hidden = false;
       requestAnimationFrame(function () { scrollToBlock(curBlock); scrollProgress(); });
     } else {
-      src.hidden = true; book.hidden = false;
-      layout(); show(pageOfBlock(curBlock), 0, true);
+      src.hidden = true; book.hidden = false; count.hidden = false;
+      layout(); show(pageOfBlock(curBlock), true);
+      if (from === 'scroll') { if (shellFs()) reader.scrollTop = 0; else bringIntoView(); }
     }
   }
   modeBtns.forEach(function (b) { b.onclick = function () { setMode(b.dataset.lnMode); }; });
+  var PHONE = document.documentElement.classList.contains('phone');
 
-  /* ---------- 8. full screen (same as the manga reader) ---------- */
-  var full = window.ReaderFS ? ReaderFS(reader, {
-    bar: lnBar, start: lnBar.querySelector('.ln-bar-in'), end: lnBar.querySelector('.ln-bar-in'), home: 'novel.html',
+  /* ---------- 9. full screen: the toolbar and the book fill the screen (same as the manga) ---------- */
+  var shell = document.createElement('div');
+  shell.className = 'reader-shell ln-shell';
+  readerBar.parentNode.insertBefore(shell, readerBar);
+  shell.appendChild(readerBar); shell.appendChild(reader);
+  var full = window.ReaderFS ? ReaderFS(shell, {
+    bar: readerBar, start: readerBar.querySelector('.wrap'), end: readerBar.querySelector('.reader-tools'), home: 'novel.html',
     onChange: function (on) {
       fsBtn.setAttribute('aria-pressed', String(on));
-      fsBtn.innerHTML = on ? '✕<span class="lbl"> Exit full screen</span>' : '⛶<span class="lbl"> Full screen</span>';
-      setTimeout(function () { if (mode === 'page') relayout(); else scrollToBlock(curBlock); }, 60);
+      fsBtn.innerHTML = on ? '\u2715<span class="lbl"> Exit full screen</span>' : '\u26f6<span class="lbl"> Full screen</span>';
+      setTimeout(function () { if (mode !== 'scroll') relayout(); else scrollToBlock(curBlock); }, 80);
     }
   }) : null;
-  if (full) fsBtn.onclick = function () { full.toggle(); }; else fsBtn.hidden = true;
+  if (full) { fsBtn.hidden = false; fsBtn.onclick = function () { full.toggle(); }; } else fsBtn.hidden = true;
 
-  /* ---------- 9. start ---------- */
+  /* ---------- 10. start ---------- */
   var hb = /#b(\d+)/.exec(location.hash), hp = /#p(\d+)/.exec(location.hash), resumed = false;
   if (hb) curBlock = parseInt(hb[1], 10);
   else if (saved && saved.file === file && typeof saved.block === 'number' && saved.block > 0 && saved.block < B - 1) { curBlock = saved.block; resumed = true; }
   var m0 = 'page'; try { m0 = localStorage.getItem('novelMode') || 'page'; } catch (e) {}
-  if (hp && !hb) { m0 = 'page'; }
-  setMode(m0 === 'scroll' ? 'scroll' : 'page');
-  if (hp && !hb && mode === 'page') show(parseInt(hp[1], 10) - 1, 0);
-  if (resumed) {
-    var t = document.createElement('p'); t.className = 'ln-resume';
-    t.innerHTML = 'Welcome back! You were on page ' + (mode === 'page' ? cur + 1 : '') + '. <button type="button">Start from the cover</button>';
-    if (mode !== 'page') t.firstChild.textContent = 'Welcome back! You were here last time. ';
-    t.querySelector('button').onclick = function () { t.remove(); curBlock = 0; if (mode === 'page') show(0, -1); else (scroller() || window).scrollTo(0, 0); };
-    reader.insertBefore(t, src);
-    setTimeout(function () { if (t.parentNode) t.remove(); }, 9000);
+  // v27.4: the phone version always reads as one continuous scroll (no page view; css/phone.css joins the pages)
+  if (document.documentElement.classList.contains('phone')) m0 = 'scroll';
+  setMode(m0 === 'scroll' ? 'scroll' : m0 === 'book' ? 'book' : 'page', true);
+  if (hp && !hb && mode !== 'scroll') show(parseInt(hp[1], 10) - 1);
+  if (resumed && toast) {
+    toast.innerHTML = '<span>Welcome back! You were ' + (mode === 'scroll' ? 'here last time' : 'on page ' + (cur + 1)) + '.</span><button type="button" id="restart">Start over</button>';
+    toast.hidden = false;
+    document.getElementById('restart').onclick = function () { curBlock = 0; toast.hidden = true; if (mode === 'scroll') (shellFs() ? reader : window).scrollTo(0, 0); else show(0); };
+    setTimeout(function () { toast.hidden = true; }, 8000);
   }
-  // fonts can change the measurements: lay out again once they have loaded
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (mode === 'page') relayout(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (mode !== 'scroll') relayout(); });
+  addEventListener('load', function () { if (mode !== 'scroll') relayout(); });
 })();

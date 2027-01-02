@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
+  <script src="js/phone-mode.js?v=27rel2"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="claude:search" content="A preview of a manga website redesigned in a refined comic look with pencil accents: graphite character drawings on white paper, ink panels and hand-lettered titles. Visitors browse the Final Cut manga, character profiles and extras.">
+  <meta name="color-scheme" content="light">
   <title>Shenanigans | The MetaVerse Sagas</title>
   <meta name="description" content="Shenanigans: the gag mini-series from The MetaVerse Sagas.">
   <meta name="robots" content="index, follow, noai, noimageai">
@@ -15,21 +17,18 @@
   <meta property="og:description" content="Shenanigans: the gag mini-series from The MetaVerse Sagas.">
   <meta property="og:image" content="https://metaverse-sagas.xyz/img/banner.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#e8e9e4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1b1b1a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3f1ea">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Shippori+Mincho+B1:wght@500;800&amp;family=Comic+Neue:wght@400;700&amp;family=Dela+Gothic+One&amp;family=Zen+Kaku+Gothic+New:wght@400;700&amp;display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Shippori+Mincho+B1:wght@500;800&amp;family=Comic+Neue:wght@400;700&amp;family=Dela+Gothic+One&amp;family=Zen+Kaku+Gothic+New:wght@400;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Shippori+Mincho+B1:wght@500;800&amp;family=Comic+Neue:wght@400;700&amp;family=Dela+Gothic+One&amp;family=Zen+Kaku+Gothic+New:wght@400;700&amp;display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="css/style.css?v=1dc3f74b0c">
-  <link rel="stylesheet" href="css/members.css?v=d5f80ebe9b">
-  <script src="js/prefs.js?v=7a8166acd1"></script>
+  <noscript></noscript>
+  <link rel="stylesheet" href="css/style.css?v=26light2">
+  <link rel="stylesheet" href="css/members.css?v=26light">
+  <link rel="stylesheet" href="css/pencil.css?v=26e">
+  <link rel="stylesheet" href="css/shell.css?v=26rel3">
+  <script src="js/prefs.js?v=26rel1"></script>
   <script src="js/protect.js?v=f0f7102556"></script>
-  <script src="js/pagefx.js?v=edc3352b5a"></script>
+  <script src="js/pagefx.js?v=26pencil7"></script>
   <script>document.documentElement.classList.add(/[?&](ch|p)=/.test(location.search) ? 'mg-reading' : 'mg-menu');</script>
 </head>
 <body data-source="SHENANIGANS" data-page="shenanigans.html" data-label="Issue" data-book="1" data-menu="1">
@@ -41,15 +40,19 @@
         <span class="brand-text">The MetaVerse Sagas<small lang="ja">メタバース・サーガ</small></span>
       </a>
       <nav class="nav" id="site-nav" aria-label="Main">
-        <a href="index.html">Home</a>
-        <a href="read.html">Manga</a>
-        <a href="novel.html">Light Novel</a>
-        <a href="characters.html">Characters</a>
-        <a href="gogo.html">GO! GO! Book</a>
-        <a href="shenanigans.html" aria-current="page">Shenanigans</a>
-        <a href="behind-the-scenes.html">Behind the Scenes</a>
-        <a href="about.html">About</a>
-        <a href="updates.html">What’s new</a>
+        <p class="nav-group" aria-hidden="true">Read</p>
+        <a href="index.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 10v9.5h11V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Home</span></a>
+        <a href="read.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h7v13h-7zM13.5 5.5h7v13h-7z"/><path d="M3.5 12h7M13.5 9.5h7M17 9.5v9"/></svg><span>Manga</span></a>
+        <a href="novel.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5c-2-1.4-4.6-2-8-2v13c3.4 0 6 .6 8 2 2-1.4 4.6-2 8-2v-13c-3.4 0-6 .6-8 2z"/><path d="M12 6.5v13"/></svg><span>Light Novel</span></a>
+        <a href="gogo.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5h6M10 3.5v5L5 18a1.8 1.8 0 0 0 1.6 2.5h10.8A1.8 1.8 0 0 0 19 18l-5-9.5v-5"/><path d="M7.5 14.5h9"/></svg><span>GO! GO! Book</span></a>
+        <a href="shenanigans.html" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 14.2c1 1.5 2.3 2.2 3.8 2.2s2.8-.7 3.8-2.2M9 9.5h.01M15 9.5h.01"/></svg><span>Shenanigans</span></a>
+        <p class="nav-group" aria-hidden="true">Explore</p>
+        <a href="characters.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3.2 2.7-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M15.5 14.2c2.6-.3 4.6 1.3 5 4.3"/></svg><span>Characters</span></a>
+        <a href="behind-the-scenes.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h16v10H4z"/><path d="M4 9.5 6.5 4.5l3.5 1.2-2 3.8M10 5.7l3.6 1.3-1.6 2.5M13.6 7l3.6 1.2-.7 1.3"/></svg><span>Behind the Scenes</span></a>
+        <a href="updates.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span>What’s new</span></a>
+        <p class="nav-group" aria-hidden="true">The site</p>
+        <a href="about.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8h.01"/></svg><span>About</span></a>
+        <a href="privacy.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 5 6.5v5c0 4.4 2.9 7.9 7 9 4.1-1.1 7-4.6 7-9v-5z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg><span>Privacy &amp; rules</span></a>
       </nav>
       <div class="header-tools">
         <button class="icon-btn settings-btn" type="button" aria-haspopup="dialog" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11M18 6h3M3 12h4M11 12h10M3 18h13M20 18h1"/><circle cx="16" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
@@ -57,15 +60,26 @@
       </div>
     </div>
   </header>
-  <section class="page-intro tone-bg shen-intro with-cover mg-intro mg-only">
+  <div class="topbar" role="region" aria-label="Search and shortcuts"><div class="tb-in"><a class="tb-home" href="index.html" aria-label="Home"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 10v9.5h11V10"/><path d="M10 19.5v-5h4v5"/></svg></a><span class="tb-crumb"><b>Shenanigans</b></span><form class="tb-search" role="search" autocomplete="off"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><label class="sr-only" for="tb-q">Search the site</label><input id="tb-q" type="search" placeholder="Search chapters, issues, characters…  ( / )"><ul class="tb-results card" hidden></ul></form><a class="tb-new" href="updates.html" aria-label="What’s new"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></a></div></div>
+  <div class="pg" id="pg">
+  <section class="pb pb--card mg-only" data-arc="pop" data-page="shenanigans">
+      <p class="pb-arc"><b>Arc ·</b> Prologue of Power</p>
+      <div class="pb-stage"><div class="pb-backdrop" aria-hidden="true" style="background-image:url('img/banners/pop-shenanigans.webp?v=26f')"></div>
+      <div class="wrap pb-cardwrap"><img class="pb-card" decoding="async" src="img/banners/pop-shenanigans.webp?v=26f" alt="“Shenanigans” title card: Kigiraya, laughing and eating a cracker, has tripped Hiruzen with his walking stick, sending him face-first into the letters." fetchpriority="high"></div></div>
+      <div class="wrap pb-row">
+        <div class="pb-text">
+          <h1 class="pb-title sr-only">Shenanigans</h1>
+          <p class="pb-handle"><b lang="ja">@ドタバタ</b> · A gag mini-series: short, silly and mostly Rin’s fault.</p>
+          <ul class="pb-stats"><li><b>6</b><span>Issues</span></li><li><b>12</b><span>Final Cut pages</span></li><li><b>0</b><span>Lessons learned</span></li></ul>
+        </div>
+      </div>
+    </section>
+  <section class="page-intro pb-intro shen-intro no-cover mg-intro mg-only">
     <div class="wrap">
       <div class="intro-text">
-        <p class="kicker" lang="ja">ドタバタ</p>
-        <h1 class="page-title">Shenanigans</h1>
         <p class="lede">A gag mini-series from The MetaVerse Sagas. Short, silly, and mostly Rin’s fault. Pick an issue and read it free, page by page, as a book or as one long scroll.</p>
         <div class="actions" id="mg-actions"><a class="btn btn-primary" href="shenanigans.html?ch=1">Start with issue 1</a></div>
       </div>
-      <div class="intro-cover"><img decoding="async" class="series-cover" src="img/cover-shenanigans.webp" width="900" height="1341" alt="Shenanigans cover: Rin in boxing gloves glares nose to nose at a chimp while referee Eira holds them apart, Kigiraya cheers for Rin and Hashi-san cheers for the chimp"></div>
     </div>
   </section>
   <section class="section mg-only" id="shen-menu">
@@ -113,25 +127,27 @@
   <footer class="site-footer site-footer--credits">
     <div class="wrap">
       <p>© <span data-year>2026</span> <span data-author>Pride Mukome</span> · Project SAKKA. All rights reserved. Please don’t repost these pages without permission.</p>
-      <p>Artwork made with AI image tools. <a href="about.html#how-its-made">How it’s made</a></p>
-      <p class="mv-foot"><a href="account.html">Members</a> · <a href="privacy.html">Privacy</a> · <a href="privacy.html#rules">Community rules</a></p>
+      <p>Artwork made with AI image tools.</p>
+      <p class="mv-foot"><a href="account.html">Members</a></p>
     </div>
   </footer>
+  </div>
   <script src="data/library.js"></script>
   <script src="js/chapters.js?v=26b423a3e6"></script>
   <script src="js/content.js?v=3aa29cd837"></script>
   <script src="js/flip.js?v=d166cb2a07"></script>
   <script src="js/zoom.js?v=2af2956c70"></script>
-  <script src="js/site.js?v=52730d36e5"></script>
-  <script src="js/ui.js?v=1aee113d7a"></script>
-  <script src="js/reader.js?v=0f0df89411"></script>
+  <script src="js/site.js?v=26rel1"></script>
+  <script src="js/shell.js?v=26rel1"></script>
+  <script src="js/ui.js?v=26gg1"></script>
+  <script src="js/reader.js?v=26hc1"></script>
   <script>
     (function () {
       if (!document.documentElement.classList.contains('mg-menu')) return;
       // issue list: List view or Grid view with each issue's cover (js/ui.js)
       Shelf(document.getElementById('shen-list'), SHENANIGANS.map(function (c) {
         var ok = c.pages.length > 0;
-        return { num: c.number, title: c.title, meta: c.status || c.pages.length + ' pages', href: ok ? 'shenanigans.html?ch=' + c.number : '', cover: ok ? (c.cover || c.pages[0]) : '' };
+        return { num: c.number, title: c.title, meta: c.status || c.pages.length + ' pages', href: ok ? 'shenanigans.html?ch=' + c.number : '', cover: c.cover || (ok ? c.pages[0] : '') };
       }));
       // pick up where you left off
       var m = null; try { m = JSON.parse(localStorage.getItem('shenanigansProgress') || 'null'); } catch (e) {}

@@ -22,20 +22,7 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #111111;      /* dark mode: the booklet inverted, white ink on black paper */
-    --surface: #1c1c1c;
-    --ink: #f2f2f2;
-    --muted: #bdbdbd;
-    --tone: #6a6a6a;
-    --tone-soft: #333333;
-    --accent: #b5b5b5;
-    --gold: #7a7a7a;       /* mid tone: readable as a sticker (black text) and as text on light panels */
-    --on-accent: #111111;
-    color-scheme: dark;
-  }
-}
+
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar-h) + 1rem); }
@@ -647,19 +634,7 @@ kbd { font: inherit; font-weight: 700; border: 2px solid var(--ink); border-bott
 }
 
 /* Theme chosen in Settings */
-:root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] {
-    --paper: #111111;      /* dark mode: the booklet inverted, white ink on black paper */
-    --surface: #1c1c1c;
-    --ink: #f2f2f2;
-    --muted: #bdbdbd;
-    --tone: #6a6a6a;
-    --tone-soft: #333333;
-    --accent: #b5b5b5;
-    --gold: #7a7a7a;       /* mid tone: readable as a sticker (black text) and as text on light panels */
-    --on-accent: #111111;
-    color-scheme: dark;
-}
+
 
 /* =====================================================================
    v3: The MetaVerse Sagas
@@ -1030,10 +1005,8 @@ dialog.settings::backdrop { background: rgba(0, 0, 0, .55); }
   aspect-ratio: 3 / 1; max-height: 620px; width: 100%;
   background: var(--kv-ray2);
 }
-:root[data-theme="dark"] .kv-stickers { --kv-ray1: #1a1a1a; --kv-ray2: #2a2a2a; --kv-glow: #4a4a4a; --kv-dot: #555555; --kv-doodle: #ffffff; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .kv-stickers { --kv-ray1: #1a1a1a; --kv-ray2: #2a2a2a; --kv-glow: #4a4a4a; --kv-dot: #555555; --kv-doodle: #ffffff; }
-}
+
+
 .kv-bg, .kv-bg::before, .kv-bg::after { position: absolute; pointer-events: none; }
 .kv-bg { inset: 0; z-index: -1; overflow: hidden; }
 .kv-bg::before { /* speed-line burst from behind Rin */
@@ -1051,8 +1024,8 @@ dialog.settings::backdrop { background: rgba(0, 0, 0, .55); }
           mask-image: linear-gradient(90deg, #000 0 16%, transparent 34% 66%, #000 84%);
   opacity: .38;
 }
-:root[data-theme="dark"] .kv-bg::after { filter: invert(1); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kv-bg::after { filter: invert(1); } }
+
+
 
 .kv-cast { /* the cast, centred as one group */
   position: absolute; inset: 0; display: flex; justify-content: center; align-items: flex-end; gap: 0;
@@ -1677,20 +1650,8 @@ html.pages-loading #page-view, html.pages-loading #scroll-view, html.pages-loadi
   --banner-bg: #1c1a2b;
 }
 /* dark colour */
-:root[data-colour="colour"][data-theme="dark"] {
-  --paper: #15131f; --surface: #201d2e; --ink: #f5efe3; --muted: #c4bdd3;
-  --tone: color-mix(in srgb, var(--c-d) 35%, #15131f); --tone-soft: var(--c-soft-d);
-  --accent: var(--c-d); --gold: var(--c-d); --on-accent: #15131f;
-  --banner-bg: #0c0b12;
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-colour="colour"]:not([data-theme="light"]) {
-    --paper: #15131f; --surface: #201d2e; --ink: #f5efe3; --muted: #c4bdd3;
-    --tone: color-mix(in srgb, var(--c-d) 35%, #15131f); --tone-soft: var(--c-soft-d);
-    --accent: var(--c-d); --gold: var(--c-d); --on-accent: #15131f;
-    --banner-bg: #0c0b12;
-  }
-}
+
+
 
 /* header: a stripe in the section's colour; each menu link wears its character's colour */
 :root[data-colour="colour"] .site-header { box-shadow: 0 4px 0 var(--accent); }
@@ -1698,16 +1659,11 @@ html.pages-loading #page-view, html.pages-loading #scroll-view, html.pages-loadi
 :root[data-colour="colour"] .nav a[href^="gogo"] { --link-c: var(--eira-l); }
 :root[data-colour="colour"] .nav a[href^="characters"] { --link-c: var(--hashi-l); }
 :root[data-colour="colour"] .nav a[href^="shenanigans"] { --link-c: var(--kigi-l); }
-:root[data-colour="colour"][data-theme="dark"] .nav a { --link-c: var(--rin-d); }
-:root[data-colour="colour"][data-theme="dark"] .nav a[href^="gogo"] { --link-c: var(--eira-d); }
-:root[data-colour="colour"][data-theme="dark"] .nav a[href^="characters"] { --link-c: var(--hashi-d); }
-:root[data-colour="colour"][data-theme="dark"] .nav a[href^="shenanigans"] { --link-c: var(--kigi-d); }
-@media (prefers-color-scheme: dark) {
-  :root[data-colour="colour"]:not([data-theme="light"]) .nav a { --link-c: var(--rin-d); }
-  :root[data-colour="colour"]:not([data-theme="light"]) .nav a[href^="gogo"] { --link-c: var(--eira-d); }
-  :root[data-colour="colour"]:not([data-theme="light"]) .nav a[href^="characters"] { --link-c: var(--hashi-d); }
-  :root[data-colour="colour"]:not([data-theme="light"]) .nav a[href^="shenanigans"] { --link-c: var(--kigi-d); }
-}
+
+
+
+
+
 :root[data-colour="colour"] .nav a:hover { color: var(--link-c); }
 :root[data-colour="colour"] .nav a[aria-current="page"] { border-bottom-color: var(--link-c); }
 
@@ -1717,10 +1673,8 @@ html.pages-loading #page-view, html.pages-loading #scroll-view, html.pages-loadi
 
 /* home banner: warm speed-line burst */
 :root[data-colour="colour"] .kv-stickers { --kv-ray1: #ffcf7a; --kv-ray2: #fff0d4; --kv-glow: #ffffff; --kv-dot: #f2b44b; --kv-doodle: #c2142f; }
-:root[data-colour="colour"][data-theme="dark"] .kv-stickers { --kv-ray1: #2c2338; --kv-ray2: #1c1828; --kv-glow: #4a3a20; --kv-dot: #6b5320; --kv-doodle: #ffb627; }
-@media (prefers-color-scheme: dark) {
-  :root[data-colour="colour"]:not([data-theme="light"]) .kv-stickers { --kv-ray1: #2c2338; --kv-ray2: #1c1828; --kv-glow: #4a3a20; --kv-dot: #6b5320; --kv-doodle: #ffb627; }
-}
+
+
 
 /* hard drop shadows pick up the section colour */
 :root[data-colour="colour"] .cover { box-shadow: 10px 10px 0 var(--accent); }
@@ -1769,10 +1723,8 @@ html.pages-loading #page-view, html.pages-loading #scroll-view, html.pages-loadi
 .profile#kurosaki, .char-modal[data-char="kurosaki"], .cast a[href$="#kurosaki"] { --char-l: var(--hashi-l); --char-d: var(--hashi-d); }
 .profile#hiruzen, .char-modal[data-char="hiruzen"] { --char-l: #4b3f63; --char-d: #b4a6d6; }
 :root[data-colour="colour"] :is(.profile, .char-modal, .cast a) { --accent: var(--char-l, var(--c-l)); }
-:root[data-colour="colour"][data-theme="dark"] :is(.profile, .char-modal, .cast a) { --accent: var(--char-d, var(--c-d)); }
-@media (prefers-color-scheme: dark) {
-  :root[data-colour="colour"]:not([data-theme="light"]) :is(.profile, .char-modal, .cast a) { --accent: var(--char-d, var(--c-d)); }
-}
+
+
 :root[data-colour="colour"] .cast figure { border-color: var(--accent); }
 :root[data-colour="colour"] .cast figure::before { background: var(--accent); color: var(--paper); }
 :root[data-colour="colour"] .cast a:hover figure { box-shadow: 6px 6px 0 var(--accent); }
@@ -1848,13 +1800,13 @@ html.pages-loading #page-view, html.pages-loading #scroll-view, html.pages-loadi
    - cast cards use the approved full-body portraits (colour in img/colour/)
    - footer: credits only
    ===================================================================== */
-@font-face { font-family: "Permanent Marker"; src: url("../fonts/permanent-marker.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: var(--title); src: url("../fonts/permanent-marker.woff2") format("woff2"); font-display: swap; }
 .poster.poster-nope { padding: 0; background: #fff; max-width: 36rem; transform: rotate(-1.6deg); }
 .poster.poster-nope::before, .poster.poster-nope::after { display: none; }
 .poster-art { position: relative; overflow: hidden; }
 .poster-art img { display: block; width: 100%; height: auto; }
 .poster-art svg.nope { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.nope .lt { font-family: "Permanent Marker", "Bangers", Impact, sans-serif; font-size: 225px; fill: #141414; text-anchor: middle; }
+.nope .lt { font-family: var(--title); font-size: 225px; fill: #141414; text-anchor: middle; }
 .nope .lt-n, .nope .lt-e { opacity: .3; filter: blur(5px); }            /* final (rubbed-out) look */
 .nope .marker { opacity: 0; }
 .poster-caption {
@@ -1992,16 +1944,11 @@ html.pages-loading #page-view, html.pages-loading #scroll-view, html.pages-loadi
 .novel .line[data-char="eira"] { --who: var(--eira-l); }
 .novel .line[data-char="kigiraya"] { --who: var(--kigi-l); }
 .novel .line[data-char="hashi"] { --who: var(--hashi-l); }
-:root[data-colour="colour"][data-theme="dark"] .novel .line[data-char="rin"] { --who: var(--rin-d); }
-:root[data-colour="colour"][data-theme="dark"] .novel .line[data-char="eira"] { --who: var(--eira-d); }
-:root[data-colour="colour"][data-theme="dark"] .novel .line[data-char="kigiraya"] { --who: var(--kigi-d); }
-:root[data-colour="colour"][data-theme="dark"] .novel .line[data-char="hashi"] { --who: var(--hashi-d); }
-@media (prefers-color-scheme: dark) {
-  :root[data-colour="colour"]:not([data-theme="light"]) .novel .line[data-char="rin"] { --who: var(--rin-d); }
-  :root[data-colour="colour"]:not([data-theme="light"]) .novel .line[data-char="eira"] { --who: var(--eira-d); }
-  :root[data-colour="colour"]:not([data-theme="light"]) .novel .line[data-char="kigiraya"] { --who: var(--kigi-d); }
-  :root[data-colour="colour"]:not([data-theme="light"]) .novel .line[data-char="hashi"] { --who: var(--hashi-d); }
-}
+
+
+
+
+
 :root[data-colour="colour"] .novel .line[data-char] { border-left-color: var(--who); }
 :root[data-colour="colour"] .novel .line[data-char] .speaker { color: var(--who); }
 :root[data-colour="colour"] .novel .line[data-char] .speech { color: color-mix(in srgb, var(--who) 22%, var(--ink)); }
@@ -2070,7 +2017,7 @@ html.ln-enter body::after {
 .ln-back .ln-mid { display: grid; gap: 1.4rem; padding-inline: .6rem; }
 .ln-quote { font-family: var(--serif-title); font-weight: 800; font-size: clamp(1.25rem, 4.6vw, 1.65rem); line-height: 1.3; }
 .ln-blurb { font-family: var(--serif-title); font-size: .92rem; line-height: 1.7; color: var(--c-ink); opacity: .85; }
-.ln-nope { font-family: "Permanent Marker", var(--display); letter-spacing: .04em; }
+.ln-nope { font-family: var(--title); letter-spacing: .04em; }
 .ln-imprint { display: flex !important; justify-content: center; align-items: center; gap: .8rem; font-size: .7rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--c-soft); }
 .ln-seal { display: inline-grid; place-items: center; width: 2.3rem; height: 2.3rem; border: 2px solid var(--c-accent); color: var(--c-accent); font-family: var(--serif-title); font-weight: 800; font-size: .8rem; letter-spacing: 0; transform: rotate(-6deg); }
 :root[data-colour="colour"] .ln-back { background:
@@ -2101,9 +2048,7 @@ html.ln-enter body::after {
 :root[data-colour="colour"] .home-burst, :root[data-colour="colour"].home-enter body::before {
   background: radial-gradient(circle at 50% 50%, #fff 0 12%, transparent 34%), repeating-conic-gradient(from 0deg at 50% 50%, #ffcf7a 0deg 9deg, #fff0d4 9deg 18deg);
 }
-:root[data-theme="dark"]:not([data-colour="colour"]) .home-burst, :root[data-theme="dark"]:not([data-colour="colour"]).home-enter body::before {
-  background: radial-gradient(circle at 50% 50%, #4a4a4a 0 12%, transparent 34%), repeating-conic-gradient(from 0deg at 50% 50%, #1a1a1a 0deg 9deg, #2a2a2a 9deg 18deg);
-}
+
 .home-burst { display: grid; place-items: center; clip-path: circle(0 at var(--x) var(--y)); animation: homeBurstIn .56s cubic-bezier(.7, 0, .3, 1) both; }
 .home-burst-mark { display: grid; gap: .3rem; text-align: center; transform: rotate(-3deg); animation: homeMarkPop .5s .12s cubic-bezier(.2, 1.4, .4, 1) both; }
 .home-burst-mark b { font-family: var(--display); font-weight: 400; font-size: clamp(2.2rem, 7vw, 4.6rem); line-height: 1; color: #fff; -webkit-text-stroke: 3px #111; paint-order: stroke fill; text-shadow: 6px 6px 0 #111; letter-spacing: .02em; }
@@ -2502,8 +2447,8 @@ html.ch-enter body::after { content: ""; background: var(--ch-c, #111); }
 @keyframes runnerFrame { from { opacity: 0; } }
 /* Rin's outline is a greyish black (like his dust cloud), not pure black */
 :root[data-colour="colour"][data-runner="rin"]::after { border-color: #3a3c43; }
-:root[data-colour="colour"][data-theme="dark"][data-runner="rin"]::after { border-color: var(--accent); }
-@media (prefers-color-scheme: dark) { :root[data-colour="colour"]:not([data-theme="light"])[data-runner="rin"]::after { border-color: var(--accent); } }
+
+
 
 /* =========================================================
    v15.6 LISTS: List view (default) or Grid view with covers (js/ui.js Shelf)
@@ -2665,8 +2610,8 @@ html.sh-drag body { box-shadow: 0 -10px 30px rgba(0, 0, 0, .45); }
 .sh-land { --dust: #efe4d2; --dust-line: #4a3f35; }
 .sh-cloud { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .sh-puff { transform-box: fill-box; transform-origin: 50% 100%; animation: shPuffIn .35s var(--d) cubic-bezier(.3, 1.6, .5, 1) both, shPuffOut .7s 2.9s ease-in forwards; }
-.sh-puff circle { fill: var(--dust); stroke: var(--dust-line); stroke-width: 4; }
-.sh-puff path { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; opacity: .8; }
+.sh-puff:not(.sh-pencil) circle { fill: var(--dust); stroke: var(--dust-line); stroke-width: 4; }
+.sh-puff:not(.sh-pencil) path { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; opacity: .8; }
 @keyframes shPuffIn { from { transform: scale(0); } to { transform: scale(1); } }
 @keyframes shPuffOut { to { transform: translateY(18%) scale(.6); opacity: 0; } }
 .sh-star { fill: #ffd23f; stroke: #111; stroke-width: 2; opacity: 0; animation: shStar 1s var(--d) ease-out both; }
@@ -2890,7 +2835,7 @@ html.sh-drag body { box-shadow: 0 -10px 30px rgba(0, 0, 0, .45); }
   padding: .55rem 1.4rem .65rem; background: #111; border: 4px double var(--trim); border-radius: 6px; box-shadow: 0 10px 30px rgba(0, 0, 0, .7);
   color: var(--trim); white-space: nowrap;
 }
-.bc-plate b { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: clamp(1.2rem, 3.4vw, 1.8rem); letter-spacing: .2em; line-height: 1.1; }
+.bc-plate b { font-family: var(--title); font-weight: 800; font-size: clamp(1.2rem, 3.4vw, 1.8rem); letter-spacing: .2em; line-height: 1.1; }
 .bc-plate span { font-family: var(--display); font-size: clamp(1rem, 2.8vw, 1.4rem); letter-spacing: .1em; text-transform: uppercase; color: #f4f4f4; }
 /* the cast in the gap, top to bottom: Hashi-san, O-ji-san, Rin, Eira */
 .bc-heads { position: absolute; inset: 0; z-index: 1; --hs: min(17vh, 30vw); }
@@ -2930,15 +2875,15 @@ html.bts-enter body { visibility: hidden; }
 /* ---- page transition into About (pagefx.js): the studio's seal stamp slams down, then its ink fades ---- */
 .ab-seal { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; overflow: hidden; display: grid; place-items: center; --seal: #111; --size: min(46vmin, 300px); }
 :root[data-colour="colour"] .ab-seal { --seal: #cf2a2a; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not([data-colour="colour"]) .ab-seal { --seal: #f2f2f2; } }
-:root[data-theme="dark"]:not([data-colour="colour"]) .ab-seal { --seal: #f2f2f2; }
+
+
 .ab-wash { position: absolute; inset: 0; background: var(--paper); opacity: 0; }
 .ab-mark, .ab-spatter { grid-area: 1 / 1; width: var(--size); }
 .ab-mark { aspect-ratio: 1; opacity: 0; transform: rotate(-4deg); }
 .ab-mark svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .ab-ink { fill: var(--seal); }
 .ab-cut { stroke: var(--paper); }
-.ab-kanji text { fill: var(--paper); font-family: "Shippori Mincho B1", "Zen Kaku Gothic New", serif; font-weight: 800; font-size: 33px; text-anchor: middle; }
+.ab-kanji text { fill: var(--paper); font-family: var(--title); font-weight: 800; font-size: 33px; text-anchor: middle; }
 .ab-stamp { position: absolute; left: calc(50% - var(--size) / 2); top: calc(50% - var(--size) * 1.05); width: var(--size); height: calc(var(--size) * 1.55); transform: translateY(-120vh); }
 .ab-stamp i { position: absolute; left: 50%; transform: translateX(-50%); display: block; border: 3px solid #111; box-shadow: inset -10px 0 0 rgba(0, 0, 0, .18), inset 8px 0 0 rgba(255, 255, 255, .12); }
 .ab-knob { top: 0; width: 46%; height: 34%; border-radius: 50% 50% 40% 40%; background: linear-gradient(90deg, #4a4a4a, #6e6e6e 40%, #2d2d2d); }
@@ -3206,3 +3151,27 @@ html[data-motion="reduce"] .arc-list, html[data-motion="reduce"] .profile.arc-sw
 .admin-bar[hidden] { display: none; }
 .admin-bar-btn { font: inherit; font-weight: 700; padding: .3rem .7rem; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; box-shadow: 2px 2px 0 var(--ink); }
 .admin-bar-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- v26 (29 Dec): printed page numbers + the fold between the two pages in book view ---------- */
+/* A small "— 12 —" in the outer bottom corner of each page (js/reader.js places it; the cover has none). */
+.pg-no {
+  position: absolute; z-index: 6; pointer-events: none; white-space: nowrap;
+  font: 600 .72rem/1 "Shantell Sans", "Comic Neue", system-ui, sans-serif; letter-spacing: .04em;
+  color: rgba(20, 20, 20, .62); background: rgba(255, 255, 255, .82); padding: .18rem .4rem; border-radius: 3px;
+  transform: translateY(calc(-100% - 7px)); margin-inline: 7px;
+}
+.pg-wrap { position: relative; }
+.pg-wrap > img { display: block; }
+.pg-wrap > .pg-no { bottom: 7px; top: auto; transform: none; }
+.pg-wrap > .pg-no.is-left { left: 0; }
+.pg-wrap > .pg-no.is-right { right: 0; }
+/* The fold: both pages darken softly toward the spine, with a thin crease where they meet, like a printed book.
+   It sits under the page-turn layer (z-index 20), so a turning page covers it. */
+.book-fold {
+  position: absolute; z-index: 5; pointer-events: none;
+  background:
+    linear-gradient(to right, transparent calc(50% - .5px), rgba(0, 0, 0, .55) calc(50% - .5px), rgba(0, 0, 0, .55) calc(50% + .5px), transparent calc(50% + .5px)),
+    linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, .05) 30%, rgba(0, 0, 0, .16) 46%, rgba(0, 0, 0, .26) 50%, rgba(0, 0, 0, .16) 54%, rgba(0, 0, 0, .05) 70%, rgba(0, 0, 0, 0) 100%);
+}
+.pg-deco[hidden] { display: none !important; }
+html.reader-zoomed .pg-deco { display: none !important; }

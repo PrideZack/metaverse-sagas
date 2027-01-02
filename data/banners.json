@@ -1,0 +1,260 @@
+{
+ "format": "tmvs-banners",
+ "version": 1,
+ "note": "Page banners (TikTok profile-header style), keyed by ARC then PAGE. 'scene' missing = rough 'coming soon' sketch. The visitor's chosen arc (later: the arc-theme switch) picks the set; 'default' is used when an arc has no entry for a page.",
+ "defaultArc": "pop",
+ "arcs": {
+  "pop": {
+   "name": "Prologue of Power",
+   "short": "Vol. 001",
+   "parts": [
+    "pop-pre",
+    "pop-post"
+   ],
+   "pages": {
+    "characters": {
+     "title": "The characters",
+     "handle": "Who’s who",
+     "line": "No spoilers past chapter 1. Use the arrows, swipe, or pick a face.",
+     "scene": "img/banners/pop-characters.webp?v=26f",
+     "sceneAlt": "“The Characters” title card: young Rin stands on older Rin’s shoulders on top of the letters, both flashing peace signs, while Hiruzen glares at them from behind the title.",
+     "avatar": "img/face-rin.webp",
+     "stats": [
+      [
+       "5",
+       "Characters"
+      ],
+      [
+       "2",
+       "Arcs each"
+      ],
+      [
+       "21",
+       "Outfits"
+      ]
+     ],
+     "mode": "replace",
+     "kind": "card"
+    },
+    "read": {
+     "title": "The manga",
+     "handle": "Tomura Chronicles",
+     "line": "The main story, chapter by chapter.",
+     "scene": "img/banners/pop-read.webp?v=26f",
+     "sceneAlt": "“The Manga” title card: young Rin stands on the letters holding a comic book over his head like a trophy, while Eira sits on the end of the title reading.",
+     "avatar": "img/face-rin.webp",
+     "stats": [
+      [
+       "3",
+       "Chapters"
+      ],
+      [
+       "201",
+       "Pages"
+      ],
+      [
+       "Free",
+       "To read"
+      ]
+     ],
+     "mode": "cover",
+     "kind": "card"
+    },
+    "novel": {
+     "title": "The light novel",
+     "handle": "The original story",
+     "line": "Where Tomura Chronicles began, chapter by chapter.",
+     "scene": "img/banners/pop-novel.webp?v=26f",
+     "sceneAlt": "“The Light Novel” title card: older Eira reads cross-legged on a stack of books on top of the title, while young Rin sleeps against the last letter with a book over his face.",
+     "avatar": "img/face-eira.webp",
+     "stats": [
+      [
+       "3",
+       "Chapters"
+      ],
+      [
+       "12.4k",
+       "Words"
+      ],
+      [
+       "3",
+       "Japanese lessons"
+      ]
+     ],
+     "mode": "cover",
+     "kind": "card"
+    },
+    "gogo": {
+     "title": "The GO! GO! Book",
+     "handle": "Eira’s guide",
+     "line": "Class is in session. Try to stay awake.",
+     "scene": "img/banners/pop-gogo.webp?v=26f",
+     "sceneAlt": "“The GO! GO! Book” title card: both Rins fast asleep on the letters while both Eiras teach from the end of the title with a pointer and a book.",
+     "avatar": "img/face-eira.webp",
+     "stats": [
+      [
+       "2",
+       "Books"
+      ],
+      [
+       "27",
+       "Pages"
+      ],
+      [
+       "1",
+       "Very tired author"
+      ]
+     ],
+     "mode": "cover",
+     "kind": "card"
+    },
+    "shenanigans": {
+     "title": "Shenanigans",
+     "handle": "ドタバタ",
+     "line": "A gag mini-series: short, silly and mostly Rin’s fault.",
+     "scene": "img/banners/pop-shenanigans.webp?v=26f",
+     "sceneAlt": "“Shenanigans” title card: Kigiraya, laughing and eating a cracker, has tripped Hiruzen with his walking stick, sending him face-first into the letters.",
+     "avatar": "img/face-kigiraya.webp",
+     "stats": [
+      [
+       "6",
+       "Issues"
+      ],
+      [
+       "36",
+       "Pages"
+      ],
+      [
+       "0",
+       "Lessons learned"
+      ]
+     ],
+     "mode": "cover",
+     "kind": "card"
+    },
+    "behind-the-scenes": {
+     "title": "Behind the Scenes",
+     "handle": "舞台裏",
+     "line": "Model sheets, early art, drafts, raw panels and manuscripts.",
+     "scene": "img/banners/pop-behind-the-scenes.webp?v=26f",
+     "sceneAlt": "“Behind the Scenes” title card: a film set on the letters, with Hashi-san yelling “cut!” from a director’s chair, Eira snapping a clapperboard and Kigiraya bonking her on the head with the boom mic.",
+     "avatar": "img/face-kurosaki.webp",
+     "stats": [
+      [
+       "83",
+       "Pictures"
+      ],
+      [
+       "89",
+       "Manuscript pages"
+      ],
+      [
+       "6",
+       "Collections"
+      ]
+     ],
+     "mode": "cover",
+     "kind": "card"
+    },
+    "updates": {
+     "title": "What’s new",
+     "handle": "Site updates",
+     "line": "New pages, new issues and new features on the site, newest first.",
+     "scene": "img/banners/pop-updates.webp?v=26f",
+     "sceneAlt": "“What’s New” title card: Rin the paperboy runs along the letters flinging a rolled newspaper at Hashi-san, who is calmly reading the paper with a coffee.",
+     "avatar": "img/face-rin.webp",
+     "stats": [
+      [
+       "20",
+       "Updates"
+      ],
+      [
+       "v24",
+       "Latest"
+      ],
+      [
+       "3",
+       "Chapters out"
+      ]
+     ],
+     "mode": "replace",
+     "kind": "card"
+    },
+    "about": {
+     "title": "About the series",
+     "handle": "Project SAKKA",
+     "line": "The MetaVerse Sagas (メタバース・サーガ) and the studio behind it.",
+     "scene": "img/banners/pop-about.webp?v=26f",
+     "sceneAlt": "“About” title card: Kigiraya sits on the letters showing an old photo album and offers a rice cracker to the cloaked Hiruzen looming behind him.",
+     "avatar": "img/face-kigiraya.webp",
+     "stats": [
+      [
+       "3",
+       "Manga chapters"
+      ],
+      [
+       "3",
+       "Novel chapters"
+      ],
+      [
+       "5",
+       "Characters"
+      ]
+     ],
+     "mode": "section",
+     "kind": "card"
+    },
+    "account": {
+     "title": "My account",
+     "handle": "Members",
+     "line": "Your profile, your likes and your comments.",
+     "scene": "img/banners/pop-account.webp?v=26f",
+     "sceneAlt": "“Members Only” title card: Hashi-san guards a velvet rope like a bouncer with Eira checking the guest list, while older Rin, pinned under her shoe, tries to crawl in.",
+     "avatar": "img/face-kurosaki.webp",
+     "stats": [],
+     "mode": "section",
+     "kind": "card"
+    },
+    "privacy": {
+     "title": "Privacy and community rules",
+     "handle": "Members",
+     "line": "What we keep about you and why, in plain words.",
+     "scene": "img/banners/pop-privacy.webp?v=26f",
+     "sceneAlt": "“Privacy” title card: older Eira draws a padlocked privacy curtain across the letters and flicks a nosy older Kigiraya on the forehead with her pencil.",
+     "avatar": "img/face-eira.webp",
+     "stats": [],
+     "mode": "section",
+     "kind": "card"
+    },
+    "404": {
+     "title": "This page went missing",
+     "handle": "Error 404",
+     "line": "Like the city’s streetlights, this page doesn’t work. Rin is probably trying to fix it.",
+     "scene": "img/banners/pop-404.webp?v=26f",
+     "sceneAlt": "“Page Not Found” title card: the letters are falling apart, Rin is up a stepladder trying to bolt the F back on, and the cloaked Hiruzen holds a lantern for him.",
+     "avatar": "img/face-rin.webp",
+     "stats": [
+      [
+       "404",
+       "Error"
+      ],
+      [
+       "0",
+       "Pages found"
+      ],
+      [
+       "1",
+       "Rin on the case"
+      ]
+     ],
+     "mode": "replace",
+     "kind": "card"
+    }
+   },
+   "home": {
+    "note": "Home has no separate banner: the key visual (the title logo with the characters around it) IS the home banner. Prologue of Power version: all 5 characters and their timeskip selves interacting with the title card.",
+    "picture": "img/kv-base.webp"
+   }
+  }
+ }
+}
