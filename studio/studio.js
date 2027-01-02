@@ -64,7 +64,7 @@
   function syncLights() { var on = root.dataset.lights === 'on'; lightsBtn.setAttribute('aria-pressed', String(on)); lightsBtn.title = on ? 'Lights off (night shift)' : 'Lights on'; }
   lightsBtn.addEventListener('click', function () {
     root.dataset.lights = root.dataset.lights === 'on' ? 'off' : 'on';
-    try { localStorage.setItem('stLights', root.dataset.lights); } catch (e) {}
+    try { localStorage.setItem('stLights2', root.dataset.lights); } catch (e) {}
     syncLights(); route(true);       // charts pick up the new colours
   });
   syncLights();
