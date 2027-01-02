@@ -47,9 +47,12 @@
   drawer.id = 'ph-drawer'; drawer.setAttribute('role', 'dialog'); drawer.setAttribute('aria-modal', 'true'); drawer.setAttribute('aria-label', 'Menu');
   drawer.setAttribute('aria-hidden', 'true'); drawer.inert = true;
   var links = '';
+  // v26.1: no Home item (the logo in the top bar goes Home), which makes room for Account under "The Site"
+  var acctHtml = function (inner) { return '<button type="button" class="ph-acct" aria-haspopup="menu" aria-expanded="false">' + inner + '</button>'; };
   if (nav) Array.prototype.forEach.call(nav.children, function (el) {
     if (el.classList.contains('nav-group')) links += '<p class="ph-group">' + el.textContent + '</p>';
-    else if (el.tagName === 'A') links += '<a href="' + el.getAttribute('href') + '"' + (el.getAttribute('aria-current') ? ' aria-current="page"' : '') + '>' + el.innerHTML + '</a>';
+    else if (el.classList.contains('nav-account')) links += acctHtml(el.innerHTML);
+    else if (el.tagName === 'A' && !/^(index\.html|\.\/|\/)?$/.test(el.getAttribute('href') || '')) links += '<a href="' + el.getAttribute('href') + '"' + (el.getAttribute('aria-current') ? ' aria-current="page"' : '') + '>' + el.innerHTML + '</a>';
   });
   var news = $('.sb-news');
   drawer.innerHTML =
@@ -93,6 +96,22 @@
   menuBtn.addEventListener('click', function () { setMenu(true); });
   $('.ph-close', drawer).addEventListener('click', function () { setMenu(false); menuBtn.focus(); });
   scrim.addEventListener('click', function () { setMenu(false); });
+  // Account (added by js/members.js when member accounts are on): opens Log in / Join, or the account menu
+  var acctWire = function () {
+    var b = $('.ph-acct', drawer), src = nav && $('.nav-account', nav);
+    if (!b && src) {
+      var grp = $$('.ph-nav > *', drawer), last = null, inSite = false;
+      grp.forEach(function (k) { if (k.classList.contains('ph-group')) inSite = /the site/i.test(k.textContent); else if (inSite) last = k; });
+      var tmp = d.createElement('div'); tmp.innerHTML = acctHtml(src.innerHTML); b = tmp.firstChild;
+      if (last) last.parentNode.insertBefore(b, last.nextSibling); else $('.ph-nav', drawer).appendChild(b);
+    }
+    if (b && !b.dataset.wired) {
+      b.dataset.wired = 1;
+      b.addEventListener('click', function (e) { e.stopPropagation(); if (window.MVSAccount) window.MVSAccount.toggle(b); });
+    }
+  };
+  acctWire();
+  if (nav) new MutationObserver(acctWire).observe(nav, { childList: true });
   $('.ph-settings', drawer).addEventListener('click', function () {
     setMenu(false);
     var s = $('.site-header .settings-btn'); if (s) setTimeout(function () { s.click(); }, 200);

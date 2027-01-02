@@ -66,6 +66,19 @@
   function isAccountPage() { return /\/account(\.html)?$/.test(location.pathname); }
   // v21: every page is for members only, except these (where email links land, and the rules people agree to)
   var GATED_PAGE = !/\/(account|privacy|reset-cache)(\.html)?$/.test(location.pathname) && !/^\/studio\//.test(location.pathname);
+  // v26.2 GUEST ACCESS (Gensakusha, 2 Jan 2027): visitors without an account can look around the whole website, except:
+  //  - reading: the manga, light novel, Shenanigans and GO! GO! readers show a "Members only" card instead of the pages
+  //    (the chapter/issue/book lists still open);  - the characters' action views;  - Settings;
+  //  - Behind the Scenes and What's new, which stay completely members-only (the join window, as before).
+  var LOCKED_PAGE = /\/(behind-the-scenes|updates)(\.html)?$/.test(location.pathname);
+  var READER_PAGE = (function () {
+    var p = location.pathname, q = location.search;
+    if (/\/novel-\d{2,3}(\.html)?$/.test(p)) return 'novel';
+    if (/\/read(\.html)?$/.test(p) && /[?&]ch=/.test(q)) return 'manga';
+    if (/\/shenanigans(\.html)?$/.test(p) && /[?&]ch=/.test(q)) return 'shenanigans';
+    if (/\/gogo(\.html)?$/.test(p) && /[?&]book=/.test(q)) return 'gogo';
+    return '';
+  })();
   function emit() { listeners.forEach(function (fn) { try { fn(state); } catch (e) { console.error(e); } }); }
   var readyResolve; var readyP = new Promise(function (r) { readyResolve = r; });
 
@@ -293,7 +306,7 @@
   function providers() { var p = CFG.providers || {}; return { google: p.google !== false, discord: p.discord !== false }; }
 
   // The log in / join form. Used in the pop-up and on account.html.
-  function authForm(tab, why) {
+  function authForm(tab, why, joinFirst) {
     var pv = providers();
     var social = (pv.google ? '<button type="button" class="mv-social" data-oauth="google">' + ICON.google + '<span>Continue with Google</span></button>' : '') +
                  (pv.discord ? '<button type="button" class="mv-social" data-oauth="discord">' + ICON.discord + '<span>Continue with Discord</span></button>' : '');
@@ -327,6 +340,11 @@
       '</form>' +
       '<div class="mv-sent" hidden></div>' +
       '</div>');
+    if (joinFirst) {
+      box.classList.add('mv-joinfirst');
+      $('[data-pane="join"]', box).appendChild(el('<p class="mv-switch"><button type="button" class="mv-linkbtn" data-switch="login">Already a member? Log in</button></p>'));
+      $('[data-pane="login"]', box).appendChild(el('<p class="mv-switch"><button type="button" class="mv-linkbtn" data-switch="join">New here? Join free</button></p>'));
+    }
     var tabs = $$('[data-tab]', box), panes = $$('[data-pane]', box);
     function setTab(t) {
       tabs.forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === t)); });
@@ -334,6 +352,7 @@
       $('.mv-sent', box).hidden = true; $('.mv-socials', box).hidden = false; var or = $('.mv-or', box); if (or) or.hidden = false;
     }
     tabs.forEach(function (b) { b.addEventListener('click', function () { setTab(b.dataset.tab); }); });
+    $$('[data-switch]', box).forEach(function (b) { b.addEventListener('click', function () { setTab(b.dataset.switch); }); });
     setTab(tab === 'login' ? 'login' : 'join');
     function msg(form, t) { $('.mv-msg', form).textContent = t || ''; }
     function busy(form, on) { $$('button, input, select', form).forEach(function (x) { x.disabled = on; }); }
@@ -411,11 +430,11 @@
   }
 
   var authDlg = null;
-  function openAuth(tab, why) {
+  function openAuth(tab, why, joinFirst) {
     if (!ON) { toast('Member accounts are coming soon!'); return; }
     if (!authDlg) authDlg = dialog('mv-auth-dlg', 'Log in or join');
     authDlg.innerHTML = '<div class="mv-dlg-head"><h2>' + SITE_NAME + '</h2><button type="button" class="icon-btn" data-close aria-label="Close">' + ICON.close + '</button></div>';
-    authDlg.appendChild(authForm(tab, why));
+    authDlg.appendChild(authForm(tab, why, joinFirst));
     $('[data-close]', authDlg).addEventListener('click', function () { authDlg.close(); });
     show(authDlg);
   }
@@ -474,24 +493,50 @@
     return stop.then(function () { return sb.auth.signOut(); }).then(function () { toast('You’re logged out.'); });
   }
 
+  function inStudioPage() { return /\/studio\//.test(location.pathname); }
   /* ---------------------------------------------------------------- header button and menu */
   function headerUI() {
     var tools = $('.site-header .header-tools');
     if (!tools || !ON) return;
-    var btn = el('<button type="button" class="icon-btn account-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Log in or join">' + ICON.user + '</button>');
-    tools.insertBefore(btn, tools.firstChild);
-    Notif.mount(tools, btn);
+    // v26.1 (Gensakusha, 2 Jan 2027): the account button is an "Account" item in the side menu, under "The Site"
+    // (the Studio pages, which have no such menu, keep the round header button).
+    var nav = $('#site-nav'), btn, opener = null;
+    if (nav && !inStudioPage()) {
+      btn = el('<a href="account.html" class="nav-account" role="button" aria-haspopup="menu" aria-expanded="false">' +
+        '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c1.3-4 4.4-6 8-6s6.7 2 8 6"/></svg><span>Account</span></a>');
+      var kids = Array.prototype.slice.call(nav.children), at = null, inSite = false;
+      kids.forEach(function (k) {
+        if (k.classList.contains('nav-group')) inSite = /the site/i.test(k.textContent);
+        else if (inSite && k.tagName === 'A') at = k;
+      });
+      if (at) at.parentNode.insertBefore(btn, at.nextSibling); else nav.appendChild(btn);
+    } else {
+      btn = el('<button type="button" class="icon-btn account-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Log in or join">' + ICON.user + '</button>');
+      tools.insertBefore(btn, tools.firstChild);
+    }
+    Notif.mount(tools, btn.classList.contains('account-btn') ? btn : null);
     var menu = el('<div class="mv-menu" role="menu" hidden></div>');
     d.body.appendChild(menu);
-    function place() { var r = btn.getBoundingClientRect(); menu.style.top = (r.bottom + 8) + 'px'; menu.style.right = Math.max(8, innerWidth - r.right) + 'px'; }
-    function close() { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      if (!state.user) { openAuth('join'); return; }
+    function place() {
+      var r = (opener || btn).getBoundingClientRect();
+      if ((opener || btn).classList.contains('account-btn')) { menu.style.top = (r.bottom + 8) + 'px'; menu.style.right = Math.max(8, innerWidth - r.right) + 'px'; menu.style.left = 'auto'; return; }
+      // next to the menu item: to its right on a computer, under it when there's no room (the phone menu)
+      var w = menu.offsetWidth || 260;
+      if (r.right + 12 + w < innerWidth) { menu.style.left = (r.right + 12) + 'px'; menu.style.top = Math.max(8, Math.min(r.top, innerHeight - menu.offsetHeight - 8)) + 'px'; }
+      else { menu.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px'; menu.style.top = Math.max(8, r.top - menu.offsetHeight - 8) + 'px'; }
+      menu.style.right = 'auto';
+    }
+    function close() { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (opener) opener.setAttribute('aria-expanded', 'false'); }
+    function toggle(from) {
+      if (!state.user) { openAuth('join', null, true); return; }
       if (!menu.hidden) return close();
-      place(); menu.hidden = false; btn.setAttribute('aria-expanded', 'true');
+      opener = from || null;
+      menu.hidden = false; place(); (from || btn).setAttribute('aria-expanded', 'true');
       var first = $('a, button', menu); if (first) first.focus({ preventScroll: true });
-    });
+    }
+    btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); toggle(null); });
+    // the phone version's slide-out menu has its own Account item; it opens the same menu through this
+    window.MVSAccount = { toggle: function (from) { toggle(from); } };
     d.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target)) close(); });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { close(); btn.focus(); } });
     addEventListener('resize', close);
@@ -504,8 +549,9 @@
       var p = s.profile;
       if (s.user) {
         var a = { name: p ? p.display_name : (s.user.email || '?'), avatar: p && p.avatar_url };
-        btn.innerHTML = avatar(a, 'sm'); btn.classList.add('is-in');
-        btn.setAttribute('aria-label', 'Your account' + (p ? ': ' + p.display_name : ''));
+        if (btn.classList.contains('account-btn')) btn.innerHTML = avatar(a, 'sm');
+        btn.classList.add('is-in');
+        btn.setAttribute('aria-label', 'Account' + (p ? ': ' + p.display_name : ''));
         menu.innerHTML =
           '<div class="mv-menu-head">' + avatar(a) + '<div><strong>' + esc(a.name) + '</strong>' + (p ? '<small>@' + esc(p.username) + '</small>' : '') +
           (p && p.age_ok ? '<span class="mv-badge">Official member</span>' : '') + '</div></div>' +
@@ -517,7 +563,8 @@
         $('[data-notifs]', menu).addEventListener('click', function (e) { e.stopPropagation(); close(); Notif.open(); });
         if (dBtn) dBtn.textContent = 'My account';
       } else {
-        btn.innerHTML = ICON.user; btn.classList.remove('is-in'); btn.setAttribute('aria-label', 'Log in or join'); close();
+        if (btn.classList.contains('account-btn')) btn.innerHTML = ICON.user;
+        btn.classList.remove('is-in'); btn.setAttribute('aria-label', 'Account: log in or join'); close();
         if (dBtn) dBtn.textContent = 'Log in or join';
       }
     });
@@ -624,7 +671,13 @@
       panel.style.top = (r.bottom + 8) + 'px';
       panel.style.right = Math.max(8, innerWidth - r.right - 40) + 'px';
     }
-    function open() { place(); panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); load(false); pushRow(); }
+    function open() {
+      // v26.1: a new What's new post (the dot on the bell) is listed at the top of the panel until it's been read
+      var nw = $('.mv-n-news', panel), u = window.SITE && SITE.latest;
+      if (nw) nw.hidden = !(btn.classList.contains('has-new') && u);
+      if (nw && u) $('span', nw).textContent = u.text || 'There’s a new post on What’s new.';
+      place(); panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); load(false); pushRow();
+    }
     // v20: pop-up notifications (js/push.js)
     function pushRow() {
       var box = $('.mv-n-push', panel), P = window.TMVSPush;
@@ -648,17 +701,31 @@
     function close() { if (!panel || panel.hidden) return; panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
 
     function mount(tools, before) {
-      btn = el('<button type="button" class="icon-btn mv-bell" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications" hidden>' + ICON.bell + '<span class="mv-bell-n" hidden>0</span></button>');
-      tools.insertBefore(btn, before || tools.firstChild);
+      // v26.1 (Gensakusha, 2 Jan 2027): the website's own top-right bell shows the notifications (it used to open
+      // What's new). It is hidden for visitors who aren't logged in. Its dot still marks a new What's new post;
+      // the number of unread notifications shows on it instead when there are any.
+      var top = !inStudio && $('.topbar .tb-new');
+      if (top) {
+        btn = top;
+        btn.removeAttribute('href'); btn.setAttribute('role', 'button'); btn.tabIndex = 0;
+        btn.classList.add('mv-bell'); btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', 'Notifications'); btn.removeAttribute('title'); btn.hidden = true;
+        btn.insertAdjacentHTML('beforeend', '<span class="mv-bell-n" hidden>0</span>');
+        btn.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); } });
+      } else {
+        btn = el('<button type="button" class="icon-btn mv-bell" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications" hidden>' + ICON.bell + '<span class="mv-bell-n" hidden>0</span></button>');
+        tools.insertBefore(btn, before || tools.firstChild);
+      }
       panel = el('<section class="mv-notif" role="dialog" aria-label="Notifications" hidden>' +
         '<header class="mv-notif-head"><h2>Notifications</h2><div>' +
         '<button type="button" class="mv-linkbtn" data-allread>Mark all as read</button>' +
         '<a class="mv-notif-gear" href="' + root0 + 'account.html#notifications" aria-label="Notification settings" title="Notification settings">' + ICON.gear + '</a></div></header>' +
+        '<a class="mv-n-news" href="' + root0 + 'updates.html" hidden><strong>New on What’s new</strong><span></span></a>' +
         '<div class="mv-n-push" hidden></div>' +
         '<ul class="mv-n-list"></ul><button type="button" class="btn mv-n-more" hidden>Show older</button></section>');
       d.body.appendChild(panel);
       listEl = $('.mv-n-list', panel); moreBtn = $('.mv-n-more', panel);
-      btn.addEventListener('click', function (e) { e.stopPropagation(); if (panel.hidden) open(); else close(); });
+      btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (panel.hidden) open(); else close(); });
       d.addEventListener('click', function (e) { if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) close(); });
       d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { close(); btn.focus(); } });
       addEventListener('resize', function () { if (!panel.hidden) place(); });
@@ -1152,6 +1219,8 @@
               ? '<h1 id="mv-gate-h">Nearly there!</h1><p>Finish joining to open the website.</p>'
               : mode === 'down'
               ? '<h1 id="mv-gate-h">Can’t reach the log-in service</h1><p>' + SITE_NAME + ' is for members, and we couldn’t check your account just now. Check your internet connection and try again.</p>'
+              : LOCKED_PAGE
+              ? '<h1 id="mv-gate-h">Members only</h1><p>' + (/updates/.test(location.pathname) ? 'What’s new' : 'Behind the Scenes') + ' is for members. Create your free account to open it, and to read the manga, the light novel, Shenanigans and the GO! GO! Book. Already a member? Log in.</p>'
               : '<h1 id="mv-gate-h">Members only</h1><p>Create your free account to read the manga, the light novel, Shenanigans and everything else on ' + SITE_NAME + '. Already a member? Log in.</p>') +
           '</div></div></div>');
       var card = $('.mv-gate-card', gateEl);
@@ -1162,7 +1231,8 @@
       } else if (mode === 'down') {
         card.appendChild(el('<div class="mv-gate-intro"><button type="button" class="btn btn-primary" onclick="location.reload()">Try again</button></div>'));
       } else card.appendChild(authForm('join'));
-      card.appendChild(el('<p class="mv-gate-foot"><a href="privacy.html#rules" target="_blank" rel="noopener">Community rules</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>'));
+      card.appendChild(el('<p class="mv-gate-foot">' + (LOCKED_PAGE && mode === 'join' ? '<a href="index.html">← Back to the website</a> · ' : '') +
+        '<a href="privacy.html#rules" target="_blank" rel="noopener">Community rules</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>'));
       d.body.appendChild(gateEl);
     }
     // switch off everything behind the window (but keep the little messages at the bottom working)
@@ -1172,16 +1242,66 @@
     });
     $$('dialog[open]').forEach(function (dl) { if (!gateEl.contains(dl)) try { dl.close(); } catch (e) {} });
   }
+  // v26.2: the "Members only" card that stands in for a locked part (a reader, an action view, Settings)
+  var WHAT = { manga: 'read the manga', novel: 'read the light novel', shenanigans: 'read Shenanigans', gogo: 'read the GO! GO! Book',
+               action: 'see the characters’ action views', settings: 'use Settings' };
+  function lockCard(kind, inDialog) {
+    var c = el('<section class="mv-lockcard" aria-labelledby="mv-lock-' + kind + '">' +
+      '<div class="mv-lock-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></div>' +
+      '<h2 id="mv-lock-' + kind + '">Members only</h2>' +
+      '<p>Join ' + SITE_NAME + ' for free to ' + (WHAT[kind] || 'see this') + '.</p>' +
+      '<div class="mv-lock-acts"><button type="button" class="btn btn-primary" data-lock-join>Join free</button>' +
+      '<button type="button" class="mv-linkbtn" data-lock-login>Already a member? Log in</button>' +
+      (inDialog ? '<button type="button" class="mv-linkbtn" data-lock-close>Not now</button>' : '') + '</div></section>');
+    $('[data-lock-join]', c).addEventListener('click', function () { openAuth('join', null, true); });
+    $('[data-lock-login]', c).addEventListener('click', function () { openAuth('login', null, true); });
+    return c;
+  }
+  var lockDlg = null;
+  function lockPopup(kind) {
+    if (!lockDlg) lockDlg = dialog('mv-lock-dlg', 'Members only');
+    lockDlg.innerHTML = '';
+    var c = lockCard(kind, true); lockDlg.appendChild(c);
+    $('[data-lock-close]', c).addEventListener('click', function () { lockDlg.close(); });
+    $$('[data-lock-join], [data-lock-login]', c).forEach(function (b) { b.addEventListener('click', function () { lockDlg.close(); }, true); });
+    show(lockDlg);
+  }
+  var readerCard = null;
+  function guestMode(on) {
+    root.classList.toggle('mv-guest', on);
+    if (READER_PAGE) {
+      root.classList.toggle('mv-reader-locked', on);
+      if (on && !readerCard) {
+        readerCard = lockCard(READER_PAGE);
+        var spot = $('#gogo-entries') || $('.reader-bar') || $('#reader');
+        if (spot) spot.parentNode.insertBefore(readerCard, spot);
+      } else if (!on && readerCard) { readerCard.remove(); readerCard = null; }
+    }
+  }
+  // action views and Settings: a guest gets the card instead (caught before the page's own handlers)
+  d.addEventListener('click', function (e) {
+    if (!root.classList.contains('mv-guest')) return;
+    var t = e.target.closest && e.target.closest('.pose-btn, .settings-btn, .drawer-settings');
+    if (!t) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    lockPopup(t.classList.contains('pose-btn') ? 'action' : 'settings');
+  }, true);
   function gate(s) {
-    if (!GATED_PAGE) { root.classList.remove('mv-gated'); return; }
-    if (!s.user) { remember(false); lockSite('join'); return; }
+    if (!GATED_PAGE) { root.classList.remove('mv-gated'); guestMode(false); return; }
+    if (!s.user) {
+      remember(false); guestMode(true);
+      if (LOCKED_PAGE) lockSite('join'); else unlockSite();
+      return;
+    }
+    guestMode(false);
     if (s.profile && !s.profile.age_ok) { remember(false); lockSite('finish'); return; }
     remember(!!s.profile);                 // (logged in but the account details didn't load: let them in rather than shut a member out)
     unlockSite();
   }
   if (!ON) {
     // members-config.js is filled in but the log-in library didn't load (blocked or offline): stay closed and say so
-    if (CFG.url && CFG.key && GATED_PAGE) lockSite('down'); else root.classList.remove('mv-gated');
+    if (CFG.url && CFG.key && GATED_PAGE && LOCKED_PAGE) lockSite('down');
+    else { root.classList.remove('mv-gated'); guestMode(!!(CFG.url && CFG.key && GATED_PAGE)); }   // no accounts at all: nothing is locked
   } else on(gate);
 
   function start() {

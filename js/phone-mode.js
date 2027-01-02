@@ -25,7 +25,7 @@
   };
   syncT();
   new MutationObserver(syncT).observe(root, { attributes: true, attributeFilter: ['style'] });
-  var v = '27rel2';
+  var v = '27r2';
   document.write('<link rel="stylesheet" href="css/phone.css?v=' + v + '" id="ph-css-early">');
   document.addEventListener('DOMContentLoaded', function () {
     var early = document.getElementById('ph-css-early');

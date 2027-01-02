@@ -651,3 +651,15 @@ html body a.has-cover > span.avail.avail { position: absolute !important; top: .
   text-align: left; pointer-events: none; opacity: 1 !important; }
 html body a.has-cover > span.avail.avail small { display: block; font-family: var(--title) !important; font-weight: 600 !important; font-size: .62rem !important; letter-spacing: .14em;
   text-transform: uppercase; color: #cfcfcf !important; opacity: 1 !important; }
+
+/* v26.1: the top-right bell shows the notifications (members.js); hidden until someone is logged in */
+.topbar .tb-new[hidden] { display: none !important; }
+.topbar .tb-new { cursor: pointer; }
+.topbar .tb-new .mv-bell-n { position: absolute; top: -7px; right: -8px; transform: skewX(8deg); }
+.topbar .tb-new:has(.mv-bell-n:not([hidden]))::after { display: none; }
+.mv-n-news { display: block; margin: .6rem .8rem 0; padding: .6rem .8rem; background: var(--ink); color: var(--paper) !important; text-decoration: none; border: 2px solid var(--ink); }
+.mv-n-news[hidden] { display: none; }
+.mv-n-news strong { display: block; font-family: var(--title); font-size: .9rem; }
+.mv-n-news span { display: block; font-size: .8rem; line-height: 1.35; opacity: .9; }
+/* v26.1: the Account item under "The Site" looks like every other menu item (its menu opens beside it) */
+#site-nav .nav-account { cursor: pointer; }

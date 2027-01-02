@@ -32,6 +32,14 @@
     if (localStorage.getItem('mvsMember') !== '1') known = false;    // logged in, but hadn't finished joining yet
   } catch (e) {}
   if (known) return;
+  // v26.2 guest access: a visitor without an account sees the website; only Behind the Scenes and What's new stay shut,
+  // and the readers are hidden until js/members.js puts its "Members only" card there (or lets a member in).
+  r.classList.add('mv-guest');
+  var reading = /\/novel-\d{2,3}(\.html)?$/.test(location.pathname) ||
+    (/\/(read|shenanigans)(\.html)?$/.test(location.pathname) && /[?&]ch=/.test(location.search)) ||
+    (/\/gogo(\.html)?$/.test(location.pathname) && /[?&]book=/.test(location.search));
+  if (reading) r.classList.add('mv-reader-locked');
+  if (!/\/(behind-the-scenes|updates)(\.html)?$/.test(location.pathname)) return;
   r.classList.add('mv-gated');
   // If the log-in service can't be reached at all, say so instead of leaving a blank page.
   window.addEventListener('load', function () {

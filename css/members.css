@@ -325,3 +325,26 @@ dialog.mv-drawer { width: min(40rem, 100vw - 1.5rem); }
 .mv-n-push .btn { padding: .35rem .8rem; min-height: 0; font-size: .85rem; }
 .acct-push { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: .8rem 1rem; margin: 0 0 1rem; border: 2px solid var(--ink); background: var(--paper); }
 .acct-push p { margin: 0; flex: 1 1 16rem; }
+
+/* ---------- v26.2 guest access ---------- */
+/* a reader for guests: the pages are hidden and the "Members only" card stands in their place */
+html.mv-reader-locked #reader, html.mv-reader-locked .reader-bar, html.mv-reader-locked #gogo-entries { display: none !important; }
+.mv-lockcard { max-width: 34rem; margin: 2.5rem auto; padding: 2rem 1.75rem 1.6rem; text-align: center; background: var(--surface, #fff); color: var(--ink);
+  border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); transform: skewX(-1.5deg); }
+.mv-lockcard > * { transform: skewX(1.5deg); }
+.mv-lock-ico { display: inline-grid; place-items: center; width: 64px; height: 64px; margin-bottom: .6rem; background: var(--ink); color: var(--paper, #f4f4f2); transform: skewX(-8deg) !important; }
+.mv-lock-ico svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transform: skewX(8deg); }
+.mv-lockcard h2 { margin: .2rem 0 .4rem; font-family: var(--title); font-size: 1.7rem; }
+.mv-lockcard p { margin: 0 auto 1.1rem; max-width: 26rem; }
+.mv-lock-acts { display: flex; flex-direction: column; align-items: center; gap: .55rem; }
+.mv-lock-acts .btn { min-width: 12rem; }
+dialog.mv-lock-dlg { padding: 0; border: 0; background: none; max-width: min(34rem, calc(100vw - 1.5rem)); overflow: visible; }
+dialog.mv-lock-dlg::backdrop { background: rgba(17, 17, 17, .55); }
+dialog.mv-lock-dlg .mv-lockcard { margin: 0; }
+/* the Account button's join window: straight to Join, with a small "Already a member? Log in" link */
+.mv-joinfirst .mv-tabs { display: none !important; }
+.mv-switch { margin: .8rem 0 0; text-align: center; }
+/* Behind the Scenes and What's new in the menu: a small lock for guests */
+html.mv-guest #site-nav a[href$="behind-the-scenes.html"] span::after, html.mv-guest #site-nav a[href$="updates.html"] span::after,
+html.mv-guest .ph-nav a[href$="behind-the-scenes.html"] span::after, html.mv-guest .ph-nav a[href$="updates.html"] span::after {
+  content: "🔒"; margin-left: .45em; font-size: .85em; }

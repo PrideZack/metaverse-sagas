@@ -132,8 +132,11 @@
     d.addEventListener('click', function (e) { if (!form.contains(e.target)) list.hidden = true; });
     d.addEventListener('keydown', function (e) { if (e.key === '/' && !/input|textarea|select/i.test((e.target.tagName || ''))) { e.preventDefault(); input.focus(); } });
     // a dot on the bell while the newest update is less than two weeks old
-    var bell = $('.tb-new'), u = window.SITE && SITE.latest;
-    if (bell && u && u.date && (Date.now() - new Date(u.date + 'T00:00:00')) < 14 * 864e5) bell.classList.add('has-new');
+    // v26.1: only until the visitor has opened What's new (the bell itself now shows the notifications)
+    var bell = $('.tb-new'), u = window.SITE && SITE.latest, seen = '';
+    try { seen = localStorage.getItem('mvsNewsSeen') || ''; } catch (e) {}
+    if (u && u.date && /^updates$/.test(page)) { try { localStorage.setItem('mvsNewsSeen', u.date); } catch (e) {} seen = u.date; }
+    if (bell && u && u.date && seen < u.date && (Date.now() - new Date(u.date + 'T00:00:00')) < 14 * 864e5) bell.classList.add('has-new');
   })();
 
   /* ---------------- Home dashboard ---------------- */
@@ -273,7 +276,10 @@
     'account.html': 'img/bg/bg-account.webp',
     'privacy.html': 'img/bg/bg-privacy.webp'
   };
-  var page = (location.pathname.split('/').pop() || 'index.html').replace(/^novel-0\d\.html$/, 'novel.html');
+  // v26.1: the live host serves pages without ".html" (/read, /characters), so the name is put back before looking it up
+  var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  if (!/\.[a-z0-9]+$/.test(page)) page += '.html';
+  page = page.replace(/^novel-0\d\.html$/, 'novel.html');
   var src = BG[page];
   if (!src) return;
   src = (window.__ASSET && window.__ASSET[src]) || src;
